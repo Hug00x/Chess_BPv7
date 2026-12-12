@@ -8,9 +8,7 @@ registo de funcionalidades já concluídas.
 ## Executar no Ubuntu/WSL
 
 Abrir o terminal Ubuntu na pasta deste repositório. É necessário Docker Engine
-com Compose a funcionar no Ubuntu. Neste computador, o Docker foi encontrado
-no WSL, sem depender de um executável `docker` no PowerShell.
-
+com Compose a funcionar no Ubuntu.
 ```bash
 docker compose -f infra/compose.local.yml build earth
 docker compose -f infra/compose.local.yml up -d --no-build --wait
@@ -94,16 +92,4 @@ Na demonstração usar `up --no-build`, sem descarregar imagens. Guardar também
 as imagens e dependências da aplicação quando estiver pronta. Não usar
 `down -v` para parar uma partida: apagaria o armazenamento dos BPAs.
 
-## Organização do trabalho
-
-| Responsável proposto | Trabalho |
-| --- | --- |
-| Hugo | Infraestrutura BPv7, contactos, capturas, experiências de rede e análise para o póster |
-| Colega | Backend/frontend de xadrez, estado local, ACK, deduplicação, reenvio e persistência da partida |
-| Ambos | Acordar a interface; validar FEN; integrar e testar em dois portáteis; ensaiar a demonstração |
-
-Os ficheiros fornecidos indicam entrega em **14/12/2026** e apresentação em
-**16/12/2026**. Em 12/12, a prioridade é integrar e validar o percurso real,
-depois recolher evidências e preparar o póster. O inspetor visual e os testes
-opcionais só entram depois de o caminho obrigatório estar demonstrado.
 
