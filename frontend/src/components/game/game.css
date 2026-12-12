@@ -1,0 +1,203 @@
+.game-panel {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.status-line {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  margin-top: 0.4rem;
+  border-radius: 50%;
+  background: var(--tone-color, var(--text-faint));
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--tone-color, var(--text-faint)) 22%, transparent);
+}
+
+.status-line.tone-stored .status-dot {
+  animation: status-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  50% {
+    box-shadow: 0 0 0 7px color-mix(in oklab, var(--tone-color) 8%, transparent);
+  }
+}
+
+.status-title {
+  color: var(--tone-color, var(--text-strong));
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.status-line.tone-neutral .status-title {
+  color: var(--text-strong);
+}
+
+.status-detail {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.pending-card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid color-mix(in oklab, var(--stored) 40%, var(--line-subtle));
+  border-radius: var(--radius-md);
+  background: var(--stored-soft);
+  animation: rise-in var(--duration-state) var(--ease-arrive);
+}
+
+.pending-card.is-failing {
+  border-color: color-mix(in oklab, var(--failure) 45%, var(--line-subtle));
+  background: var(--failure-soft);
+}
+
+.pending-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.pending-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-strong);
+  font-weight: 700;
+}
+
+.pending-card .pending-title svg {
+  color: var(--stored);
+}
+
+.pending-card.is-failing .pending-title svg {
+  color: var(--failure);
+}
+
+.lifetime-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line-subtle);
+  overflow: hidden;
+}
+
+.lifetime-bar span {
+  display: block;
+  height: 100%;
+  background: var(--stored);
+  transform-origin: left;
+  transition: transform 250ms linear;
+}
+
+.pending-card.is-failing .lifetime-bar span {
+  background: var(--failure);
+}
+
+.pending-attempts {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.pending-attempts li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.move-list {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.move-list-head {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.move-list-head code {
+  color: var(--text-body);
+}
+
+.move-list-empty {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.move-list ol {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0 0 var(--space-1);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.move-list li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  white-space: nowrap;
+  scroll-snap-align: end;
+}
+
+.move-number {
+  color: var(--text-faint);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.move-chip {
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  color: var(--text-body);
+  font-weight: 700;
+}
+
+.move-chip.is-last {
+  background: var(--surface-hover);
+  color: var(--text-strong);
+}
+
+.move-chip.is-pending {
+  color: var(--stored);
+  box-shadow: inset 0 -2px 0 var(--stored);
+}
+
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line-subtle);
+}
+
+.lifetime {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.lifetime legend {
+  padding: 0;
+  margin-bottom: var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}

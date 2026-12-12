@@ -1,0 +1,16 @@
+# Contexto da imagem do backend (backend/Dockerfile): só código e lockfiles.
+**/.venv
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.ruff_cache
+frontend/dist
+evidence
+experiments
+docs
+infra
+tmp
+output
+.git
+.env

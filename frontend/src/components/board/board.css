@@ -1,0 +1,201 @@
+.board-frame {
+  position: relative;
+  width: 100%;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-raised);
+  user-select: none;
+  touch-action: none;
+}
+
+.square {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: var(--square-dark);
+  cursor: default;
+  transition: background-color var(--duration-state) var(--ease-arrive);
+}
+
+.square.is-light {
+  background: var(--square-light);
+}
+
+.board.is-interactive .square {
+  cursor: pointer;
+}
+
+.square.is-last-move {
+  background: color-mix(in oklab, var(--square-last-move) 78%, var(--square-dark));
+}
+
+.square.is-light.is-last-move {
+  background: color-mix(in oklab, var(--square-last-move) 82%, var(--square-light));
+}
+
+/* Jogada local sem ACK: a casa respira até chegar a confirmação. */
+.square.is-pending {
+  background: color-mix(in oklab, var(--square-pending) 70%, var(--square-dark));
+  animation: pending-breathe 1.8s ease-in-out infinite;
+}
+
+.square.is-light.is-pending {
+  background: color-mix(in oklab, var(--square-pending) 72%, var(--square-light));
+}
+
+@keyframes pending-breathe {
+  50% {
+    filter: saturate(0.55) brightness(1.06);
+  }
+}
+
+.square.is-selected {
+  box-shadow: inset 0 0 0 3px var(--earth);
+}
+
+.square.is-target::after {
+  content: "";
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--square-target);
+}
+
+.square.is-capture-target::after {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  border: 5px solid var(--square-target);
+}
+
+.square.is-check {
+  background: radial-gradient(circle, var(--square-check) 0%, color-mix(in oklab, var(--square-check) 55%, transparent) 45%, transparent 75%),
+    var(--square-dark);
+}
+
+.square.is-light.is-check {
+  background: radial-gradient(circle, var(--square-check) 0%, color-mix(in oklab, var(--square-check) 55%, transparent) 45%, transparent 75%),
+    var(--square-light);
+}
+
+.square:focus-visible {
+  outline: 3px solid var(--earth);
+  outline-offset: -3px;
+  border-radius: 0;
+}
+
+.piece {
+  position: absolute;
+  inset: 6%;
+  width: 88%;
+  height: 88%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 1.5px #0006);
+}
+
+.square.is-drag-origin .piece {
+  opacity: 0.3;
+}
+
+.piece-drag {
+  position: fixed;
+  z-index: 20;
+  width: clamp(40px, 6vw, 72px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  filter: drop-shadow(0 8px 10px #000a);
+}
+
+.coord {
+  position: absolute;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.coord-rank {
+  top: 4px;
+  left: 4px;
+}
+
+.coord-file {
+  right: 4px;
+  bottom: 3px;
+}
+
+.square.is-light .coord {
+  color: var(--square-dark);
+}
+
+.square.is-dark .coord {
+  color: var(--square-light);
+}
+
+.promotion {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: var(--space-3);
+  background: #0a111dcc;
+  backdrop-filter: blur(2px);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  animation: fade-in var(--duration-state) var(--ease-arrive);
+}
+
+.promotion-title {
+  color: var(--text-strong);
+  font-weight: 700;
+}
+
+.promotion-choices {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.promotion-choices button {
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  transition: background-color var(--duration-feedback), transform var(--duration-feedback);
+}
+
+.promotion-choices button:hover {
+  background: var(--surface-hover);
+}
+
+.promotion-choices img {
+  width: 100%;
+}
+
+.promotion-cancel {
+  justify-self: center;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

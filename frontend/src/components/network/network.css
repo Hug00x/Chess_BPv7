@@ -1,0 +1,290 @@
+/*
+ * Topologia Terra — Satélite — Lua. Todos os filhos partilham o mesmo sistema de
+ * coordenadas (entre os centros dos nós das pontas); os envelopes deslocam-se com
+ * transform em unidades do contentor (cqi), por isso a viagem não mexe no layout.
+ */
+.topology {
+  --disc: 40px;
+  --pad: 44px;
+  --envelope-zone: 46px;
+  position: relative;
+  padding: var(--envelope-zone) 0 0;
+}
+
+.topology-large {
+  --disc: 60px;
+  --pad: 72px;
+  --envelope-zone: 56px;
+}
+
+.topology-links,
+.topology-track {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+}
+
+.topology-links {
+  top: calc(var(--envelope-zone) + var(--disc) / 2 - 1px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 2px;
+}
+
+.topology-link {
+  height: 2px;
+  transition: background var(--duration-state) var(--ease-arrive);
+}
+
+.topology-link.contact-open {
+  background: var(--open);
+  box-shadow: 0 0 10px -2px var(--open);
+}
+
+.topology-link.contact-closed {
+  background: repeating-linear-gradient(90deg, var(--failure) 0 7px, transparent 7px 13px);
+}
+
+.topology-link.contact-partial {
+  background: repeating-linear-gradient(90deg, var(--stored) 0 7px, transparent 7px 13px);
+}
+
+.topology-link.contact-unobserved {
+  background: repeating-linear-gradient(90deg, var(--unknown) 0 2px, transparent 2px 7px);
+}
+
+.topology-nodes {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0 calc(var(--pad) - 48px);
+  list-style: none;
+}
+
+.topology-node {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 96px;
+  text-align: center;
+}
+
+.node-disc {
+  display: grid;
+  place-items: center;
+  width: var(--disc);
+  height: var(--disc);
+  border: 2px solid var(--node-color);
+  border-radius: 50%;
+  background: var(--surface-panel);
+  color: var(--node-color);
+}
+
+.node-earth {
+  --node-color: var(--earth);
+}
+
+.node-moon {
+  --node-color: var(--moon);
+}
+
+.node-relay {
+  --node-color: var(--satellite);
+}
+
+.topology-node.is-local .node-disc {
+  background: color-mix(in oklab, var(--node-color) 16%, var(--surface-panel));
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--node-color) 16%, transparent);
+}
+
+.node-label {
+  margin-top: var(--space-1);
+  color: var(--text-strong);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.node-tag {
+  color: var(--node-color);
+  font-size: var(--text-xs);
+}
+
+.node-store {
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.node-store.has-bundles {
+  color: var(--stored);
+}
+
+.topology-link-labels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: var(--space-2) var(--pad) 0;
+  text-align: center;
+}
+
+.link-label {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+}
+
+.link-label.contact-open {
+  color: var(--open);
+}
+
+.link-label.contact-closed {
+  color: var(--failure);
+}
+
+.link-label.contact-partial {
+  color: var(--stored);
+}
+
+.topology-track {
+  top: 0;
+  height: var(--envelope-zone);
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+.envelope {
+  --envelope-color: var(--earth);
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  transform: translateX(calc(var(--fraction) * 100cqi - 50%));
+  transition: transform var(--duration-travel) var(--ease-arrive);
+  pointer-events: auto;
+}
+
+.envelope-moon {
+  --envelope-color: var(--moon);
+}
+
+.envelope-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 22px;
+  border: 1.5px solid var(--envelope-color);
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--envelope-color) 22%, var(--surface-panel));
+  color: var(--envelope-color);
+  transition:
+    background-color var(--duration-state),
+    border-color var(--duration-state),
+    color var(--duration-state);
+}
+
+.envelope.is-inferred .envelope-icon {
+  border-style: dashed;
+}
+
+.envelope-label {
+  order: -1;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--surface-panel);
+  color: var(--text-body);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+}
+
+.envelope.is-waiting {
+  --envelope-color: var(--stored);
+}
+
+.envelope.is-waiting .envelope-icon {
+  animation: stored-ring 1.6s ease-out infinite;
+}
+
+@keyframes stored-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--stored) 55%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+.envelope.is-delivered {
+  --envelope-color: var(--open);
+  animation: envelope-leave 600ms var(--ease-leave) 1600ms forwards;
+}
+
+.envelope.is-expired {
+  --envelope-color: var(--failure);
+  animation: envelope-leave 600ms var(--ease-leave) 2400ms forwards;
+}
+
+@keyframes envelope-leave {
+  to {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
+.event-log {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+}
+
+.event-log li {
+  display: grid;
+  grid-template-columns: 12.5ch 19ch minmax(0, 1fr) 15ch;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  animation: rise-in var(--duration-state) var(--ease-arrive);
+}
+
+.event-time {
+  color: var(--text-faint);
+}
+
+.event-kind {
+  color: var(--tone-color, var(--text-body));
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event-where {
+  order: 4;
+  justify-self: end;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.event-what {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-body);
+}
+
+.event-log-empty {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope.is-waiting .envelope-icon,
+  .square.is-pending {
+    animation: none;
+  }
+}

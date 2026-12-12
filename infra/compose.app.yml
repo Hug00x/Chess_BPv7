@@ -1,0 +1,86 @@
+# Aplicação de xadrez por cima do laboratório BPv7 (compose.local.yml fica intacto).
+#
+#   docker compose -f infra/compose.local.yml -f infra/compose.app.yml up -d --build
+#
+# Cada backend partilha o espaço de rede do seu BPA (network_mode: service:...),
+# por isso fala com o dtnd em 127.0.0.1:3000, como o dtn7-rs exige para /send e /ws.
+# As redes «*-ui» só existem para publicar a interface em 127.0.0.1 do host:
+# não têm saída para a Internet (sem masquerade) e não ligam Terra e Lua entre si.
+name: dtn-chess-lab
+
+x-player-environment: &player-environment
+  BPA_HTTP_URL: http://127.0.0.1:3000
+  BPA_WS_URL: ws://127.0.0.1:3000/ws
+  DATABASE_PATH: /data/dtn-chess.sqlite3
+  APP_HOST: 0.0.0.0
+  APP_PORT: "8080"
+  BUNDLE_LIFETIME_MS: ${BUNDLE_LIFETIME_MS:-300000}
+  ACK_TIMEOUT_S: ${ACK_TIMEOUT_S:-30}
+  TELEMETRY_URL: ${TELEMETRY_URL:-http://127.0.0.1:8090}
+  TEST_HOOKS: ${TEST_HOOKS:-0}
+
+x-player: &player
+  image: dtn-chess-app:local
+  build:
+    context: ..
+    dockerfile: backend/Dockerfile
+  init: true
+  restart: unless-stopped
+  stop_grace_period: 5s
+
+services:
+  earth:
+    networks:
+      earth-ui: {}
+    ports:
+      - "127.0.0.1:${EARTH_UI_PORT:-8001}:8080"
+
+  moon:
+    networks:
+      moon-ui: {}
+    ports:
+      - "127.0.0.1:${MOON_UI_PORT:-8002}:8080"
+
+  earth-app:
+    <<: *player
+    network_mode: service:earth
+    depends_on:
+      earth:
+        condition: service_healthy
+        restart: true
+    environment:
+      <<: *player-environment
+      NODE_NAME: earth
+      LOCAL_EID: dtn://earth/chess
+      REMOTE_EID: dtn://moon/chess
+      PLAYER_COLOR: white
+    volumes:
+      - earth-app-data:/data
+
+  moon-app:
+    <<: *player
+    network_mode: service:moon
+    depends_on:
+      moon:
+        condition: service_healthy
+        restart: true
+    environment:
+      <<: *player-environment
+      NODE_NAME: moon
+      LOCAL_EID: dtn://moon/chess
+      REMOTE_EID: dtn://earth/chess
+      PLAYER_COLOR: black
+    volumes:
+      - moon-app-data:/data
+
+networks:
+  earth-ui:
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+  moon-ui:
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+
+volumes:
+  earth-app-data:
+  moon-app-data:
