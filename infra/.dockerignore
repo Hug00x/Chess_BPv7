@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!dtn7.Cargo.lock
+!patches/
+!patches/**
+

@@ -1,0 +1,10 @@
+﻿{
+    "capture":  "relay.pcap",
+    "decoded_bundle_frames":  1,
+    "tcpcl_contact_headers":  2,
+    "tcpcl_version":  4,
+    "bp_version":  7,
+    "present_crcs_verified_good":  true,
+    "malformed_or_failed_crc_frames":  0,
+    "caveat":  "Frames descodificados não equivalem a jogadas únicas. Blocos sem CRC não têm CRC validado."
+}

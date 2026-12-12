@@ -1,0 +1,209 @@
+﻿Frame 12: Packet, 271 bytes on wire (2168 bits), 271 bytes captured (2168 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 12, 2026 09:23:43.618184000 GMT Standard Time
+    UTC Arrival Time: Dec 12, 2026 09:23:43.618184000 UTC
+    Epoch Arrival Time: 1797067423.618184000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 15.000 microseconds]
+    [Time since reference or first frame: 41.925000 milliseconds]
+    Frame Number: 12
+    Frame Length: 271 bytes (2168 bits)
+    Capture Length: 271 bytes (2168 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:tcpcl:bundle:bpv7:bpv7:bpv7:bpv7:bpv7:data]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Unicast to us (0)
+    Link-layer address length: 6
+    Source: ae:70:4c:92:cf:52
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.30.71.2, Dst: 172.30.71.3
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 251
+    Identification: 0x3021 (12321)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x239a [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.30.71.2
+    Destination Address: 172.30.71.3
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 45884, Dst Port: 4556, Seq: 44, Ack: 44, Len: 199
+    Source Port: 45884
+    Destination Port: 4556
+    [Stream index: 0]
+    [Stream Packet Number: 12]
+    [Conversation completeness: Incomplete, DATA (15)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ··DASS]
+    [TCP Segment Len: 199]
+    Sequence Number: 44    (relative sequence number)
+    Sequence Number (raw): 3258230353
+    [Next Sequence Number: 243    (relative sequence number)]
+    Acknowledgment Number: 44    (relative ack number)
+    Acknowledgment number (raw): 3854535734
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 502
+    [Calculated window size: 64256]
+    [Window size scaling factor: 128]
+    Checksum: 0xe72f [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 3255371828, TSecr 597824919
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 3255371828
+            Timestamp echo reply: 597824919
+    [Timestamps]
+        [Time since first frame in this TCP stream: 41.925000 milliseconds]
+        [Time since previous frame in this TCP stream: 15.000 microseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 25.000 microseconds]
+        [Bytes in flight: 199]
+        [Bytes sent since last PSH flag: 199]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (199 bytes)
+    [PDU Size: 199]
+DTN TCP Convergence Layer Protocol Version 4
+    TCPCLv4 Message: XFER_SEGMENT, Xfer ID: 1, Flags: START|END
+        Message Type: XFER_SEGMENT (0x01)
+        Transfer Flags: 0x03, START, END
+            .... ..1. = START: Set
+            .... ...1 = END: Set
+        Transfer ID: 0x0000000000000001
+        Extension Items Length: 0 octets
+        Segment Length: 177 octets
+        Segment Data […]: 9f8907040282016a2f2f6d6f6f6e2f6c616282016b2f2f65617274682f6c616282016b2f2f65617274682f6c6162821b000000c5fec1135400194e2044e6b5e05185060200004b8201682f2f65617274682f860101000258527b2274797065223a202270726f6265222c2022727
+        [Seen Length: 177 octets]
+        [Expert Info (Note/Sequence): XFER_SEGMENT has no related XFER_ACK]
+            [XFER_SEGMENT has no related XFER_ACK]
+            [Severity level: Note]
+            [Group: Sequence]
+DTN Bundle Protocol Version 7, Src: dtn://earth/lab, Dst: dtn://moon/lab, Time: 850382623572, Seq: 0, Blocks: 3, Payload-Size: 82
+    Indefinite Array: 9f
+    Primary Block, CRC Type: CRC-32C
+        Version: 7
+        Bundle Flags: 0x0000000000000004, Bundle must not be fragmented
+            .... .0.. .... .... .... .... = Request reporting of bundle deletion: Not set
+            .... ..0. .... .... .... .... = Request reporting of bundle delivery: Not set
+            .... ...0 .... .... .... .... = Request reporting of bundle forwarding: Not set
+            .... .... .0.. .... .... .... = Request reporting of bundle reception: Not set
+            .... .... .... .... .0.. .... = Status time requested in reports: Not set
+            .... .... .... .... ..0. .... = Acknowledgement by application is requested: Not set
+            .... .... .... .... .... .1.. = Bundle must not be fragmented: Set
+            .... .... .... .... .... ..0. = Payload is an administrative record: Not set
+            .... .... .... .... .... ...0 = Bundle is a fragment: Not set
+        CRC Type: CRC-32C (2)
+        Destination Endpoint ID: dtn://moon/lab
+            Scheme Code: DTN (1)
+            Scheme-specific Part
+                DTN SSP: //moon/lab
+                [Service Name: lab]
+            [EID as text URI: dtn://moon/lab]
+            [Destination URI: dtn://moon/lab]
+        Source Node ID: dtn://earth/lab
+            Scheme Code: DTN (1)
+            Scheme-specific Part
+                DTN SSP: //earth/lab
+                [Service Name: lab]
+            [EID as text URI: dtn://earth/lab]
+            [Source URI: dtn://earth/lab]
+        Report-to Node ID: dtn://earth/lab
+            Scheme Code: DTN (1)
+            Scheme-specific Part
+                DTN SSP: //earth/lab
+                [Service Name: lab]
+            [EID as text URI: dtn://earth/lab]
+            [Report-to URI: dtn://earth/lab]
+        Creation Timestamp
+            Time: Dec 12, 2026 09:23:43.572000000 UTC
+                DTN Time: 850382623572ms
+                [UTC Time: Dec 12, 2026 09:23:43.572000000 UTC]
+            Sequence Number: 0
+        Lifetime: 20000ms
+        [Lifetime Expanded: 20 seconds]
+        [Expire Time: Dec 12, 2026 09:24:03.572000000 UTC]
+        CRC field Integer: 0xe6b5e051 [correct]
+        [CRC Status: Good]
+    [Bundle Identity: Source: dtn://earth/lab, DTN Time: 850382623572, Seq: 0]
+    [Destination Service: lab]
+    Canonical Block: Previous Node, Block Num: 2, CRC Type: None
+        Type Code: Previous Node (6)
+        Block Number: 2
+        Block Flags: 0x0000000000000000
+            ...0 .... = Discard block if not processed: Not set
+            .... .0.. = Delete bundle if not processed: Not set
+            .... ..0. = Status bundle if not processed: Not set
+            .... ...0 = Replicate block in fragment: Not set
+        CRC Type: None (0)
+        [Block Type-Specific Data Length: 11 octets]
+        Block Type-Specific Data: 8201682f2f65617274682f
+            Previous Node ID: dtn://earth/
+                Scheme Code: DTN (1)
+                Scheme-specific Part
+                    DTN SSP: //earth/
+                    [Service Name: ]
+                [EID as text URI: dtn://earth/]
+                [Previous URI: dtn://earth/]
+    Canonical Block: Payload, Block Num: 1, CRC Type: CRC-32C
+        Type Code: Payload (1)
+        Block Number: 1
+        Block Flags: 0x0000000000000000
+            ...0 .... = Discard block if not processed: Not set
+            .... .0.. = Delete bundle if not processed: Not set
+            .... ..0. = Status bundle if not processed: Not set
+            .... ...0 = Replicate block in fragment: Not set
+        CRC Type: CRC-32C (2)
+        [Block Type-Specific Data Length: 82 octets]
+        Block Type-Specific Data: 7b2274797065223a202270726f6265222c202272756e5f6964223a20226578706972792d7234222c202274657374223a20225433222c2022646972656374696f6e223a202265617274682d3e6d6f6f6e227d
+        CRC field Integer: 0x3a7a2fc2 [correct]
+        [CRC Status: Good]
+    Indefinite Break: ff
+Data (82 bytes)
+
+0000  7b 22 74 79 70 65 22 3a 20 22 70 72 6f 62 65 22   {"type": "probe"
+0010  2c 20 22 72 75 6e 5f 69 64 22 3a 20 22 65 78 70   , "run_id": "exp
+0020  69 72 79 2d 72 34 22 2c 20 22 74 65 73 74 22 3a   iry-r4", "test":
+0030  20 22 54 33 22 2c 20 22 64 69 72 65 63 74 69 6f    "T3", "directio
+0040  6e 22 3a 20 22 65 61 72 74 68 2d 3e 6d 6f 6f 6e   n": "earth->moon
+0050  22 7d                                             "}
+    Data: 7b2274797065223a202270726f6265222c202272756e5f6964223a20226578706972792d7234222c202274657374223a20225433222c2022646972656374696f6e223a202265617274682d3e6d6f6f6e227d
+    [Length: 82]
+

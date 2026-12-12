@@ -1,0 +1,36 @@
+﻿TShark (Wireshark) 4.6.4 (v4.6.4-0-g93282876538d).
+
+Copyright 1998-2026 Gerald Combs <gerald@wireshark.org> and contributors.
+Licensed under the terms of the GNU General Public License (version 2 or later).
+This is free software; see the file named COPYING in the distribution. There is
+NO WARRANTY; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Compile-time info:
+ Bit width: 64-bit
+  Compiler: Microsoft Visual Studio 2022 (VC++ 14.44, build 35223)
+      GLib: 2.86.3
+ With:
+  +brotli                     +MaxMind
+  +Gcrypt 1.11.2-unknown      +nghttp2 1.65.0
+  +GnuTLS 3.8.12 and PKCS#11  +nghttp3 1.8.0
+  +Kerberos (MIT)             +PCRE2 10.47 2025-10-21
+  +libpcap                    +Snappy 1.1.9
+  +libsmi 0.5.0               +xxhash 0.8.3
+  +libxml2 2.15.1             +zlib 1.3.1
+  +Lua 5.4.6 (UfW patched)    +zlib-ng 2.2.3
+  +LZ4 1.10.0                 +Zstandard 1.5.7
+
+Runtime info:
+      OS: 64-bit Windows 11 (26H2), build 26300
+     CPU: Intel(R) Core(TM) i7-14650HX (with SSE4.2)
+  Memory: 32370 MB of physical memory
+    GLib: 2.86.3
+  Locale: LC_TYPE=English_United States.utf8
+ Plugins: supported, 0 loaded
+ With:
+  +brotli 1.2.0                +nghttp3 1.8.0
+  +c-ares 1.34.6               +Npcap 1.78, libpcap 1.10.4
+  +Gcrypt 1.11.2-unknown       +PCRE2 10.47 2025-10-21
+  +GnuTLS 3.8.12               +xxhash 803
+  +LZ4 1.10.0                  +Zstandard 1.5.7
+  +nghttp2 1.65.0

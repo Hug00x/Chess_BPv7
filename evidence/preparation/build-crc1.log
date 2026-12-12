@@ -1,0 +1,627 @@
+ Image dtn-chess-bpa:dc26e2ad-crc1 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 762B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.76kB 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#3 DONE 0.2s
+
+#4 [internal] load metadata for docker.io/library/rust:slim-bookworm@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc
+#4 DONE 0.2s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 94B 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [stage-1 1/6] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#7 resolve docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e 0.1s done
+#7 DONE 0.1s
+
+#8 [build 1/9] FROM docker.io/library/rust:slim-bookworm@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc
+#8 resolve docker.io/library/rust:slim-bookworm@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc 0.1s done
+#8 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 520B 0.0s done
+#6 DONE 0.1s
+
+#9 [build 2/9] RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl gcc libc6-dev patch     && rm -rf /var/lib/apt/lists/*
+#9 0.442 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#9 0.478 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#9 0.491 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#9 0.525 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#9 0.688 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#9 0.688 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [391 kB]
+#9 1.298 Fetched 9429 kB in 1s (10.7 MB/s)
+#9 1.298 Reading package lists...
+#9 1.660 Reading package lists...
+#9 2.006 Building dependency tree...
+#9 2.083 Reading state information...
+#9 2.188 ca-certificates is already the newest version (20250419~deb12u2).
+#9 2.188 gcc is already the newest version (4:12.2.0-3).
+#9 2.188 The following additional packages will be installed:
+#9 2.188   libbrotli1 libc-bin libc-dev-bin libc6 libcurl4 libldap-2.5-0 libnghttp2-14
+#9 2.188   libpsl5 librtmp1 libsasl2-2 libsasl2-modules-db libssh2-1
+#9 2.188 Suggested packages:
+#9 2.188   glibc-doc libc-l10n locales libnss-nis libnss-nisplus manpages-dev ed
+#9 2.188   diffutils-doc
+#9 2.188 Recommended packages:
+#9 2.188   manpages manpages-dev libc-devtools libldap-common publicsuffix
+#9 2.188   libsasl2-modules
+#9 2.236 The following NEW packages will be installed:
+#9 2.236   curl libbrotli1 libcurl4 libldap-2.5-0 libnghttp2-14 libpsl5 librtmp1
+#9 2.236   libsasl2-2 libsasl2-modules-db libssh2-1 patch
+#9 2.237 The following packages will be upgraded:
+#9 2.237   libc-bin libc-dev-bin libc6 libc6-dev
+#9 2.282 4 upgraded, 11 newly installed, 0 to remove and 15 not upgraded.
+#9 2.282 Need to get 7056 kB of archives.
+#9 2.282 After this operation, 4060 kB of additional disk space will be used.
+#9 2.282 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 libc6-dev amd64 2.36-9+deb12u15 [1904 kB]
+#9 2.358 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 libc-dev-bin amd64 2.36-9+deb12u15 [48.4 kB]
+#9 2.371 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 libc6 amd64 2.36-9+deb12u15 [2757 kB]
+#9 2.413 Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 libc-bin amd64 2.36-9+deb12u15 [610 kB]
+#9 2.431 Get:5 http://deb.debian.org/debian-security bookworm-security/main amd64 libbrotli1 amd64 1.0.9-2+deb12u1 [275 kB]
+#9 2.433 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg-10+deb12u1 [20.5 kB]
+#9 2.433 Get:7 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-2 amd64 2.1.28+dfsg-10+deb12u1 [59.9 kB]
+#9 2.488 Get:8 http://deb.debian.org/debian bookworm/main amd64 libldap-2.5-0 amd64 2.5.13+dfsg-5 [183 kB]
+#9 2.489 Get:9 http://deb.debian.org/debian bookworm/main amd64 libnghttp2-14 amd64 1.52.0-1+deb12u3 [72.4 kB]
+#9 2.490 Get:10 http://deb.debian.org/debian bookworm/main amd64 libpsl5 amd64 0.21.2-1 [58.7 kB]
+#9 2.491 Get:11 http://deb.debian.org/debian bookworm/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b2 [60.8 kB]
+#9 2.491 Get:12 http://deb.debian.org/debian-security bookworm-security/main amd64 libssh2-1 amd64 1.10.0-3+deb12u1 [176 kB]
+#9 2.492 Get:13 http://deb.debian.org/debian bookworm/main amd64 libcurl4 amd64 7.88.1-10+deb12u15 [392 kB]
+#9 2.495 Get:14 http://deb.debian.org/debian bookworm/main amd64 curl amd64 7.88.1-10+deb12u15 [316 kB]
+#9 2.511 Get:15 http://deb.debian.org/debian-security bookworm-security/main amd64 patch amd64 2.7.6-7+deb12u1 [123 kB]
+#9 2.652 debconf: delaying package configuration, since apt-utils is not installed
+#9 2.683 Fetched 7056 kB in 0s (26.0 MB/s)
+#9 2.731 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 9042 files and directories currently installed.)
+#9 2.762 Preparing to unpack .../libc6-dev_2.36-9+deb12u15_amd64.deb ...
+#9 2.818 Unpacking libc6-dev:amd64 (2.36-9+deb12u15) over (2.36-9+deb12u14) ...
+#9 8.731 Preparing to unpack .../libc-dev-bin_2.36-9+deb12u15_amd64.deb ...
+#9 8.789 Unpacking libc-dev-bin (2.36-9+deb12u15) over (2.36-9+deb12u14) ...
+#9 8.990 Preparing to unpack .../libc6_2.36-9+deb12u15_amd64.deb ...
+#9 9.113 debconf: unable to initialize frontend: Dialog
+#9 9.113 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#9 9.113 debconf: falling back to frontend: Readline
+#9 9.114 debconf: unable to initialize frontend: Readline
+#9 9.114 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#9 9.114 debconf: falling back to frontend: Teletype
+#9 9.165 Unpacking libc6:amd64 (2.36-9+deb12u15) over (2.36-9+deb12u14) ...
+#9 12.01 Setting up libc6:amd64 (2.36-9+deb12u15) ...
+#9 12.08 debconf: unable to initialize frontend: Dialog
+#9 12.08 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#9 12.08 debconf: falling back to frontend: Readline
+#9 12.08 debconf: unable to initialize frontend: Readline
+#9 12.08 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#9 12.08 debconf: falling back to frontend: Teletype
+#9 13.19 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 9043 files and directories currently installed.)
+#9 13.19 Preparing to unpack .../libc-bin_2.36-9+deb12u15_amd64.deb ...
+#9 13.23 Unpacking libc-bin (2.36-9+deb12u15) over (2.36-9+deb12u14) ...
+#9 13.53 Setting up libc-bin (2.36-9+deb12u15) ...
+#9 13.72 Selecting previously unselected package libbrotli1:amd64.
+#9 13.72 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 9043 files and directories currently installed.)
+#9 13.73 Preparing to unpack .../00-libbrotli1_1.0.9-2+deb12u1_amd64.deb ...
+#9 13.75 Unpacking libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#9 13.83 Selecting previously unselected package libsasl2-modules-db:amd64.
+#9 13.83 Preparing to unpack .../01-libsasl2-modules-db_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#9 13.84 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#9 13.92 Selecting previously unselected package libsasl2-2:amd64.
+#9 13.92 Preparing to unpack .../02-libsasl2-2_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#9 13.93 Unpacking libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#9 14.01 Selecting previously unselected package libldap-2.5-0:amd64.
+#9 14.01 Preparing to unpack .../03-libldap-2.5-0_2.5.13+dfsg-5_amd64.deb ...
+#9 14.02 Unpacking libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#9 14.11 Selecting previously unselected package libnghttp2-14:amd64.
+#9 14.11 Preparing to unpack .../04-libnghttp2-14_1.52.0-1+deb12u3_amd64.deb ...
+#9 14.12 Unpacking libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#9 14.20 Selecting previously unselected package libpsl5:amd64.
+#9 14.20 Preparing to unpack .../05-libpsl5_0.21.2-1_amd64.deb ...
+#9 14.21 Unpacking libpsl5:amd64 (0.21.2-1) ...
+#9 14.29 Selecting previously unselected package librtmp1:amd64.
+#9 14.30 Preparing to unpack .../06-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_amd64.deb ...
+#9 14.31 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#9 14.38 Selecting previously unselected package libssh2-1:amd64.
+#9 14.39 Preparing to unpack .../07-libssh2-1_1.10.0-3+deb12u1_amd64.deb ...
+#9 14.40 Unpacking libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#9 14.48 Selecting previously unselected package libcurl4:amd64.
+#9 14.48 Preparing to unpack .../08-libcurl4_7.88.1-10+deb12u15_amd64.deb ...
+#9 14.49 Unpacking libcurl4:amd64 (7.88.1-10+deb12u15) ...
+#9 14.56 Selecting previously unselected package curl.
+#9 14.56 Preparing to unpack .../09-curl_7.88.1-10+deb12u15_amd64.deb ...
+#9 14.57 Unpacking curl (7.88.1-10+deb12u15) ...
+#9 14.64 Selecting previously unselected package patch.
+#9 14.64 Preparing to unpack .../10-patch_2.7.6-7+deb12u1_amd64.deb ...
+#9 14.65 Unpacking patch (2.7.6-7+deb12u1) ...
+#9 14.72 Setting up libpsl5:amd64 (0.21.2-1) ...
+#9 14.76 Setting up libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#9 14.79 Setting up libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#9 14.82 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#9 14.85 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#9 14.89 Setting up patch (2.7.6-7+deb12u1) ...
+#9 14.92 Setting up libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#9 14.95 Setting up libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#9 14.98 Setting up libc-dev-bin (2.36-9+deb12u15) ...
+#9 15.01 Setting up libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#9 15.04 Setting up libcurl4:amd64 (7.88.1-10+deb12u15) ...
+#9 15.08 Setting up libc6-dev:amd64 (2.36-9+deb12u15) ...
+#9 15.11 Setting up curl (7.88.1-10+deb12u15) ...
+#9 15.14 Processing triggers for libc-bin (2.36-9+deb12u15) ...
+#9 DONE 15.3s
+
+#10 [build 3/9] RUN curl --fail --location --retry 3 "https://codeload.github.com/dtn7/dtn7-rs/tar.gz/dc26e2adcb506227d3c205bb25aa1a003d6688fd"     | tar -xz -C /opt && mv "/opt/dtn7-rs-dc26e2adcb506227d3c205bb25aa1a003d6688fd" /opt/dtn7
+#10 0.351   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+#10 0.351                                  Dload  Upload   Total   Spent    Left  Speed
+#10 0.351   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 13095    0 13095    0     0  31679      0 --:--:-- --:--:-- --:--:-- 31630100 7094k    0 7094k    0     0  6267k      0 --:--:--  0:00:01 --:--:-- 6273k
+#10 DONE 1.6s
+
+#11 [build 4/9] WORKDIR /opt/dtn7
+#11 DONE 0.1s
+
+#12 [build 5/9] RUN sed -i '/    "examples"/d' Cargo.toml
+#12 DONE 0.3s
+
+#13 [build 6/9] COPY dtn7.Cargo.lock ./Cargo.lock
+#13 DONE 0.1s
+
+#14 [build 7/9] COPY patches /patches
+#14 DONE 0.2s
+
+#15 [build 8/9] RUN patch -p1 < /patches/finalize-crc.patch
+#15 0.299 patching file core/dtn7/src/dtnd/ws.rs
+#15 0.299 patching file core/dtn7/src/dtnd/httpd.rs
+#15 DONE 0.3s
+
+#16 [build 9/9] RUN cargo build --locked --release --jobs 2 --no-default-features --features store_sled -p dtn7     --bin dtnd --bin dtnsend --bin dtnrecv --bin dtnquery
+#16 0.556     Updating crates.io index
+#16 2.957  Downloading crates ...
+#16 3.055   Downloaded anstyle-query v1.0.2
+#16 3.065   Downloaded anstyle v1.0.6
+#16 3.066   Downloaded anstream v0.6.13
+#16 3.069   Downloaded anstyle-parse v0.2.3
+#16 3.084   Downloaded aho-corasick v1.1.3
+#16 3.088   Downloaded crc v3.4.0
+#16 3.090   Downloaded mime v0.3.17
+#16 3.091   Downloaded num-derive v0.4.2
+#16 3.092   Downloaded block-buffer v0.10.4
+#16 3.093   Downloaded clap_derive v4.5.4
+#16 3.094   Downloaded futures-sink v0.3.30
+#16 3.095   Downloaded anyhow v1.0.104
+#16 3.097   Downloaded lazy_static v1.4.0
+#16 3.098   Downloaded cpufeatures v0.2.17
+#16 3.099   Downloaded clap_lex v0.7.0
+#16 3.100   Downloaded errno v0.3.8
+#16 3.101   Downloaded cfg-if v1.0.5
+#16 3.102   Downloaded idna_adapter v1.2.2
+#16 3.103   Downloaded num-traits v0.2.18
+#16 3.107   Downloaded instant v0.1.13
+#16 3.108   Downloaded generic-array v0.14.7
+#16 3.109   Downloaded glob-match v0.2.1
+#16 3.109   Downloaded http-body v0.4.6
+#16 3.111   Downloaded axum-core v0.2.9
+#16 3.112   Downloaded crc-catalog v2.5.0
+#16 3.113   Downloaded matchit v0.5.0
+#16 3.114   Downloaded futures-core v0.3.30
+#16 3.116   Downloaded enum-ordinalize-derive v4.3.1
+#16 3.116   Downloaded fastrand v2.0.2
+#16 3.118   Downloaded futures-io v0.3.30
+#16 3.119   Downloaded autocfg v1.2.0
+#16 3.120   Downloaded colorchoice v1.0.0
+#16 3.121   Downloaded form_urlencoded v1.2.2
+#16 3.122   Downloaded futures-macro v0.3.30
+#16 3.122   Downloaded fxhash v0.2.1
+#16 3.123   Downloaded displaydoc v0.2.7
+#16 3.125   Downloaded nanorand v0.8.0
+#16 3.127   Downloaded heck v0.5.0
+#16 3.128   Downloaded httpdate v1.0.3
+#16 3.129   Downloaded byteorder v1.5.0
+#16 3.131   Downloaded futures-task v0.3.30
+#16 3.132   Downloaded nom v7.1.3
+#16 3.136   Downloaded clap v4.5.4
+#16 3.143   Downloaded crossbeam-epoch v0.9.18
+#16 3.145   Downloaded fs2 v0.4.3
+#16 3.146   Downloaded equivalent v1.0.1
+#16 3.147   Downloaded fnv v1.0.7
+#16 3.148   Downloaded if-addrs v0.13.3
+#16 3.149   Downloaded is-terminal v0.4.12
+#16 3.151   Downloaded humansize v2.1.3
+#16 3.153   Downloaded serde_bytes v0.11.19
+#16 3.154   Downloaded crypto-common v0.1.7
+#16 3.155   Downloaded http-range-header v0.3.1
+#16 3.156   Downloaded enum-ordinalize v4.3.0
+#16 3.157   Downloaded sha-1 v0.10.1
+#16 3.159   Downloaded crc32fast v1.4.0
+#16 3.160   Downloaded getrandom v0.2.17
+#16 3.162   Downloaded itoa v1.0.18
+#16 3.163   Downloaded bitflags v2.13.2
+#16 3.166   Downloaded crossbeam-utils v0.8.19
+#16 3.169   Downloaded config v0.14.0
+#16 3.176   Downloaded tinystr v0.8.4
+#16 3.178   Downloaded clap_builder v4.5.2
+#16 3.184   Downloaded bitflags v1.3.2
+#16 3.187   Downloaded humantime v2.4.0
+#16 3.189   Downloaded async-trait v0.1.79
+#16 3.191   Downloaded futures-channel v0.3.30
+#16 3.193   Downloaded zmij v1.0.23
+#16 3.194   Downloaded digest v0.10.7
+#16 3.196   Downloaded lock_api v0.4.11
+#16 3.197   Downloaded educe v0.5.11
+#16 3.203   Downloaded data-encoding v2.11.1
+#16 3.203   Downloaded dtn7-plus v0.9.0
+#16 3.205   Downloaded zerovec-derive v0.11.6
+#16 3.207   Downloaded half v1.8.3
+#16 3.209   Downloaded enum_dispatch v0.3.13
+#16 3.210   Downloaded litemap v0.8.3
+#16 3.213   Downloaded httparse v1.10.1
+#16 3.215   Downloaded env_logger v0.10.2
+#16 3.217   Downloaded futures-executor v0.3.30
+#16 3.218   Downloaded bytes v1.12.1
+#16 3.221   Downloaded futures v0.3.30
+#16 3.224   Downloaded getrandom v0.3.4
+#16 3.226   Downloaded icu_provider v2.3.1
+#16 3.228   Downloaded base64 v0.13.1
+#16 3.230   Downloaded base64 v0.22.1
+#16 3.236   Downloaded attohttpc v0.29.2
+#16 3.241   Downloaded icu_normalizer_data v2.3.0
+#16 3.244   Downloaded log v0.4.34
+#16 3.247   Downloaded flume v0.11.1
+#16 3.251   Downloaded icu_locale_core v2.3.0
+#16 3.257   Downloaded mdns-sd v0.11.5
+#16 3.260   Downloaded icu_properties v2.3.0
+#16 3.263   Downloaded indexmap v2.2.6
+#16 3.266   Downloaded attohttpc v0.30.1
+#16 3.270   Downloaded scopeguard v1.2.0
+#16 3.271   Downloaded sync_wrapper v0.1.2
+#16 3.272   Downloaded tracing-core v0.1.32
+#16 3.274   Downloaded bp7 v0.12.0
+#16 3.278   Downloaded memchr v2.8.3
+#16 3.282   Downloaded http v0.2.12
+#16 3.284   Downloaded icu_collections v2.3.0
+#16 3.289   Downloaded libm v0.2.8
+#16 3.294   Downloaded minimal-lexical v0.2.1
+#16 3.297   Downloaded http v1.5.0
+#16 3.299   Downloaded mio v0.8.11
+#16 3.303   Downloaded idna v1.1.0
+#16 3.306   Downloaded zerovec v0.11.8
+#16 3.310   Downloaded axum v0.5.17
+#16 3.314   Downloaded futures-util v0.3.30
+#16 3.322   Downloaded hashbrown v0.14.3
+#16 3.326   Downloaded serde_urlencoded v0.7.1
+#16 3.327   Downloaded try-lock v0.2.5
+#16 3.328   Downloaded icu_properties_data v2.3.0
+#16 3.334   Downloaded hyper v0.14.28
+#16 3.340   Downloaded thiserror-impl v1.0.69
+#16 3.341   Downloaded thiserror-impl v2.0.21
+#16 3.342   Downloaded num_cpus v1.16.0
+#16 3.345   Downloaded percent-encoding v2.3.2
+#16 3.345   Downloaded pretty_env_logger v0.5.0
+#16 3.346   Downloaded rand_chacha v0.3.1
+#16 3.347   Downloaded serde_spanned v0.6.5
+#16 3.347   Downloaded sha1 v0.10.7
+#16 3.348   Downloaded strsim v0.11.1
+#16 3.349   Downloaded tokio-macros v2.2.0
+#16 3.350   Downloaded tokio-serde v0.9.0
+#16 3.351   Downloaded tower-layer v0.3.2
+#16 3.352   Downloaded tower-service v0.3.2
+#16 3.353   Downloaded utf-8 v0.7.6
+#16 3.354   Downloaded utf8_iter v1.0.4
+#16 3.355   Downloaded utf8parse v0.2.1
+#16 3.355   Downloaded want v0.3.1
+#16 3.356   Downloaded yoke-derive v0.8.4
+#16 3.357   Downloaded zerofrom v0.1.8
+#16 3.357   Downloaded zerofrom-derive v0.1.8
+#16 3.358   Downloaded icu_normalizer v2.3.0
+#16 3.365   Downloaded pathdiff v0.2.1
+#16 3.366   Downloaded libc v0.2.191
+#16 3.406   Downloaded stable_deref_trait v1.2.1
+#16 3.406   Downloaded linux-raw-sys v0.4.13
+#16 3.428   Downloaded toml_datetime v0.6.5
+#16 3.428   Downloaded pin-utils v0.1.0
+#16 3.429   Downloaded quote v1.0.47
+#16 3.431   Downloaded slab v0.4.9
+#16 3.432   Downloaded tinytemplate v1.2.1
+#16 3.433   Downloaded ppv-lite86 v0.2.21
+#16 3.434   Downloaded rand_chacha v0.9.0
+#16 3.434   Downloaded termcolor v1.4.1
+#16 3.435   Downloaded synstructure v0.14.0
+#16 3.436   Downloaded thiserror v2.0.21
+#16 3.440   Downloaded potential_utf v0.1.6
+#16 3.440   Downloaded thiserror v1.0.69
+#16 3.443   Downloaded writeable v0.6.4
+#16 3.445   Downloaded parking_lot_core v0.8.6
+#16 3.446   Downloaded tokio-tungstenite v0.21.0
+#16 3.448   Downloaded tokio-tungstenite v0.17.2
+#16 3.449   Downloaded toml v0.8.12
+#16 3.451   Downloaded parking_lot v0.11.2
+#16 3.453   Downloaded version_check v0.9.5
+#16 3.454   Downloaded pin-project-internal v1.1.5
+#16 3.455   Downloaded pin-project-lite v0.2.14
+#16 3.459   Downloaded ryu v1.0.23
+#16 3.461   Downloaded parking_lot v0.12.1
+#16 3.463   Downloaded tungstenite v0.21.0
+#16 3.465   Downloaded rand_core v0.6.4
+#16 3.466   Downloaded web-time v1.1.0
+#16 3.467   Downloaded spin v0.9.8
+#16 3.470   Downloaded tempfile v3.10.1
+#16 3.472   Downloaded serde_cbor v0.11.2
+#16 3.474   Downloaded parking_lot_core v0.9.9
+#16 3.475   Downloaded smallvec v1.13.2
+#16 3.477   Downloaded unicode-ident v1.0.27
+#16 3.479   Downloaded once_cell v1.21.4
+#16 3.481   Downloaded yoke v0.8.3
+#16 3.483   Downloaded rand_core v0.9.5
+#16 3.484   Downloaded polling v2.8.0
+#16 3.487   Downloaded pin-project v1.1.5
+#16 3.495   Downloaded serde_derive v1.0.229
+#16 3.497   Downloaded tracing v0.1.40
+#16 3.500   Downloaded serde_core v1.0.229
+#16 3.503   Downloaded proc-macro2 v1.0.107
+#16 3.505   Downloaded tungstenite v0.27.0
+#16 3.508   Downloaded socket2 v0.5.6
+#16 3.509   Downloaded tungstenite v0.17.3
+#16 3.511   Downloaded serde v1.0.229
+#16 3.514   Downloaded rand v0.8.8
+#16 3.516   Downloaded rand v0.9.5
+#16 3.520   Downloaded tokio-util v0.7.10
+#16 3.525   Downloaded tower v0.4.13
+#16 3.533   Downloaded typenum v1.20.1
+#16 3.536   Downloaded url v2.5.8
+#16 3.538   Downloaded zerotrie v0.2.5
+#16 3.542   Downloaded syn v2.0.119
+#16 3.549   Downloaded tower-http v0.3.5
+#16 3.555   Downloaded toml_edit v0.22.9
+#16 3.569   Downloaded winnow v0.6.5
+#16 3.576   Downloaded serde_json v1.0.154
+#16 3.581   Downloaded regex v1.10.4
+#16 3.591   Downloaded syn v3.0.9
+#16 3.598   Downloaded zerocopy v0.8.63
+#16 3.613   Downloaded regex-syntax v0.8.3
+#16 3.619   Downloaded rustix v0.38.32
+#16 3.637   Downloaded sled v0.34.7
+#16 3.644   Downloaded regex-automata v0.4.6
+#16 3.657   Downloaded tokio v1.37.0
+#16 4.191    Compiling proc-macro2 v1.0.107
+#16 4.191    Compiling unicode-ident v1.0.27
+#16 4.434    Compiling quote v1.0.47
+#16 4.620    Compiling libc v0.2.191
+#16 5.024    Compiling syn v3.0.9
+#16 6.137    Compiling syn v2.0.119
+#16 6.550    Compiling cfg-if v1.0.5
+#16 6.568    Compiling autocfg v1.2.0
+#16 6.685    Compiling synstructure v0.14.0
+#16 6.895    Compiling zerofrom-derive v0.1.8
+#16 7.184    Compiling memchr v2.8.3
+#16 7.878    Compiling zerofrom v0.1.8
+#16 7.912    Compiling yoke-derive v0.8.4
+#16 7.923    Compiling stable_deref_trait v1.2.1
+#16 7.938    Compiling itoa v1.0.18
+#16 8.031    Compiling zerovec-derive v0.11.6
+#16 8.169    Compiling yoke v0.8.3
+#16 8.254    Compiling log v0.4.34
+#16 8.345    Compiling bytes v1.12.1
+#16 8.443    Compiling zerovec v0.11.8
+#16 8.745    Compiling displaydoc v0.2.7
+#16 8.770    Compiling smallvec v1.13.2
+#16 8.875    Compiling serde_core v1.0.229
+#16 8.985    Compiling tinystr v0.8.4
+#16 9.210    Compiling futures-core v0.3.30
+#16 9.289    Compiling futures-sink v0.3.30
+#16 9.315    Compiling litemap v0.8.3
+#16 9.387    Compiling version_check v0.9.5
+#16 9.477    Compiling writeable v0.6.4
+#16 9.582    Compiling icu_locale_core v2.3.0
+#16 10.15    Compiling generic-array v0.14.7
+#16 10.19    Compiling zerotrie v0.2.5
+#16 10.38    Compiling potential_utf v0.1.6
+#16 10.43    Compiling serde v1.0.229
+#16 10.49    Compiling utf8_iter v1.0.4
+#16 10.54    Compiling pin-project-lite v0.2.14
+#16 10.56    Compiling icu_properties_data v2.3.0
+#16 10.60    Compiling icu_normalizer_data v2.3.0
+#16 10.64    Compiling zerocopy v0.8.63
+#16 10.75    Compiling icu_collections v2.3.0
+#16 11.38    Compiling icu_provider v2.3.1
+#16 11.79    Compiling serde_derive v1.0.229
+#16 11.94    Compiling typenum v1.20.1
+#16 13.29    Compiling slab v0.4.9
+#16 13.35    Compiling icu_normalizer v2.3.0
+#16 13.99    Compiling icu_properties v2.3.0
+#16 14.49    Compiling ppv-lite86 v0.2.21
+#16 14.66    Compiling percent-encoding v2.3.2
+#16 14.75    Compiling form_urlencoded v1.2.2
+#16 14.86    Compiling idna_adapter v1.2.2
+#16 14.89    Compiling block-buffer v0.10.4
+#16 14.93    Compiling crypto-common v0.1.7
+#16 14.94    Compiling futures-channel v0.3.30
+#16 14.96    Compiling futures-macro v0.3.30
+#16 15.02    Compiling pin-utils v0.1.0
+#16 15.04    Compiling futures-io v0.3.30
+#16 15.10    Compiling futures-task v0.3.30
+#16 15.15    Compiling httparse v1.10.1
+#16 15.21    Compiling futures-util v0.3.30
+#16 15.24    Compiling digest v0.10.7
+#16 15.31    Compiling idna v1.1.0
+#16 16.45    Compiling socket2 v0.5.6
+#16 16.68    Compiling getrandom v0.3.4
+#16 16.76    Compiling cpufeatures v0.2.17
+#16 16.78    Compiling url v2.5.8
+#16 17.08    Compiling tokio-macros v2.2.0
+#16 17.25    Compiling lock_api v0.4.11
+#16 17.29    Compiling getrandom v0.2.17
+#16 17.37    Compiling num_cpus v1.16.0
+#16 17.85    Compiling mio v0.8.11
+#16 18.08    Compiling fnv v1.0.7
+#16 18.10    Compiling zmij v1.0.23
+#16 18.15    Compiling http v0.2.12
+#16 18.16    Compiling tokio v1.37.0
+#16 19.18    Compiling rand_core v0.6.4
+#16 19.37    Compiling scopeguard v1.2.0
+#16 19.39    Compiling thiserror v1.0.69
+#16 19.46    Compiling byteorder v1.5.0
+#16 19.55    Compiling once_cell v1.21.4
+#16 19.63    Compiling serde_json v1.0.154
+#16 19.67    Compiling utf-8 v0.7.6
+#16 19.73    Compiling tracing-core v0.1.32
+#16 20.25    Compiling rand_chacha v0.3.1
+#16 20.63    Compiling http v1.5.0
+#16 21.59    Compiling thiserror-impl v1.0.69
+#16 23.28    Compiling rand v0.8.8
+#16 23.44    Compiling tracing v0.1.40
+#16 23.59    Compiling pin-project-internal v1.1.5
+#16 23.63    Compiling thiserror v2.0.21
+#16 23.71    Compiling tower-service v0.3.2
+#16 23.75    Compiling rand_core v0.9.5
+#16 23.83    Compiling http-body v0.4.6
+#16 23.92    Compiling sha1 v0.10.7
+#16 23.96    Compiling pin-project v1.1.5
+#16 23.98    Compiling aho-corasick v1.1.3
+#16 24.14    Compiling thiserror-impl v2.0.21
+#16 24.58    Compiling regex-syntax v0.8.3
+#16 26.87    Compiling crossbeam-utils v0.8.19
+#16 26.94    Compiling async-trait v0.1.79
+#16 26.99    Compiling equivalent v1.0.1
+#16 27.01    Compiling data-encoding v2.11.1
+#16 27.88    Compiling tower-layer v0.3.2
+#16 27.95    Compiling utf8parse v0.2.1
+#16 27.97    Compiling parking_lot_core v0.8.6
+#16 28.02    Compiling humantime v2.4.0
+#16 28.20    Compiling bitflags v2.13.2
+#16 28.35    Compiling hashbrown v0.14.3
+#16 28.47    Compiling anstyle-parse v0.2.3
+#16 28.55    Compiling regex-automata v0.4.6
+#16 28.67    Compiling indexmap v2.2.6
+#16 29.01    Compiling rand_chacha v0.9.0
+#16 29.21    Compiling sha-1 v0.10.1
+#16 29.40    Compiling serde_spanned v0.6.5
+#16 29.44    Compiling toml_datetime v0.6.5
+#16 29.55    Compiling enum-ordinalize-derive v4.3.1
+#16 29.71    Compiling polling v2.8.0
+#16 29.75    Compiling instant v0.1.13
+#16 29.78    Compiling try-lock v0.2.5
+#16 29.80    Compiling base64 v0.22.1
+#16 30.01    Compiling base64 v0.13.1
+#16 30.16    Compiling anstyle v1.0.6
+#16 30.26    Compiling winnow v0.6.5
+#16 31.22    Compiling libm v0.2.8
+#16 31.26    Compiling anstyle-query v1.0.2
+#16 31.28    Compiling colorchoice v1.0.0
+#16 31.31    Compiling half v1.8.3
+#16 31.48    Compiling crc32fast v1.4.0
+#16 31.54    Compiling parking_lot_core v0.9.9
+#16 31.60    Compiling anyhow v1.0.104
+#16 31.67    Compiling crc-catalog v2.5.0
+#16 31.70    Compiling rustix v0.38.32
+#16 31.82    Compiling crc v3.4.0
+#16 31.93    Compiling serde_cbor v0.11.2
+#16 32.43    Compiling anstream v0.6.13
+#16 32.63    Compiling toml_edit v0.22.9
+#16 34.45    Compiling tungstenite v0.17.3
+#16 35.58    Compiling want v0.3.1
+#16 35.77    Compiling regex v1.10.4
+#16 36.40    Compiling enum-ordinalize v4.3.0
+#16 36.41    Compiling rand v0.9.5
+#16 37.27    Compiling tower v0.4.13
+#16 37.43    Compiling spin v0.9.8
+#16 37.50    Compiling nanorand v0.8.0
+#16 37.63    Compiling serde_bytes v0.11.19
+#16 37.71    Compiling num-traits v0.2.18
+#16 37.75    Compiling is-terminal v0.4.12
+#16 37.77    Compiling heck v0.5.0
+#16 37.83    Compiling http-range-header v0.3.1
+#16 37.99    Compiling ryu v1.0.23
+#16 38.01    Compiling web-time v1.1.0
+#16 38.02    Compiling termcolor v1.4.1
+#16 38.11    Compiling clap_lex v0.7.0
+#16 38.21    Compiling mime v0.3.17
+#16 38.24    Compiling minimal-lexical v0.2.1
+#16 38.36    Compiling strsim v0.11.1
+#16 38.43    Compiling bitflags v1.3.2
+#16 38.44    Compiling linux-raw-sys v0.4.13
+#16 38.58    Compiling httpdate v1.0.3
+#16 38.72    Compiling hyper v0.14.28
+#16 40.26    Compiling clap_builder v4.5.2
+#16 42.53    Compiling tower-http v0.3.5
+#16 42.93    Compiling nom v7.1.3
+#16 43.82    Compiling axum-core v0.2.9
+#16 44.57    Compiling env_logger v0.10.2
+#16 45.51    Compiling serde_urlencoded v0.7.1
+#16 45.60    Compiling bp7 v0.12.0
+#16 46.41    Compiling clap_derive v4.5.4
+#16 47.19    Compiling flume v0.11.1
+#16 47.31    Compiling crossbeam-epoch v0.9.18
+#16 47.48    Compiling tungstenite v0.27.0
+#16 48.92    Compiling educe v0.5.11
+#16 49.16    Compiling parking_lot v0.11.2
+#16 49.31    Compiling tokio-tungstenite v0.17.2
+#16 49.42    Compiling toml v0.8.12
+#16 50.68    Compiling attohttpc v0.30.1
+#16 50.92    Compiling tungstenite v0.21.0
+#16 52.14    Compiling fxhash v0.2.1
+#16 52.17    Compiling futures-executor v0.3.30
+#16 52.38    Compiling fs2 v0.4.3
+#16 52.43    Compiling if-addrs v0.13.3
+#16 52.44    Compiling matchit v0.5.0
+#16 52.56    Compiling pathdiff v0.2.1
+#16 52.59    Compiling lazy_static v1.4.0
+#16 52.70    Compiling fastrand v2.0.2
+#16 52.71    Compiling sync_wrapper v0.1.2
+#16 52.73    Compiling axum v0.5.17
+#16 52.81    Compiling tempfile v3.10.1
+#16 53.17    Compiling enum_dispatch v0.3.13
+#16 53.46    Compiling config v0.14.0
+#16 54.82    Compiling dtn7-codegen v0.1.2 (/opt/dtn7/core/codegen)
+#16 54.92    Compiling mdns-sd v0.11.5
+#16 55.88    Compiling sled v0.34.7
+#16 59.58    Compiling futures v0.3.30
+#16 59.60    Compiling tokio-tungstenite v0.21.0
+#16 59.71    Compiling dtn7-plus v0.9.0
+#16 60.92    Compiling parking_lot v0.12.1
+#16 61.38    Compiling humansize v2.1.3
+#16 61.42    Compiling tokio-serde v0.9.0
+#16 61.82    Compiling clap v4.5.4
+#16 61.84    Compiling pretty_env_logger v0.5.0
+#16 61.97    Compiling attohttpc v0.29.2
+#16 63.74    Compiling tokio-util v0.7.10
+#16 64.18    Compiling tinytemplate v1.2.1
+#16 64.50    Compiling num-derive v0.4.2
+#16 64.80    Compiling glob-match v0.2.1
+#16 64.85    Compiling dtn7 v0.22.0 (/opt/dtn7/core/dtn7)
+#16 91.75     Finished `release` profile [optimized] target(s) in 1m 31s
+#16 DONE 92.0s
+
+#17 [stage-1 2/6] RUN apt-get update && apt-get install -y --no-install-recommends     ca-certificates curl iptables tcpdump python3 python3-cbor2 python3-websocket     && dpkg-query -W > /usr/local/share/package-versions.txt     && rm -rf /var/lib/apt/lists/*
+#17 CACHED
+
+#18 [stage-1 3/6] COPY --from=build /opt/dtn7/target/release/dtnd /opt/dtn7/target/release/dtnsend /opt/dtn7/target/release/dtnrecv /opt/dtn7/target/release/dtnquery /usr/local/bin/
+#18 DONE 0.2s
+
+#19 [stage-1 4/6] COPY --from=build /opt/dtn7/Cargo.lock /usr/local/share/dtn7/Cargo.lock
+#19 DONE 0.1s
+
+#20 [stage-1 5/6] COPY --from=build /opt/dtn7/LICENSE-MIT /opt/dtn7/LICENSE-APACHE /usr/local/share/dtn7/
+#20 DONE 0.1s
+
+#21 [stage-1 6/6] WORKDIR /data
+#21 DONE 0.1s
+
+#22 exporting to image
+#22 exporting layers
+#22 exporting layers 0.7s done
+#22 exporting manifest sha256:1f1f98f8af7081e15881f6f80747eaaf050a68136203b6e57cf36fd88a92187c 0.0s done
+#22 exporting config sha256:c0f36d454a72b522852a1cc6b1b605b5d375f7025240fac39cb3d3cb78230872 0.0s done
+#22 exporting attestation manifest sha256:7eaa8aef468ba70b503648f3fa17a10172a11e0ca37569ce6afcf5bb82457ac3
+#22 exporting attestation manifest sha256:7eaa8aef468ba70b503648f3fa17a10172a11e0ca37569ce6afcf5bb82457ac3 0.0s done
+#22 exporting manifest list sha256:b23919542db3c4f2fa5ee30aaa52c1ef7f35857e9f1bf5b8d346625d09258d33 0.0s done
+#22 naming to docker.io/library/dtn-chess-bpa:dc26e2ad-crc1 done
+#22 unpacking to docker.io/library/dtn-chess-bpa:dc26e2ad-crc1
+#22 unpacking to docker.io/library/dtn-chess-bpa:dc26e2ad-crc1 0.2s done
+#22 DONE 1.2s
+
+#23 resolving provenance for metadata file
+#23 DONE 0.0s
+ Image dtn-chess-bpa:dc26e2ad-crc1 Built 

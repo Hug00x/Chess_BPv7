@@ -1,0 +1,19 @@
+{
+  "run_id": "network-initial",
+  "parameters": {
+    "run_id": "network-initial",
+    "holds": [
+      10
+    ],
+    "expiry": true
+  },
+  "host_count": 1,
+  "results": [
+    {
+      "passed": false,
+      "error": "Bundle não entregue a moon: dtn://earth/lab-850381893259-0"
+    }
+  ],
+  "application_validated": false,
+  "timing": "observer_monotonic_includes_docker_exec_and_polling"
+}

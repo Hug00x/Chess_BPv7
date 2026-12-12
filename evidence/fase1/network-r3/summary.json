@@ -1,0 +1,42 @@
+{
+  "run_id": "network-r3",
+  "parameters": {
+    "run_id": "network-r3",
+    "holds": [
+      10,
+      60
+    ],
+    "expiry": true
+  },
+  "host_count": 1,
+  "results": [
+    {
+      "test": "T1-earth",
+      "passed": true,
+      "scope": "transport"
+    },
+    {
+      "test": "T1-moon",
+      "passed": true,
+      "scope": "transport"
+    },
+    {
+      "test": "T2-10s",
+      "passed": true,
+      "scope": "transport",
+      "isolation_s": 10
+    },
+    {
+      "test": "T2-60s",
+      "passed": true,
+      "scope": "transport",
+      "isolation_s": 60
+    },
+    {
+      "passed": false,
+      "error": "Expiração não observada no log; ausência de entrega é insuficiente"
+    }
+  ],
+  "application_validated": false,
+  "timing": "observer_monotonic_includes_docker_exec_and_polling"
+}

@@ -1,0 +1,3 @@
+# priority source destination next-hop
+1 ** dtn://moon/* dtn://relay/
+

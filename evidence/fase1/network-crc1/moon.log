@@ -1,0 +1,124 @@
+moon-1  |  2026-12-12T09:16:57.060Z DEBUG dtn7::dtnconfig > Loading config: /config/moon.toml
+moon-1  |  2026-12-12T09:16:57.080Z DEBUG dtn7::dtnconfig > ipv4: true
+moon-1  |  2026-12-12T09:16:57.080Z DEBUG dtn7::dtnconfig > ipv6: false
+moon-1  |  2026-12-12T09:16:57.080Z DEBUG dtn7::dtnconfig > announcing period: false
+moon-1  |  2026-12-12T09:16:57.080Z DEBUG dtn7::dtnconfig > debug: true
+moon-1  |  2026-12-12T09:16:57.080Z DEBUG dtn7::dtnconfig > nodeid: Dtn(1, DtnAddress("//moon/"))
+moon-1  |  2026-12-12T09:16:57.080Z DEBUG dtn7::dtnconfig > routing: "static"
+moon-1  |  2026-12-12T09:16:57.080Z DEBUG dtn7::dtnconfig > routing options: {"static": {"routes": "/config/moon.routes"}}
+moon-1  |  2026-12-12T09:16:57.080Z DEBUG dtn7::dtnconfig > workdir: "/data"
+moon-1  |  2026-12-12T09:16:57.080Z DEBUG dtn7::dtnconfig > db: "sled"
+moon-1  |  2026-12-12T09:16:57.080Z DEBUG dtn7::dtnconfig > webport: 3000
+moon-1  |  2026-12-12T09:16:57.080Z DEBUG dtn7::dtnconfig > discovery-listen-port: 3003
+moon-1  |  2026-12-12T09:16:57.080Z DEBUG dtn7::dtnconfig > janitor: 1s
+moon-1  |  2026-12-12T09:16:57.080Z DEBUG dtn7::dtnconfig > discovery-interval: 0ns
+moon-1  |  2026-12-12T09:16:57.080Z DEBUG dtn7::dtnconfig > discovery-transport: UdpMulticast
+moon-1  |  2026-12-12T09:16:57.080Z DEBUG dtn7::dtnconfig > discovery-peer-timeout: 20s
+moon-1  |  2026-12-12T09:16:57.080Z DEBUG dtn7::dtnconfig > Peer: DtnPeer { eid: Dtn(1, DtnAddress("//relay/")), addr: Ip(172.30.72.2), con_type: Static, period: None, cla_list: [("tcp", Some(4556))], services: {}, last_contact: 1797067017, fails: 0 }
+moon-1  |  2026-12-12T09:16:57.080Z DEBUG dtn7::dtnconfig > EID: "lab"
+moon-1  |  2026-12-12T09:16:57.080Z DEBUG dtn7::dtnconfig > EID: "chess"
+moon-1  |  2026-12-12T09:16:57.080Z DEBUG dtn7::dtnconfig > CLA: "tcp"
+moon-1  |  2026-12-12T09:16:57.080Z INFO  dtnd            > starting dtnd
+moon-1  |  2026-12-12T09:16:57.080Z INFO  dtn7::core::bpsec > BPSec: inactive, no security rules configured
+moon-1  |  2026-12-12T09:16:57.080Z INFO  dtn7::dtnd::daemon > Local Node ID: dtn://moon/
+moon-1  |  2026-12-12T09:16:57.080Z INFO  dtn7::dtnd::daemon > Work Dir: "/data"
+moon-1  |  2026-12-12T09:16:57.080Z INFO  dtn7::dtnd::daemon > DB Backend: sled
+moon-1  |  2026-12-12T09:16:57.103Z INFO  dtn7::dtnd::daemon > Announcement Interval: 0s
+moon-1  |  2026-12-12T09:16:57.103Z INFO  dtn7::dtnd::daemon > Janitor Interval: 1s
+moon-1  |  2026-12-12T09:16:57.103Z INFO  dtn7::dtnd::daemon > Peer Timeout: 20s
+moon-1  |  2026-12-12T09:16:57.103Z INFO  dtn7::dtnd::daemon > Web Port: 3000
+moon-1  |  2026-12-12T09:16:57.103Z INFO  dtn7::dtnd::daemon > Discovery Port: 3003
+moon-1  |  2026-12-12T09:16:57.103Z INFO  dtn7::dtnd::daemon > IPv4: true
+moon-1  |  2026-12-12T09:16:57.103Z INFO  dtn7::dtnd::daemon > IPv6: false
+moon-1  |  2026-12-12T09:16:57.103Z INFO  dtn7::dtnd::daemon > Generate Status Reports: false
+moon-1  |  2026-12-12T09:16:57.103Z DEBUG dtn7::routing      > Creating routing agent static
+moon-1  |  2026-12-12T09:16:57.103Z INFO  dtn7::dtnd::daemon > RoutingAgent: static
+moon-1  |  2026-12-12T09:16:57.103Z INFO  dtn7::dtnd::daemon > RoutingOptions: {"static": {"routes": "/config/moon.routes"}}
+moon-1  |  2026-12-12T09:16:57.103Z INFO  dtn7::dtnd::daemon > Adding CLA: TcpConvergenceLayer
+moon-1  |  2026-12-12T09:16:57.103Z DEBUG dtn7::cla::tcp     > Extension settings: {}
+moon-1  |  2026-12-12T09:16:57.103Z INFO  dtn7::dtnd::daemon > Adding static peer: tcp://172.30.72.2/relay
+moon-1  |  2026-12-12T09:16:57.103Z DEBUG dtn7               > Adding peer eid=relay
+moon-1  |  2026-12-12T09:16:57.103Z INFO  dtn7::core         > Registered new application agent for EID: dtn://moon/
+moon-1  |  2026-12-12T09:16:57.103Z INFO  dtn7::core         > Registered new application agent for EID: dtn://moon/lab
+moon-1  |  2026-12-12T09:16:57.103Z INFO  dtn7::core         > Registered new application agent for EID: dtn://moon/chess
+moon-1  |  2026-12-12T09:16:57.103Z INFO  dtn7::dtnd::daemon > Starting convergency layers
+moon-1  |  2026-12-12T09:16:57.103Z INFO  dtn7::dtnd::daemon > Setup TcpConvergenceLayer(TcpConvergenceLayer { local_addr: "0.0.0.0", local_port: 4556, refuse_existing_bundles: false, transfer_mru: 134217728, tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5869f048c930, tail_position: 0 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 1, rx_fields: "..." } } } })
+moon-1  |  2026-12-12T09:16:57.104Z DEBUG dtn7::dtnd::janitor > running janitor
+moon-1  |  2026-12-12T09:16:57.115Z DEBUG dtn7::routing::static_routing > Adding static route: #1: route from * to dtn://earth/* via dtn://relay/
+moon-1  |  2026-12-12T09:16:58.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:16:59.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:00.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:01.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:02.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:03.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:04.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:05.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:06.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:07.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:08.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:09.105Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:10.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:11.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:12.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:13.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:14.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:15.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:16.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:17.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:18.105Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:19.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:20.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:21.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:22.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:23.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:24.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:25.105Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:26.105Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:27.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:28.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:29.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:30.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:31.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:32.105Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:33.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:34.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:35.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:36.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:37.105Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:38.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:39.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:40.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:41.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:42.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:43.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:44.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:45.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:46.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:47.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:48.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:49.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:50.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:51.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:52.105Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:53.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:54.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:55.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:56.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:57.105Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:58.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:17:59.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:18:00.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:18:01.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:18:02.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:18:03.105Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:18:04.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:18:05.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:18:06.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:18:07.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:18:08.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:18:09.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:18:10.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:18:11.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:18:12.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:18:13.104Z DEBUG dtn7::dtnd::janitor           > running janitor
+moon-1  |  2026-12-12T09:18:14.104Z DEBUG dtn7::dtnd::janitor           > running janitor

@@ -1,0 +1,12 @@
+--- a/core/dtn7/src/dtnd/ws.rs
++++ b/core/dtn7/src/dtnd/ws.rs
+@@ -419,2 +419,3 @@
+                             bndl.set_crc(bp7::crc::CRC_32);
++                            bndl.calculate_crc();
+                             let bid = bndl.id();
+--- a/core/dtn7/src/dtnd/httpd.rs
++++ b/core/dtn7/src/dtnd/httpd.rs
+@@ -568,2 +568,3 @@
+     bndl.set_crc(bp7::crc::CRC_32);
++    bndl.calculate_crc();
+ 

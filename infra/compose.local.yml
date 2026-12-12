@@ -1,0 +1,75 @@
+name: dtn-chess-lab
+
+x-node: &node
+  image: dtn-chess-bpa:dc26e2ad-crc1
+  build:
+    context: .
+  cap_add: [NET_ADMIN, NET_RAW]
+  init: true
+  environment:
+    RUST_LOG: dtn7=debug,dtnd=debug
+  stop_grace_period: 10s
+  healthcheck:
+    test: [CMD, curl, --fail, --silent, http://127.0.0.1:3000/status/nodeid]
+    interval: 2s
+    timeout: 2s
+    retries: 20
+  sysctls:
+    net.ipv4.ip_forward: "0"
+
+services:
+  earth:
+    <<: *node
+    command: [-c, /config/earth.toml, --disable_nd]
+    volumes:
+      - ./config:/config:ro
+      - earth-data:/data
+      - ../evidence:/evidence
+      - ../experiments:/experiments:ro
+    networks:
+      earth-sat:
+        ipv4_address: 172.30.71.2
+
+  relay:
+    <<: *node
+    command: [-c, /config/relay.toml, --disable_nd]
+    volumes:
+      - ./config:/config:ro
+      - relay-data:/data
+      - ../evidence:/evidence
+      - ../experiments:/experiments:ro
+    networks:
+      earth-sat:
+        ipv4_address: 172.30.71.3
+      sat-moon:
+        ipv4_address: 172.30.72.2
+
+  moon:
+    <<: *node
+    command: [-c, /config/moon.toml, --disable_nd]
+    volumes:
+      - ./config:/config:ro
+      - moon-data:/data
+      - ../evidence:/evidence
+      - ../experiments:/experiments:ro
+    networks:
+      sat-moon:
+        ipv4_address: 172.30.72.3
+
+networks:
+  earth-sat:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.71.0/24
+  sat-moon:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.72.0/24
+
+volumes:
+  earth-data:
+  relay-data:
+  moon-data:
+

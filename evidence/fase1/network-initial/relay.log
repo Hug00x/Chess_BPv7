@@ -1,0 +1,21 @@
+relay-1  |  2026-12-12T09:10:41.534Z INFO  dtnd > starting dtnd
+relay-1  |  2026-12-12T09:10:41.534Z INFO  dtn7::core::bpsec > BPSec: inactive, no security rules configured
+relay-1  |  2026-12-12T09:10:41.534Z INFO  dtn7::dtnd::daemon > Local Node ID: dtn://relay/
+relay-1  |  2026-12-12T09:10:41.534Z INFO  dtn7::dtnd::daemon > Work Dir: "/data"
+relay-1  |  2026-12-12T09:10:41.534Z INFO  dtn7::dtnd::daemon > DB Backend: sled
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Announcement Interval: 0s
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Janitor Interval: 1s
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Peer Timeout: 20s
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Web Port: 3000
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Discovery Port: 3003
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > IPv4: true
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > IPv6: false
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Generate Status Reports: false
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > RoutingAgent: static
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > RoutingOptions: {"static": {"routes": "/config/relay.routes"}}
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Adding CLA: TcpConvergenceLayer
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Adding static peer: tcp://172.30.71.2/earth
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Adding static peer: tcp://172.30.72.3/moon
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::core         > Registered new application agent for EID: dtn://relay/
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Starting convergency layers
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Setup TcpConvergenceLayer(TcpConvergenceLayer { local_addr: "0.0.0.0", local_port: 4556, refuse_existing_bundles: false, transfer_mru: 134217728, tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x55b8a7a18e60, tail_position: 0 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 1, rx_fields: "..." } } } })

@@ -1,0 +1,2 @@
+﻿frame.number,frame.time_epoch,ip.src,ip.dst,bpv7.primary.version,bpv7.primary.src_uri,bpv7.primary.dst_uri,bpv7.crc_type,bpv7.crc_status
+"12","1797067423.618184000","172.30.71.2","172.30.71.3","7","dtn://earth/lab","dtn://moon/lab","2,0,2","1,1"

@@ -1,0 +1,618 @@
+earth-1  |  2026-12-12T09:16:57.273Z DEBUG dtn7::dtnconfig > Loading config: /config/earth.toml
+earth-1  |  2026-12-12T09:16:57.295Z DEBUG dtn7::dtnconfig > ipv4: true
+earth-1  |  2026-12-12T09:16:57.295Z DEBUG dtn7::dtnconfig > ipv6: false
+earth-1  |  2026-12-12T09:16:57.295Z DEBUG dtn7::dtnconfig > announcing period: false
+earth-1  |  2026-12-12T09:16:57.295Z DEBUG dtn7::dtnconfig > debug: true
+earth-1  |  2026-12-12T09:16:57.295Z DEBUG dtn7::dtnconfig > nodeid: Dtn(1, DtnAddress("//earth/"))
+earth-1  |  2026-12-12T09:16:57.295Z DEBUG dtn7::dtnconfig > routing: "static"
+earth-1  |  2026-12-12T09:16:57.295Z DEBUG dtn7::dtnconfig > routing options: {"static": {"routes": "/config/earth.routes"}}
+earth-1  |  2026-12-12T09:16:57.295Z DEBUG dtn7::dtnconfig > workdir: "/data"
+earth-1  |  2026-12-12T09:16:57.295Z DEBUG dtn7::dtnconfig > db: "sled"
+earth-1  |  2026-12-12T09:16:57.295Z DEBUG dtn7::dtnconfig > webport: 3000
+earth-1  |  2026-12-12T09:16:57.295Z DEBUG dtn7::dtnconfig > discovery-listen-port: 3003
+earth-1  |  2026-12-12T09:16:57.295Z DEBUG dtn7::dtnconfig > janitor: 1s
+earth-1  |  2026-12-12T09:16:57.295Z DEBUG dtn7::dtnconfig > discovery-interval: 0ns
+earth-1  |  2026-12-12T09:16:57.295Z DEBUG dtn7::dtnconfig > discovery-transport: UdpMulticast
+earth-1  |  2026-12-12T09:16:57.295Z DEBUG dtn7::dtnconfig > discovery-peer-timeout: 20s
+earth-1  |  2026-12-12T09:16:57.295Z DEBUG dtn7::dtnconfig > Peer: DtnPeer { eid: Dtn(1, DtnAddress("//relay/")), addr: Ip(172.30.71.3), con_type: Static, period: None, cla_list: [("tcp", Some(4556))], services: {}, last_contact: 1797067017, fails: 0 }
+earth-1  |  2026-12-12T09:16:57.295Z DEBUG dtn7::dtnconfig > EID: "chess"
+earth-1  |  2026-12-12T09:16:57.295Z DEBUG dtn7::dtnconfig > EID: "lab"
+earth-1  |  2026-12-12T09:16:57.295Z DEBUG dtn7::dtnconfig > CLA: "tcp"
+earth-1  |  2026-12-12T09:16:57.295Z INFO  dtnd            > starting dtnd
+earth-1  |  2026-12-12T09:16:57.295Z INFO  dtn7::core::bpsec > BPSec: inactive, no security rules configured
+earth-1  |  2026-12-12T09:16:57.295Z INFO  dtn7::dtnd::daemon > Local Node ID: dtn://earth/
+earth-1  |  2026-12-12T09:16:57.295Z INFO  dtn7::dtnd::daemon > Work Dir: "/data"
+earth-1  |  2026-12-12T09:16:57.295Z INFO  dtn7::dtnd::daemon > DB Backend: sled
+earth-1  |  2026-12-12T09:16:57.310Z INFO  dtn7::dtnd::daemon > Announcement Interval: 0s
+earth-1  |  2026-12-12T09:16:57.310Z INFO  dtn7::dtnd::daemon > Janitor Interval: 1s
+earth-1  |  2026-12-12T09:16:57.310Z INFO  dtn7::dtnd::daemon > Peer Timeout: 20s
+earth-1  |  2026-12-12T09:16:57.310Z INFO  dtn7::dtnd::daemon > Web Port: 3000
+earth-1  |  2026-12-12T09:16:57.310Z INFO  dtn7::dtnd::daemon > Discovery Port: 3003
+earth-1  |  2026-12-12T09:16:57.310Z INFO  dtn7::dtnd::daemon > IPv4: true
+earth-1  |  2026-12-12T09:16:57.310Z INFO  dtn7::dtnd::daemon > IPv6: false
+earth-1  |  2026-12-12T09:16:57.310Z INFO  dtn7::dtnd::daemon > Generate Status Reports: false
+earth-1  |  2026-12-12T09:16:57.310Z DEBUG dtn7::routing      > Creating routing agent static
+earth-1  |  2026-12-12T09:16:57.310Z INFO  dtn7::dtnd::daemon > RoutingAgent: static
+earth-1  |  2026-12-12T09:16:57.310Z INFO  dtn7::dtnd::daemon > RoutingOptions: {"static": {"routes": "/config/earth.routes"}}
+earth-1  |  2026-12-12T09:16:57.310Z INFO  dtn7::dtnd::daemon > Adding CLA: TcpConvergenceLayer
+earth-1  |  2026-12-12T09:16:57.310Z DEBUG dtn7::cla::tcp     > Extension settings: {}
+earth-1  |  2026-12-12T09:16:57.310Z INFO  dtn7::dtnd::daemon > Adding static peer: tcp://172.30.71.3/relay
+earth-1  |  2026-12-12T09:16:57.310Z DEBUG dtn7               > Adding peer eid=relay
+earth-1  |  2026-12-12T09:16:57.310Z INFO  dtn7::core         > Registered new application agent for EID: dtn://earth/
+earth-1  |  2026-12-12T09:16:57.310Z INFO  dtn7::core         > Registered new application agent for EID: dtn://earth/chess
+earth-1  |  2026-12-12T09:16:57.310Z INFO  dtn7::core         > Registered new application agent for EID: dtn://earth/lab
+earth-1  |  2026-12-12T09:16:57.310Z INFO  dtn7::dtnd::daemon > Starting convergency layers
+earth-1  |  2026-12-12T09:16:57.310Z INFO  dtn7::dtnd::daemon > Setup TcpConvergenceLayer(TcpConvergenceLayer { local_addr: "0.0.0.0", local_port: 4556, refuse_existing_bundles: false, transfer_mru: 134217728, tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x624378158610, tail_position: 0 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 1, rx_fields: "..." } } } })
+earth-1  |  2026-12-12T09:16:57.312Z DEBUG dtn7::dtnd::janitor > running janitor
+earth-1  |  2026-12-12T09:16:57.326Z DEBUG dtn7::routing::static_routing > Adding static route: #1: route from * to dtn://moon/* via dtn://relay/
+earth-1  |  2026-12-12T09:16:58.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:16:59.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:00.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:01.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:02.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:03.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:04.313Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:05.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:06.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:07.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:08.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:09.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:10.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:11.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:12.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:13.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:14.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:15.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:16.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:17.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:18.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:19.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:20.313Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:21.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:22.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:23.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:24.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:25.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:26.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:27.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:28.313Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:29.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:30.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:31.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:32.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:33.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:34.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:35.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:36.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:37.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:38.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:39.043Z DEBUG dtn7::dtnd::ws                > got message: Text("/json")
+earth-1  |  2026-12-12T09:17:39.044Z DEBUG dtn7::dtnd::ws                > got message: Binary([123, 34, 115, 114, 99, 34, 58, 32, 34, 100, 116, 110, 58, 47, 47, 101, 97, 114, 116, 104, 47, 108, 97, 98, 34, 44, 32, 34, 100, 115, 116, 34, 58, 32, 34, 100, 116, 110, 58, 47, 47, 109, 111, 111, 110, 47, 108, 97, 98, 34, 44, 32, 34, 100, 101, 108, 105, 118, 101, 114, 121, 95, 110, 111, 116, 105, 102, 105, 99, 97, 116, 105, 111, 110, 34, 58, 32, 102, 97, 108, 115, 101, 44, 32, 34, 108, 105, 102, 101, 116, 105, 109, 101, 34, 58, 32, 51, 48, 48, 48, 48, 48, 44, 32, 34, 100, 97, 116, 97, 34, 58, 32, 34, 101, 121, 74, 48, 101, 88, 66, 108, 73, 106, 111, 103, 73, 110, 66, 121, 98, 50, 74, 108, 73, 105, 119, 103, 73, 110, 74, 49, 98, 108, 57, 112, 90, 67, 73, 54, 73, 67, 74, 117, 90, 88, 82, 51, 98, 51, 74, 114, 76, 87, 78, 121, 89, 122, 69, 105, 76, 67, 65, 105, 100, 71, 86, 122, 100, 67, 73, 54, 73, 67, 74, 85, 77, 83, 49, 108, 89, 88, 74, 48, 97, 67, 73, 115, 73, 67, 74, 107, 97, 88, 74, 108, 89, 51, 82, 112, 98, 50, 52, 105, 79, 105, 65, 105, 90, 87, 70, 121, 100, 71, 103, 116, 80, 109, 49, 118, 98, 50, 52, 105, 102, 81, 61, 61, 34, 125])
+earth-1  |  2026-12-12T09:17:39.044Z DEBUG dtn7::dtnd::ws                > Received via WS for sending: 91 bytes
+earth-1  |  2026-12-12T09:17:39.044Z DEBUG dtn7::dtnd::ws                > Sending bundle dtn://earth/lab-850382259044-0 from data frame to dtn://moon/lab from WS
+earth-1  |  2026-12-12T09:17:39.044Z DEBUG dtn7::dtnd::ws                > sent bundle
+earth-1  |  2026-12-12T09:17:39.044Z DEBUG dtn7::dtnd::ws                > got message: Close(Some(CloseFrame { code: 1000, reason: "" }))
+earth-1  |  2026-12-12T09:17:39.044Z INFO  dtn7::core::processing        > Transmission of bundle requested: dtn://earth/lab-850382259044-0
+earth-1  |  2026-12-12T09:17:39.045Z INFO  dtn7::core::processing        > Dispatching bundle: dtn://earth/lab-850382259044-0
+earth-1  |  2026-12-12T09:17:39.045Z DEBUG dtn7::routing::static_routing > Received notification: IncomingBundle(Bundle { primary: PrimaryBlock { version: 7, bundle_control_flags: 4, crc: Crc32([41, 65, 223, 72]), destination: Dtn(1, DtnAddress("//moon/lab")), source: Dtn(1, DtnAddress("//earth/lab")), report_to: Dtn(1, DtnAddress("//earth/lab")), creation_timestamp: CreationTimestamp(850382259044, 0), lifetime: 300s, fragmentation_offset: 0, total_data_length: 0 }, canonicals: [CanonicalBlock { block_type: 1, block_number: 1, block_control_flags: 0, crc: Crc32([209, 131, 147, 28]), data: Data([123, 34, 116, 121, 112, 101, 34, 58, 32, 34, 112, 114, 111, 98, 101, 34, 44, 32, 34, 114, 117, 110, 95, 105, 100, 34, 58, 32, 34, 110, 101, 116, 119, 111, 114, 107, 45, 99, 114, 99, 49, 34, 44, 32, 34, 116, 101, 115, 116, 34, 58, 32, 34, 84, 49, 45, 101, 97, 114, 116, 104, 34, 44, 32, 34, 100, 105, 114, 101, 99, 116, 105, 111, 110, 34, 58, 32, 34, 101, 97, 114, 116, 104, 45, 62, 109, 111, 111, 110, 34, 125]) }] })
+earth-1  |  2026-12-12T09:17:39.046Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:17:39.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:39.321Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:17:40.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:40.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:17:41.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:41.311Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:17:42.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:42.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:17:43.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:43.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:17:44.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:44.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:17:45.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:45.311Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:17:46.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:46.311Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:17:47.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:47.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:17:48.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:48.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:17:49.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:49.311Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:17:50.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:50.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:17:51.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:51.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:17:52.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:52.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:17:53.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:53.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:17:54.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:54.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:17:55.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:55.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:17:56.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:56.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:17:57.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:57.311Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:17:58.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:58.311Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:17:59.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:17:59.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:00.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:00.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:01.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:01.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:02.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:02.311Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:03.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:03.311Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:04.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:04.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:05.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:05.311Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:06.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:06.311Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:07.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:07.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:08.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:08.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:09.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:09.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:10.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:10.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:11.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:11.311Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:12.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:12.311Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:13.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:13.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:14.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:14.311Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:15.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:15.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:16.313Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:16.313Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:17.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:17.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:18.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:18.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:19.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:19.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:20.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:20.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:21.313Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:21.313Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:22.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:22.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:23.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:23.311Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:24.313Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:24.313Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:25.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:25.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:26.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:26.311Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:27.311Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:27.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:28.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:28.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:18:29.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:18:29.312Z DEBUG dtn7::routing::static_routing > No route found for bundle dtn://earth/lab-850382259044-0 {ForwardPending}
+earth-1  |  2026-12-12T09:19:15.338Z DEBUG dtn7::dtnconfig > Loading config: /config/earth.toml
+earth-1  |  2026-12-12T09:19:15.361Z DEBUG dtn7::dtnconfig > ipv4: true
+earth-1  |  2026-12-12T09:19:15.361Z DEBUG dtn7::dtnconfig > ipv6: false
+earth-1  |  2026-12-12T09:19:15.361Z DEBUG dtn7::dtnconfig > announcing period: false
+earth-1  |  2026-12-12T09:19:15.361Z DEBUG dtn7::dtnconfig > debug: true
+earth-1  |  2026-12-12T09:19:15.361Z DEBUG dtn7::dtnconfig > nodeid: Dtn(1, DtnAddress("//earth/"))
+earth-1  |  2026-12-12T09:19:15.361Z DEBUG dtn7::dtnconfig > routing: "static"
+earth-1  |  2026-12-12T09:19:15.362Z DEBUG dtn7::dtnconfig > routing options: {"static": {"routes": "/config/earth.routes"}}
+earth-1  |  2026-12-12T09:19:15.362Z DEBUG dtn7::dtnconfig > workdir: "/data"
+earth-1  |  2026-12-12T09:19:15.362Z DEBUG dtn7::dtnconfig > db: "sled"
+earth-1  |  2026-12-12T09:19:15.362Z DEBUG dtn7::dtnconfig > webport: 3000
+earth-1  |  2026-12-12T09:19:15.362Z DEBUG dtn7::dtnconfig > discovery-listen-port: 3003
+earth-1  |  2026-12-12T09:19:15.362Z DEBUG dtn7::dtnconfig > janitor: 1s
+earth-1  |  2026-12-12T09:19:15.362Z DEBUG dtn7::dtnconfig > discovery-interval: 0ns
+earth-1  |  2026-12-12T09:19:15.362Z DEBUG dtn7::dtnconfig > discovery-transport: UdpMulticast
+earth-1  |  2026-12-12T09:19:15.362Z DEBUG dtn7::dtnconfig > discovery-peer-timeout: 20s
+earth-1  |  2026-12-12T09:19:15.363Z DEBUG dtn7::dtnconfig > Peer: DtnPeer { eid: Dtn(1, DtnAddress("//relay/")), addr: Ip(172.30.71.3), con_type: Static, period: None, cla_list: [("tcp", Some(4556))], services: {}, last_contact: 1797067155, fails: 0 }
+earth-1  |  2026-12-12T09:19:15.363Z DEBUG dtn7::dtnconfig > EID: "lab"
+earth-1  |  2026-12-12T09:19:15.363Z DEBUG dtn7::dtnconfig > EID: "chess"
+earth-1  |  2026-12-12T09:19:15.364Z DEBUG dtn7::dtnconfig > CLA: "tcp"
+earth-1  |  2026-12-12T09:19:15.364Z INFO  dtnd            > starting dtnd
+earth-1  |  2026-12-12T09:19:15.364Z INFO  dtn7::core::bpsec > BPSec: inactive, no security rules configured
+earth-1  |  2026-12-12T09:19:15.364Z INFO  dtn7::dtnd::daemon > Local Node ID: dtn://earth/
+earth-1  |  2026-12-12T09:19:15.364Z INFO  dtn7::dtnd::daemon > Work Dir: "/data"
+earth-1  |  2026-12-12T09:19:15.364Z INFO  dtn7::dtnd::daemon > DB Backend: sled
+earth-1  |  2026-12-12T09:19:15.387Z INFO  dtn7::dtnd::daemon > Announcement Interval: 0s
+earth-1  |  2026-12-12T09:19:15.387Z INFO  dtn7::dtnd::daemon > Janitor Interval: 1s
+earth-1  |  2026-12-12T09:19:15.387Z INFO  dtn7::dtnd::daemon > Peer Timeout: 20s
+earth-1  |  2026-12-12T09:19:15.387Z INFO  dtn7::dtnd::daemon > Web Port: 3000
+earth-1  |  2026-12-12T09:19:15.387Z INFO  dtn7::dtnd::daemon > Discovery Port: 3003
+earth-1  |  2026-12-12T09:19:15.387Z INFO  dtn7::dtnd::daemon > IPv4: true
+earth-1  |  2026-12-12T09:19:15.387Z INFO  dtn7::dtnd::daemon > IPv6: false
+earth-1  |  2026-12-12T09:19:15.387Z INFO  dtn7::dtnd::daemon > Generate Status Reports: false
+earth-1  |  2026-12-12T09:19:15.387Z DEBUG dtn7::routing      > Creating routing agent static
+earth-1  |  2026-12-12T09:19:15.387Z INFO  dtn7::dtnd::daemon > RoutingAgent: static
+earth-1  |  2026-12-12T09:19:15.387Z INFO  dtn7::dtnd::daemon > RoutingOptions: {"static": {"routes": "/config/earth.routes"}}
+earth-1  |  2026-12-12T09:19:15.388Z INFO  dtn7::dtnd::daemon > Adding CLA: TcpConvergenceLayer
+earth-1  |  2026-12-12T09:19:15.388Z DEBUG dtn7::cla::tcp     > Extension settings: {}
+earth-1  |  2026-12-12T09:19:15.388Z INFO  dtn7::dtnd::daemon > Adding static peer: tcp://172.30.71.3/relay
+earth-1  |  2026-12-12T09:19:15.388Z DEBUG dtn7               > Adding peer eid=relay
+earth-1  |  2026-12-12T09:19:15.388Z INFO  dtn7::core         > Registered new application agent for EID: dtn://earth/
+earth-1  |  2026-12-12T09:19:15.388Z INFO  dtn7::core         > Registered new application agent for EID: dtn://earth/lab
+earth-1  |  2026-12-12T09:19:15.388Z INFO  dtn7::core         > Registered new application agent for EID: dtn://earth/chess
+earth-1  |  2026-12-12T09:19:15.388Z INFO  dtn7::dtnd::daemon > Starting convergency layers
+earth-1  |  2026-12-12T09:19:15.388Z INFO  dtn7::dtnd::daemon > Setup TcpConvergenceLayer(TcpConvergenceLayer { local_addr: "0.0.0.0", local_port: 4556, refuse_existing_bundles: false, transfer_mru: 134217728, tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5b52874475e0, tail_position: 0 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 1, rx_fields: "..." } } } })
+earth-1  |  2026-12-12T09:19:15.395Z DEBUG dtn7::dtnd::janitor > running janitor
+earth-1  |  2026-12-12T09:19:15.406Z DEBUG dtn7::routing::static_routing > Adding static route: #1: route from ** to dtn://moon/* via dtn://relay/
+earth-1  |  2026-12-12T09:19:15.406Z DEBUG dtn7::routing::static_routing > Found route: #1: route from ** to dtn://moon/* via dtn://relay/, looking for valid peer (dtn://relay/)
+earth-1  |  2026-12-12T09:19:15.406Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382259044-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5b52874475e0, tail_position: 0 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//relay/")) }]
+earth-1  |  2026-12-12T09:19:15.406Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382259044-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5b52874475e0, tail_position: 0 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//relay/")) }]
+earth-1  |  2026-12-12T09:19:15.407Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382259044-0 172.30.71.3:4556 tcp
+earth-1  |  2026-12-12T09:19:15.407Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:15.407Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:15.407Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:18.409Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.71.3:4556: Timeout connecting to 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:18.409Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382259044-0 via tcp to 172.30.71.3:4556 (dtn://relay/) failed after 3.001602271s
+earth-1  |  2026-12-12T09:19:18.409Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382259044-0: CLA tcp failed to send bundle
+earth-1  |  2026-12-12T09:19:18.409Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: relay
+earth-1  |  2026-12-12T09:19:18.409Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382259044-0", "relay")
+earth-1  |  2026-12-12T09:19:18.409Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382259044-0 on CLA relay
+earth-1  |  2026-12-12T09:19:18.409Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382259044-0
+earth-1  |  2026-12-12T09:19:18.409Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:18.409Z DEBUG dtn7::routing::static_routing > Found route: #1: route from ** to dtn://moon/* via dtn://relay/, looking for valid peer (dtn://relay/)
+earth-1  |  2026-12-12T09:19:18.409Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382259044-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5b52874475e0, tail_position: 1 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//relay/")) }]
+earth-1  |  2026-12-12T09:19:18.409Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382259044-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5b52874475e0, tail_position: 1 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//relay/")) }]
+earth-1  |  2026-12-12T09:19:18.409Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382259044-0 172.30.71.3:4556 tcp
+earth-1  |  2026-12-12T09:19:18.409Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:18.409Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:18.409Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:18.478Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.71.3:4556: Couldn't connect to 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:18.478Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382259044-0 via tcp to 172.30.71.3:4556 (dtn://relay/) failed after 69.340736ms
+earth-1  |  2026-12-12T09:19:18.478Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382259044-0: CLA tcp failed to send bundle
+earth-1  |  2026-12-12T09:19:18.478Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: relay
+earth-1  |  2026-12-12T09:19:18.478Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382259044-0
+earth-1  |  2026-12-12T09:19:18.478Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:18.478Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382259044-0", "relay")
+earth-1  |  2026-12-12T09:19:18.478Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382259044-0 on CLA relay
+earth-1  |  2026-12-12T09:19:18.478Z DEBUG dtn7::routing::static_routing > Found route: #1: route from ** to dtn://moon/* via dtn://relay/, looking for valid peer (dtn://relay/)
+earth-1  |  2026-12-12T09:19:18.478Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382259044-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5b52874475e0, tail_position: 2 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//relay/")) }]
+earth-1  |  2026-12-12T09:19:18.478Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382259044-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5b52874475e0, tail_position: 2 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//relay/")) }]
+earth-1  |  2026-12-12T09:19:18.478Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382259044-0 172.30.71.3:4556 tcp
+earth-1  |  2026-12-12T09:19:18.478Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:18.478Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:18.478Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:19.705Z INFO  dtn7::dtnd::httpd             > Requested deleting of bundle dtn://earth/lab-850382259044-0
+earth-1  |  2026-12-12T09:19:19.705Z INFO  dtn7                          > Removing bundle dtn://earth/lab-850382259044-0
+earth-1  |  2026-12-12T09:19:21.480Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.71.3:4556: Timeout connecting to 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:21.480Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382259044-0 via tcp to 172.30.71.3:4556 (dtn://relay/) failed after 3.001589471s
+earth-1  |  2026-12-12T09:19:21.480Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382259044-0: CLA tcp failed to send bundle
+earth-1  |  2026-12-12T09:19:21.480Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: relay
+earth-1  |  2026-12-12T09:19:21.480Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382259044-0
+earth-1  |  2026-12-12T09:19:21.480Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:21.480Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:21.480Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:21.480Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:21.480Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382259044-0", "relay")
+earth-1  |  2026-12-12T09:19:21.480Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382259044-0 on CLA relay
+earth-1  |  2026-12-12T09:19:22.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:23.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:24.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:25.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:26.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:27.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:28.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:29.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:30.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:31.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:32.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:33.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:34.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:35.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:36.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:37.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:38.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:39.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:40.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:41.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:42.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:43.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:44.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:45.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:46.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:47.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:47.585Z DEBUG dtn7::dtnd::ws                > got message: Text("/json")
+earth-1  |  2026-12-12T09:19:47.585Z DEBUG dtn7::dtnd::ws                > got message: Binary([123, 34, 115, 114, 99, 34, 58, 32, 34, 100, 116, 110, 58, 47, 47, 101, 97, 114, 116, 104, 47, 108, 97, 98, 34, 44, 32, 34, 100, 115, 116, 34, 58, 32, 34, 100, 116, 110, 58, 47, 47, 109, 111, 111, 110, 47, 108, 97, 98, 34, 44, 32, 34, 100, 101, 108, 105, 118, 101, 114, 121, 95, 110, 111, 116, 105, 102, 105, 99, 97, 116, 105, 111, 110, 34, 58, 32, 102, 97, 108, 115, 101, 44, 32, 34, 108, 105, 102, 101, 116, 105, 109, 101, 34, 58, 32, 51, 48, 48, 48, 48, 48, 44, 32, 34, 100, 97, 116, 97, 34, 58, 32, 34, 101, 121, 74, 48, 101, 88, 66, 108, 73, 106, 111, 103, 73, 110, 66, 121, 98, 50, 74, 108, 73, 105, 119, 103, 73, 110, 74, 49, 98, 108, 57, 112, 90, 67, 73, 54, 73, 67, 74, 117, 90, 88, 82, 51, 98, 51, 74, 114, 76, 88, 73, 122, 73, 105, 119, 103, 73, 110, 82, 108, 99, 51, 81, 105, 79, 105, 65, 105, 86, 68, 69, 116, 90, 87, 70, 121, 100, 71, 103, 105, 76, 67, 65, 105, 90, 71, 108, 121, 90, 87, 78, 48, 97, 87, 57, 117, 73, 106, 111, 103, 73, 109, 86, 104, 99, 110, 82, 111, 76, 84, 53, 116, 98, 50, 57, 117, 73, 110, 48, 61, 34, 125])
+earth-1  |  2026-12-12T09:19:47.585Z DEBUG dtn7::dtnd::ws                > Received via WS for sending: 89 bytes
+earth-1  |  2026-12-12T09:19:47.585Z DEBUG dtn7::dtnd::ws                > Sending bundle dtn://earth/lab-850382387585-0 from data frame to dtn://moon/lab from WS
+earth-1  |  2026-12-12T09:19:47.585Z DEBUG dtn7::dtnd::ws                > sent bundle
+earth-1  |  2026-12-12T09:19:47.585Z DEBUG dtn7::dtnd::ws                > got message: Close(Some(CloseFrame { code: 1000, reason: "" }))
+earth-1  |  2026-12-12T09:19:47.589Z INFO  dtn7::core::processing        > Transmission of bundle requested: dtn://earth/lab-850382387585-0
+earth-1  |  2026-12-12T09:19:47.589Z INFO  dtn7::core::processing        > Dispatching bundle: dtn://earth/lab-850382387585-0
+earth-1  |  2026-12-12T09:19:47.589Z DEBUG dtn7::routing::static_routing > Received notification: IncomingBundle(Bundle { primary: PrimaryBlock { version: 7, bundle_control_flags: 4, crc: Crc32([76, 182, 191, 237]), destination: Dtn(1, DtnAddress("//moon/lab")), source: Dtn(1, DtnAddress("//earth/lab")), report_to: Dtn(1, DtnAddress("//earth/lab")), creation_timestamp: CreationTimestamp(850382387585, 0), lifetime: 300s, fragmentation_offset: 0, total_data_length: 0 }, canonicals: [CanonicalBlock { block_type: 1, block_number: 1, block_control_flags: 0, crc: Crc32([245, 222, 153, 144]), data: Data([123, 34, 116, 121, 112, 101, 34, 58, 32, 34, 112, 114, 111, 98, 101, 34, 44, 32, 34, 114, 117, 110, 95, 105, 100, 34, 58, 32, 34, 110, 101, 116, 119, 111, 114, 107, 45, 114, 51, 34, 44, 32, 34, 116, 101, 115, 116, 34, 58, 32, 34, 84, 49, 45, 101, 97, 114, 116, 104, 34, 44, 32, 34, 100, 105, 114, 101, 99, 116, 105, 111, 110, 34, 58, 32, 34, 101, 97, 114, 116, 104, 45, 62, 109, 111, 111, 110, 34, 125]) }] })
+earth-1  |  2026-12-12T09:19:47.589Z DEBUG dtn7::routing::static_routing > Found route: #1: route from ** to dtn://moon/* via dtn://relay/, looking for valid peer (dtn://relay/)
+earth-1  |  2026-12-12T09:19:47.589Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382387585-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5b52874475e0, tail_position: 3 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//relay/")) }]
+earth-1  |  2026-12-12T09:19:47.589Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382387585-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5b52874475e0, tail_position: 3 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//relay/")) }]
+earth-1  |  2026-12-12T09:19:47.589Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382387585-0 172.30.71.3:4556 tcp
+earth-1  |  2026-12-12T09:19:47.589Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:47.589Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:47.589Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:47.589Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:47.589Z DEBUG dtn7::cla::tcp                > Exchanging contact header, 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:47.590Z DEBUG dtn7::cla::tcp                > Negotiating session parameters, 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:47.590Z DEBUG dtn7::cla::tcp                > Received session parameters
+earth-1  |  2026-12-12T09:19:47.590Z INFO  dtn7::cla::tcp                > Started TCP session for dtn://relay/ @ 172.30.71.3:4556 | refuse existing bundles: false
+earth-1  |  2026-12-12T09:19:47.590Z INFO  dtn7::cla::tcp                > Transmission time: 1.748µs for 1 bundles in 186 bytes to 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:47.630Z INFO  dtn7::core::processing        > Bundle send success: id=dtn://earth/lab-850382387585-0 dest=172.30.71.3:4556 cla=tcp in 40.692119ms
+earth-1  |  2026-12-12T09:19:47.630Z INFO  dtn7                          > Removing bundle dtn://earth/lab-850382387585-0
+earth-1  |  2026-12-12T09:19:47.630Z DEBUG dtn7::routing::static_routing > Received notification: SendingSucceeded("dtn://earth/lab-850382387585-0", "relay")
+earth-1  |  2026-12-12T09:19:47.630Z DEBUG dtn7::routing::static_routing > Sending succeeded for bundle dtn://earth/lab-850382387585-0 on CLA relay
+earth-1  |  2026-12-12T09:19:48.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:49.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:50.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:51.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:51.468Z INFO  dtn7::cla::tcp                > Incoming connection from: 172.30.71.3:56154
+earth-1  |  2026-12-12T09:19:51.468Z DEBUG dtn7::cla::tcp                > Exchanging contact header, 172.30.71.3:56154
+earth-1  |  2026-12-12T09:19:51.468Z DEBUG dtn7::cla::tcp                > Negotiating session parameters, 172.30.71.3:56154
+earth-1  |  2026-12-12T09:19:51.468Z DEBUG dtn7::cla::tcp                > Received session parameters
+earth-1  |  2026-12-12T09:19:51.468Z INFO  dtn7::cla::tcp                > Started TCP session for dtn://relay/ @ 172.30.71.3:56154 | refuse existing bundles: false
+earth-1  |  2026-12-12T09:19:51.514Z DEBUG dtn7::cla::tcp::net           > Reading xfer segment with len 184
+earth-1  |  2026-12-12T09:19:51.514Z DEBUG dtn7::cla::tcp                > Received XferSeg: TID=1 LEN=184 FLAGS=XferSegmentFlags(END | START)
+earth-1  |  2026-12-12T09:19:51.514Z INFO  dtn7::core::processing        > Received new bundle: dtn://moon/lab-850382391422-0
+earth-1  |  2026-12-12T09:19:51.515Z DEBUG dtn7::core::store::sled       > Bundle dtn://moon/lab-850382391422-0 already in store, updating it!
+earth-1  |  2026-12-12T09:19:51.515Z INFO  dtn7::core::processing        > Dispatching bundle: dtn://moon/lab-850382391422-0
+earth-1  |  2026-12-12T09:19:51.515Z INFO  dtn7::core::processing        > Received bundle for local delivery: dtn://moon/lab-850382391422-0
+earth-1  |  2026-12-12T09:19:51.515Z INFO  dtn7::core::processing        > Delivering dtn://moon/lab-850382391422-0
+earth-1  |  2026-12-12T09:19:51.515Z DEBUG dtn7::core::application_agent > Received "dtn://moon/lab-850382391422-0" | 850382391515
+earth-1  |  2026-12-12T09:19:51.515Z DEBUG dtn7::routing::static_routing > Received notification: IncomingBundle(Bundle { primary: PrimaryBlock { version: 7, bundle_control_flags: 4, crc: Crc32([162, 178, 207, 106]), destination: Dtn(1, DtnAddress("//earth/lab")), source: Dtn(1, DtnAddress("//moon/lab")), report_to: Dtn(1, DtnAddress("//moon/lab")), creation_timestamp: CreationTimestamp(850382391422, 0), lifetime: 300s, fragmentation_offset: 0, total_data_length: 0 }, canonicals: [CanonicalBlock { block_type: 6, block_number: 2, block_control_flags: 0, crc: CrcNo, data: PreviousNode(Dtn(1, DtnAddress("//relay/"))) }, CanonicalBlock { block_type: 1, block_number: 1, block_control_flags: 0, crc: Crc32([56, 11, 233, 197]), data: Data([123, 34, 116, 121, 112, 101, 34, 58, 32, 34, 112, 114, 111, 98, 101, 34, 44, 32, 34, 114, 117, 110, 95, 105, 100, 34, 58, 32, 34, 110, 101, 116, 119, 111, 114, 107, 45, 114, 51, 34, 44, 32, 34, 116, 101, 115, 116, 34, 58, 32, 34, 84, 49, 45, 109, 111, 111, 110, 34, 44, 32, 34, 100, 105, 114, 101, 99, 116, 105, 111, 110, 34, 58, 32, 34, 109, 111, 111, 110, 45, 62, 101, 97, 114, 116, 104, 34, 125]) }] })
+earth-1  |  2026-12-12T09:19:52.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:52.869Z DEBUG dtn7                          > Removing bundle with singleton destination from store
+earth-1  |  2026-12-12T09:19:52.869Z INFO  dtn7                          > Removing bundle dtn://moon/lab-850382391422-0
+earth-1  |  2026-12-12T09:19:53.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:54.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:55.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:56.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:57.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:58.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:19:59.029Z DEBUG dtn7::dtnd::ws                > got message: Text("/json")
+earth-1  |  2026-12-12T09:19:59.029Z DEBUG dtn7::dtnd::ws                > got message: Binary([123, 34, 115, 114, 99, 34, 58, 32, 34, 100, 116, 110, 58, 47, 47, 101, 97, 114, 116, 104, 47, 108, 97, 98, 34, 44, 32, 34, 100, 115, 116, 34, 58, 32, 34, 100, 116, 110, 58, 47, 47, 109, 111, 111, 110, 47, 108, 97, 98, 34, 44, 32, 34, 100, 101, 108, 105, 118, 101, 114, 121, 95, 110, 111, 116, 105, 102, 105, 99, 97, 116, 105, 111, 110, 34, 58, 32, 102, 97, 108, 115, 101, 44, 32, 34, 108, 105, 102, 101, 116, 105, 109, 101, 34, 58, 32, 51, 48, 48, 48, 48, 48, 44, 32, 34, 100, 97, 116, 97, 34, 58, 32, 34, 101, 121, 74, 48, 101, 88, 66, 108, 73, 106, 111, 103, 73, 110, 66, 121, 98, 50, 74, 108, 73, 105, 119, 103, 73, 110, 74, 49, 98, 108, 57, 112, 90, 67, 73, 54, 73, 67, 74, 117, 90, 88, 82, 51, 98, 51, 74, 114, 76, 88, 73, 122, 73, 105, 119, 103, 73, 110, 82, 108, 99, 51, 81, 105, 79, 105, 65, 105, 86, 68, 73, 116, 77, 84, 66, 122, 73, 105, 119, 103, 73, 109, 82, 112, 99, 109, 86, 106, 100, 71, 108, 118, 98, 105, 73, 54, 73, 67, 74, 108, 89, 88, 74, 48, 97, 67, 48, 43, 98, 87, 57, 118, 98, 105, 74, 57, 34, 125])
+earth-1  |  2026-12-12T09:19:59.029Z DEBUG dtn7::dtnd::ws                > Received via WS for sending: 87 bytes
+earth-1  |  2026-12-12T09:19:59.029Z DEBUG dtn7::dtnd::ws                > Sending bundle dtn://earth/lab-850382399029-0 from data frame to dtn://moon/lab from WS
+earth-1  |  2026-12-12T09:19:59.029Z DEBUG dtn7::dtnd::ws                > sent bundle
+earth-1  |  2026-12-12T09:19:59.029Z DEBUG dtn7::dtnd::ws                > got message: Close(Some(CloseFrame { code: 1000, reason: "" }))
+earth-1  |  2026-12-12T09:19:59.034Z INFO  dtn7::core::processing        > Transmission of bundle requested: dtn://earth/lab-850382399029-0
+earth-1  |  2026-12-12T09:19:59.034Z INFO  dtn7::core::processing        > Dispatching bundle: dtn://earth/lab-850382399029-0
+earth-1  |  2026-12-12T09:19:59.034Z DEBUG dtn7::routing::static_routing > Received notification: IncomingBundle(Bundle { primary: PrimaryBlock { version: 7, bundle_control_flags: 4, crc: Crc32([109, 245, 217, 53]), destination: Dtn(1, DtnAddress("//moon/lab")), source: Dtn(1, DtnAddress("//earth/lab")), report_to: Dtn(1, DtnAddress("//earth/lab")), creation_timestamp: CreationTimestamp(850382399029, 0), lifetime: 300s, fragmentation_offset: 0, total_data_length: 0 }, canonicals: [CanonicalBlock { block_type: 1, block_number: 1, block_control_flags: 0, crc: Crc32([175, 11, 211, 81]), data: Data([123, 34, 116, 121, 112, 101, 34, 58, 32, 34, 112, 114, 111, 98, 101, 34, 44, 32, 34, 114, 117, 110, 95, 105, 100, 34, 58, 32, 34, 110, 101, 116, 119, 111, 114, 107, 45, 114, 51, 34, 44, 32, 34, 116, 101, 115, 116, 34, 58, 32, 34, 84, 50, 45, 49, 48, 115, 34, 44, 32, 34, 100, 105, 114, 101, 99, 116, 105, 111, 110, 34, 58, 32, 34, 101, 97, 114, 116, 104, 45, 62, 109, 111, 111, 110, 34, 125]) }] })
+earth-1  |  2026-12-12T09:19:59.035Z DEBUG dtn7::routing::static_routing > Found route: #1: route from ** to dtn://moon/* via dtn://relay/, looking for valid peer (dtn://relay/)
+earth-1  |  2026-12-12T09:19:59.035Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382399029-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5b52874475e0, tail_position: 4 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//relay/")) }]
+earth-1  |  2026-12-12T09:19:59.035Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382399029-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5b52874475e0, tail_position: 4 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//relay/")) }]
+earth-1  |  2026-12-12T09:19:59.035Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382399029-0 172.30.71.3:4556 tcp
+earth-1  |  2026-12-12T09:19:59.035Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:59.035Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:59.035Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:59.035Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:59.035Z INFO  dtn7::cla::tcp                > Transmission time: 56.834µs for 1 bundles in 184 bytes to 172.30.71.3:4556
+earth-1  |  2026-12-12T09:19:59.035Z INFO  dtn7::core::processing        > Bundle send success: id=dtn://earth/lab-850382399029-0 dest=172.30.71.3:4556 cla=tcp in 224.444µs
+earth-1  |  2026-12-12T09:19:59.035Z DEBUG dtn7::routing::static_routing > Received notification: SendingSucceeded("dtn://earth/lab-850382399029-0", "relay")
+earth-1  |  2026-12-12T09:19:59.035Z DEBUG dtn7::routing::static_routing > Sending succeeded for bundle dtn://earth/lab-850382399029-0 on CLA relay
+earth-1  |  2026-12-12T09:19:59.035Z INFO  dtn7                          > Removing bundle dtn://earth/lab-850382399029-0
+earth-1  |  2026-12-12T09:19:59.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:00.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:01.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:02.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:03.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:04.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:05.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:06.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:07.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:08.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:09.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:10.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:11.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:12.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:13.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:14.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:15.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:16.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:17.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:18.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:19.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:20.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:21.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:21.515Z INFO  dtn7::cla::tcp                > Session terminated for dtn://relay/ (172.30.71.3:56154)
+earth-1  |  2026-12-12T09:20:22.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:23.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:24.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:25.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:26.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:27.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:28.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:29.037Z INFO  dtn7::cla::tcp                > Session terminated for dtn://relay/ (172.30.71.3:4556)
+earth-1  |  2026-12-12T09:20:29.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:30.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:31.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:32.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:33.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:34.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:35.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:36.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:37.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:38.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:39.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:39.658Z DEBUG dtn7::dtnd::ws                > got message: Text("/json")
+earth-1  |  2026-12-12T09:20:39.658Z DEBUG dtn7::dtnd::ws                > got message: Binary([123, 34, 115, 114, 99, 34, 58, 32, 34, 100, 116, 110, 58, 47, 47, 101, 97, 114, 116, 104, 47, 108, 97, 98, 34, 44, 32, 34, 100, 115, 116, 34, 58, 32, 34, 100, 116, 110, 58, 47, 47, 109, 111, 111, 110, 47, 108, 97, 98, 34, 44, 32, 34, 100, 101, 108, 105, 118, 101, 114, 121, 95, 110, 111, 116, 105, 102, 105, 99, 97, 116, 105, 111, 110, 34, 58, 32, 102, 97, 108, 115, 101, 44, 32, 34, 108, 105, 102, 101, 116, 105, 109, 101, 34, 58, 32, 51, 48, 48, 48, 48, 48, 44, 32, 34, 100, 97, 116, 97, 34, 58, 32, 34, 101, 121, 74, 48, 101, 88, 66, 108, 73, 106, 111, 103, 73, 110, 66, 121, 98, 50, 74, 108, 73, 105, 119, 103, 73, 110, 74, 49, 98, 108, 57, 112, 90, 67, 73, 54, 73, 67, 74, 117, 90, 88, 82, 51, 98, 51, 74, 114, 76, 88, 73, 122, 73, 105, 119, 103, 73, 110, 82, 108, 99, 51, 81, 105, 79, 105, 65, 105, 86, 68, 73, 116, 78, 106, 66, 122, 73, 105, 119, 103, 73, 109, 82, 112, 99, 109, 86, 106, 100, 71, 108, 118, 98, 105, 73, 54, 73, 67, 74, 108, 89, 88, 74, 48, 97, 67, 48, 43, 98, 87, 57, 118, 98, 105, 74, 57, 34, 125])
+earth-1  |  2026-12-12T09:20:39.658Z DEBUG dtn7::dtnd::ws                > Received via WS for sending: 87 bytes
+earth-1  |  2026-12-12T09:20:39.658Z DEBUG dtn7::dtnd::ws                > Sending bundle dtn://earth/lab-850382439658-0 from data frame to dtn://moon/lab from WS
+earth-1  |  2026-12-12T09:20:39.658Z DEBUG dtn7::dtnd::ws                > sent bundle
+earth-1  |  2026-12-12T09:20:39.659Z DEBUG dtn7::dtnd::ws                > got message: Close(Some(CloseFrame { code: 1000, reason: "" }))
+earth-1  |  2026-12-12T09:20:39.663Z INFO  dtn7::core::processing        > Transmission of bundle requested: dtn://earth/lab-850382439658-0
+earth-1  |  2026-12-12T09:20:39.664Z INFO  dtn7::core::processing        > Dispatching bundle: dtn://earth/lab-850382439658-0
+earth-1  |  2026-12-12T09:20:39.664Z DEBUG dtn7::routing::static_routing > Received notification: IncomingBundle(Bundle { primary: PrimaryBlock { version: 7, bundle_control_flags: 4, crc: Crc32([78, 101, 112, 129]), destination: Dtn(1, DtnAddress("//moon/lab")), source: Dtn(1, DtnAddress("//earth/lab")), report_to: Dtn(1, DtnAddress("//earth/lab")), creation_timestamp: CreationTimestamp(850382439658, 0), lifetime: 300s, fragmentation_offset: 0, total_data_length: 0 }, canonicals: [CanonicalBlock { block_type: 1, block_number: 1, block_control_flags: 0, crc: Crc32([96, 73, 197, 64]), data: Data([123, 34, 116, 121, 112, 101, 34, 58, 32, 34, 112, 114, 111, 98, 101, 34, 44, 32, 34, 114, 117, 110, 95, 105, 100, 34, 58, 32, 34, 110, 101, 116, 119, 111, 114, 107, 45, 114, 51, 34, 44, 32, 34, 116, 101, 115, 116, 34, 58, 32, 34, 84, 50, 45, 54, 48, 115, 34, 44, 32, 34, 100, 105, 114, 101, 99, 116, 105, 111, 110, 34, 58, 32, 34, 101, 97, 114, 116, 104, 45, 62, 109, 111, 111, 110, 34, 125]) }] })
+earth-1  |  2026-12-12T09:20:39.664Z DEBUG dtn7::routing::static_routing > Found route: #1: route from ** to dtn://moon/* via dtn://relay/, looking for valid peer (dtn://relay/)
+earth-1  |  2026-12-12T09:20:39.664Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5b52874475e0, tail_position: 5 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//relay/")) }]
+earth-1  |  2026-12-12T09:20:39.664Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5b52874475e0, tail_position: 5 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//relay/")) }]
+earth-1  |  2026-12-12T09:20:39.664Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382439658-0 172.30.71.3:4556 tcp
+earth-1  |  2026-12-12T09:20:39.664Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.71.3:4556
+earth-1  |  2026-12-12T09:20:39.664Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.71.3:4556
+earth-1  |  2026-12-12T09:20:39.664Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.71.3:4556
+earth-1  |  2026-12-12T09:20:39.664Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.71.3:4556
+earth-1  |  2026-12-12T09:20:39.664Z DEBUG dtn7::cla::tcp                > Exchanging contact header, 172.30.71.3:4556
+earth-1  |  2026-12-12T09:20:39.664Z DEBUG dtn7::cla::tcp                > Negotiating session parameters, 172.30.71.3:4556
+earth-1  |  2026-12-12T09:20:39.664Z DEBUG dtn7::cla::tcp                > Received session parameters
+earth-1  |  2026-12-12T09:20:39.664Z INFO  dtn7::cla::tcp                > Started TCP session for dtn://relay/ @ 172.30.71.3:4556 | refuse existing bundles: false
+earth-1  |  2026-12-12T09:20:39.664Z INFO  dtn7::cla::tcp                > Transmission time: 2.039µs for 1 bundles in 184 bytes to 172.30.71.3:4556
+earth-1  |  2026-12-12T09:20:39.707Z INFO  dtn7::core::processing        > Bundle send success: id=dtn://earth/lab-850382439658-0 dest=172.30.71.3:4556 cla=tcp in 42.616611ms
+earth-1  |  2026-12-12T09:20:39.707Z INFO  dtn7                          > Removing bundle dtn://earth/lab-850382439658-0
+earth-1  |  2026-12-12T09:20:39.707Z DEBUG dtn7::routing::static_routing > Received notification: SendingSucceeded("dtn://earth/lab-850382439658-0", "relay")
+earth-1  |  2026-12-12T09:20:39.707Z DEBUG dtn7::routing::static_routing > Sending succeeded for bundle dtn://earth/lab-850382439658-0 on CLA relay
+earth-1  |  2026-12-12T09:20:40.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:41.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:42.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:43.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:44.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:45.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:46.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:47.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:48.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:49.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:50.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:51.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:52.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:53.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:54.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:55.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:56.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:57.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:58.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:20:59.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:00.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:01.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:02.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:03.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:04.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:05.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:06.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:07.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:08.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:09.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:09.707Z INFO  dtn7::cla::tcp                > Session terminated for dtn://relay/ (172.30.71.3:4556)
+earth-1  |  2026-12-12T09:21:10.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:11.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:12.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:13.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:14.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:15.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:16.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:17.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:18.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:19.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:20.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:21.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:22.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:23.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:24.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:25.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:26.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:27.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:28.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:29.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:30.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:31.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:32.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:33.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:34.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:35.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:36.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:37.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:38.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:39.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:40.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:41.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:42.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:43.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:44.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:45.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:46.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:47.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:48.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:49.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:50.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:51.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:52.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:53.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:54.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:55.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:56.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:57.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:58.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:21:59.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:00.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:01.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:02.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:03.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:04.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:05.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:05.396Z DEBUG dtn7::dtnd::ws                > got message: Text("/json")
+earth-1  |  2026-12-12T09:22:05.397Z DEBUG dtn7::dtnd::ws                > got message: Binary([123, 34, 115, 114, 99, 34, 58, 32, 34, 100, 116, 110, 58, 47, 47, 101, 97, 114, 116, 104, 47, 108, 97, 98, 34, 44, 32, 34, 100, 115, 116, 34, 58, 32, 34, 100, 116, 110, 58, 47, 47, 109, 111, 111, 110, 47, 108, 97, 98, 34, 44, 32, 34, 100, 101, 108, 105, 118, 101, 114, 121, 95, 110, 111, 116, 105, 102, 105, 99, 97, 116, 105, 111, 110, 34, 58, 32, 102, 97, 108, 115, 101, 44, 32, 34, 108, 105, 102, 101, 116, 105, 109, 101, 34, 58, 32, 50, 48, 48, 48, 48, 44, 32, 34, 100, 97, 116, 97, 34, 58, 32, 34, 101, 121, 74, 48, 101, 88, 66, 108, 73, 106, 111, 103, 73, 110, 66, 121, 98, 50, 74, 108, 73, 105, 119, 103, 73, 110, 74, 49, 98, 108, 57, 112, 90, 67, 73, 54, 73, 67, 74, 117, 90, 88, 82, 51, 98, 51, 74, 114, 76, 88, 73, 122, 73, 105, 119, 103, 73, 110, 82, 108, 99, 51, 81, 105, 79, 105, 65, 105, 86, 68, 77, 105, 76, 67, 65, 105, 90, 71, 108, 121, 90, 87, 78, 48, 97, 87, 57, 117, 73, 106, 111, 103, 73, 109, 86, 104, 99, 110, 82, 111, 76, 84, 53, 116, 98, 50, 57, 117, 73, 110, 48, 61, 34, 125])
+earth-1  |  2026-12-12T09:22:05.397Z DEBUG dtn7::dtnd::ws                > Received via WS for sending: 83 bytes
+earth-1  |  2026-12-12T09:22:05.397Z DEBUG dtn7::dtnd::ws                > Sending bundle dtn://earth/lab-850382525397-0 from data frame to dtn://moon/lab from WS
+earth-1  |  2026-12-12T09:22:05.397Z DEBUG dtn7::dtnd::ws                > sent bundle
+earth-1  |  2026-12-12T09:22:05.397Z DEBUG dtn7::dtnd::ws                > got message: Close(Some(CloseFrame { code: 1000, reason: "" }))
+earth-1  |  2026-12-12T09:22:05.401Z INFO  dtn7::core::processing        > Transmission of bundle requested: dtn://earth/lab-850382525397-0
+earth-1  |  2026-12-12T09:22:05.401Z INFO  dtn7::core::processing        > Dispatching bundle: dtn://earth/lab-850382525397-0
+earth-1  |  2026-12-12T09:22:05.401Z DEBUG dtn7::routing::static_routing > Received notification: IncomingBundle(Bundle { primary: PrimaryBlock { version: 7, bundle_control_flags: 4, crc: Crc32([214, 58, 209, 210]), destination: Dtn(1, DtnAddress("//moon/lab")), source: Dtn(1, DtnAddress("//earth/lab")), report_to: Dtn(1, DtnAddress("//earth/lab")), creation_timestamp: CreationTimestamp(850382525397, 0), lifetime: 20s, fragmentation_offset: 0, total_data_length: 0 }, canonicals: [CanonicalBlock { block_type: 1, block_number: 1, block_control_flags: 0, crc: Crc32([210, 51, 83, 171]), data: Data([123, 34, 116, 121, 112, 101, 34, 58, 32, 34, 112, 114, 111, 98, 101, 34, 44, 32, 34, 114, 117, 110, 95, 105, 100, 34, 58, 32, 34, 110, 101, 116, 119, 111, 114, 107, 45, 114, 51, 34, 44, 32, 34, 116, 101, 115, 116, 34, 58, 32, 34, 84, 51, 34, 44, 32, 34, 100, 105, 114, 101, 99, 116, 105, 111, 110, 34, 58, 32, 34, 101, 97, 114, 116, 104, 45, 62, 109, 111, 111, 110, 34, 125]) }] })
+earth-1  |  2026-12-12T09:22:05.402Z DEBUG dtn7::routing::static_routing > Found route: #1: route from ** to dtn://moon/* via dtn://relay/, looking for valid peer (dtn://relay/)
+earth-1  |  2026-12-12T09:22:05.402Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382525397-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5b52874475e0, tail_position: 6 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//relay/")) }]
+earth-1  |  2026-12-12T09:22:05.402Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382525397-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5b52874475e0, tail_position: 6 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//relay/")) }]
+earth-1  |  2026-12-12T09:22:05.402Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382525397-0 172.30.71.3:4556 tcp
+earth-1  |  2026-12-12T09:22:05.402Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.71.3:4556
+earth-1  |  2026-12-12T09:22:05.402Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.71.3:4556
+earth-1  |  2026-12-12T09:22:05.402Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.71.3:4556
+earth-1  |  2026-12-12T09:22:05.402Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.71.3:4556
+earth-1  |  2026-12-12T09:22:05.402Z DEBUG dtn7::cla::tcp                > Exchanging contact header, 172.30.71.3:4556
+earth-1  |  2026-12-12T09:22:05.402Z DEBUG dtn7::cla::tcp                > Negotiating session parameters, 172.30.71.3:4556
+earth-1  |  2026-12-12T09:22:05.402Z DEBUG dtn7::cla::tcp                > Received session parameters
+earth-1  |  2026-12-12T09:22:05.402Z INFO  dtn7::cla::tcp                > Started TCP session for dtn://relay/ @ 172.30.71.3:4556 | refuse existing bundles: false
+earth-1  |  2026-12-12T09:22:05.402Z INFO  dtn7::cla::tcp                > Transmission time: 4.004µs for 1 bundles in 178 bytes to 172.30.71.3:4556
+earth-1  |  2026-12-12T09:22:05.446Z INFO  dtn7::core::processing        > Bundle send success: id=dtn://earth/lab-850382525397-0 dest=172.30.71.3:4556 cla=tcp in 44.342959ms
+earth-1  |  2026-12-12T09:22:05.446Z INFO  dtn7                          > Removing bundle dtn://earth/lab-850382525397-0
+earth-1  |  2026-12-12T09:22:05.446Z DEBUG dtn7::routing::static_routing > Received notification: SendingSucceeded("dtn://earth/lab-850382525397-0", "relay")
+earth-1  |  2026-12-12T09:22:05.446Z DEBUG dtn7::routing::static_routing > Sending succeeded for bundle dtn://earth/lab-850382525397-0 on CLA relay
+earth-1  |  2026-12-12T09:22:06.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:07.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:08.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:09.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:10.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:11.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:12.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:13.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:14.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:15.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:16.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:17.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:18.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:19.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:20.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:21.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:22.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:23.397Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:24.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:25.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:26.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:27.397Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:28.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:29.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:30.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:31.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:32.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:33.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:34.396Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:35.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:35.447Z INFO  dtn7::cla::tcp                > Session terminated for dtn://relay/ (172.30.71.3:4556)
+earth-1  |  2026-12-12T09:22:36.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:37.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:38.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:39.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:40.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:41.395Z DEBUG dtn7::dtnd::janitor           > running janitor
+earth-1  |  2026-12-12T09:22:42.395Z DEBUG dtn7::dtnd::janitor           > running janitor

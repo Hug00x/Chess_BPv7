@@ -1,0 +1,761 @@
+
+2026-12-12T09:10:38.570781+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "up", "-d", "--no-build", "--wait"]
+ Network dtn-chess-lab_earth-sat Creating 
+ Volume dtn-chess-lab_moon-data Creating 
+ Volume dtn-chess-lab_moon-data Creating 
+ Network dtn-chess-lab_sat-moon Creating 
+ Network dtn-chess-lab_earth-sat Creating 
+ Volume dtn-chess-lab_earth-data Creating 
+ Network dtn-chess-lab_sat-moon Creating 
+ Volume dtn-chess-lab_relay-data Creating 
+ Volume dtn-chess-lab_relay-data Creating 
+ Volume dtn-chess-lab_earth-data Creating 
+ Volume dtn-chess-lab_moon-data Created 
+ Volume dtn-chess-lab_moon-data Created 
+ Volume dtn-chess-lab_relay-data Created 
+ Volume dtn-chess-lab_relay-data Created 
+ Volume dtn-chess-lab_earth-data Created 
+ Volume dtn-chess-lab_earth-data Created 
+ Network dtn-chess-lab_earth-sat Created 
+ Network dtn-chess-lab_earth-sat Created 
+ Container dtn-chess-lab-earth-1 Creating 
+ Network dtn-chess-lab_sat-moon Created 
+ Network dtn-chess-lab_sat-moon Created 
+ Container dtn-chess-lab-moon-1 Creating 
+ Container dtn-chess-lab-relay-1 Creating 
+ Container dtn-chess-lab-earth-1 Created 
+ Container dtn-chess-lab-relay-1 Created 
+ Container dtn-chess-lab-moon-1 Created 
+ Container dtn-chess-lab-moon-1 Starting 
+ Container dtn-chess-lab-earth-1 Starting 
+ Container dtn-chess-lab-relay-1 Starting 
+ Container dtn-chess-lab-moon-1 Started 
+ Container dtn-chess-lab-earth-1 Started 
+ Container dtn-chess-lab-relay-1 Started 
+ Container dtn-chess-lab-relay-1 Waiting 
+ Container dtn-chess-lab-moon-1 Waiting 
+ Container dtn-chess-lab-earth-1 Waiting 
+ Container dtn-chess-lab-moon-1 Healthy 
+ Container dtn-chess-lab-earth-1 Healthy 
+ Container dtn-chess-lab-relay-1 Healthy 
+
+exit_code=0
+
+2026-12-12T09:10:44.038481+00:00 ["bash", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/contact.sh", "restore"]
+2026-12-12T09:10:46Z earth-sat open
+2026-12-12T09:10:48Z sat-moon open
+
+exit_code=0
+
+2026-12-12T09:10:48.719874+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "config"]
+name: dtn-chess-lab
+services:
+  earth:
+    build:
+      context: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+        de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra
+      dockerfile: Dockerfile
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    command:
+      - -c
+      - /config/earth.toml
+      - --disable_nd
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - --fail
+        - --silent
+        - http://127.0.0.1:3000/status/nodeid
+      timeout: 2s
+      interval: 2s
+      retries: 20
+    image: dtn-chess-bpa:dc26e2ad
+    init: true
+    networks:
+      earth-sat:
+        ipv4_address: 172.30.71.2
+    stop_grace_period: 10s
+    sysctls:
+      net.ipv4.ip_forward: "0"
+    volumes:
+      - type: bind
+        source: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+          de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/config
+        target: /config
+        read_only: true
+        bind: {}
+      - type: volume
+        source: earth-data
+        target: /data
+        volume: {}
+      - type: bind
+        source: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+          de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/evidence
+        target: /evidence
+        bind: {}
+      - type: bind
+        source: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+          de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/experiments
+        target: /experiments
+        read_only: true
+        bind: {}
+  moon:
+    build:
+      context: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+        de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra
+      dockerfile: Dockerfile
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    command:
+      - -c
+      - /config/moon.toml
+      - --disable_nd
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - --fail
+        - --silent
+        - http://127.0.0.1:3000/status/nodeid
+      timeout: 2s
+      interval: 2s
+      retries: 20
+    image: dtn-chess-bpa:dc26e2ad
+    init: true
+    networks:
+      sat-moon:
+        ipv4_address: 172.30.72.3
+    stop_grace_period: 10s
+    sysctls:
+      net.ipv4.ip_forward: "0"
+    volumes:
+      - type: bind
+        source: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+          de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/config
+        target: /config
+        read_only: true
+        bind: {}
+      - type: volume
+        source: moon-data
+        target: /data
+        volume: {}
+      - type: bind
+        source: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+          de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/evidence
+        target: /evidence
+        bind: {}
+      - type: bind
+        source: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+          de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/experiments
+        target: /experiments
+        read_only: true
+        bind: {}
+  relay:
+    build:
+      context: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+        de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra
+      dockerfile: Dockerfile
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    command:
+      - -c
+      - /config/relay.toml
+      - --disable_nd
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - --fail
+        - --silent
+        - http://127.0.0.1:3000/status/nodeid
+      timeout: 2s
+      interval: 2s
+      retries: 20
+    image: dtn-chess-bpa:dc26e2ad
+    init: true
+    networks:
+      earth-sat:
+        ipv4_address: 172.30.71.3
+      sat-moon:
+        ipv4_address: 172.30.72.2
+    stop_grace_period: 10s
+    sysctls:
+      net.ipv4.ip_forward: "0"
+    volumes:
+      - type: bind
+        source: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+          de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/config
+        target: /config
+        read_only: true
+        bind: {}
+      - type: volume
+        source: relay-data
+        target: /data
+        volume: {}
+      - type: bind
+        source: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+          de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/evidence
+        target: /evidence
+        bind: {}
+      - type: bind
+        source: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+          de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/experiments
+        target: /experiments
+        read_only: true
+        bind: {}
+networks:
+  earth-sat:
+    name: dtn-chess-lab_earth-sat
+    ipam:
+      config:
+        - subnet: 172.30.71.0/24
+    internal: true
+  sat-moon:
+    name: dtn-chess-lab_sat-moon
+    ipam:
+      config:
+        - subnet: 172.30.72.0/24
+    internal: true
+volumes:
+  earth-data:
+    name: dtn-chess-lab_earth-data
+  moon-data:
+    name: dtn-chess-lab_moon-data
+  relay-data:
+    name: dtn-chess-lab_relay-data
+x-node:
+  build:
+    context: .
+  cap_add:
+    - NET_ADMIN
+    - NET_RAW
+  healthcheck:
+    interval: 2s
+    retries: 20
+    test:
+      - CMD
+      - curl
+      - --fail
+      - --silent
+      - http://127.0.0.1:3000/status/nodeid
+    timeout: 2s
+  image: dtn-chess-bpa:dc26e2ad
+  init: true
+  stop_grace_period: 10s
+  sysctls:
+    net.ipv4.ip_forward: "0"
+
+exit_code=0
+
+2026-12-12T09:10:49.792842+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "earth", "python3", "/experiments/bp_probe.py", "status", "--resource", "nodeid"]
+"dtn://earth/"
+
+exit_code=0
+
+2026-12-12T09:10:50.954323+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "earth", "python3", "/experiments/bp_probe.py", "status", "--resource", "peers"]
+{"relay": {"eid": [1, "//relay/"], "addr": {"Ip": "172.30.71.3"}, "con_type": "Static", "period": null, "cla_list": [["tcp", 4556]], "services": {}, "last_contact": 1797066641, "fails": 0}}
+
+exit_code=0
+
+2026-12-12T09:10:53.586219+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "earth", "python3", "/experiments/bp_probe.py", "status", "--resource", "eids"]
+["dtn://earth/", "dtn://earth/lab", "dtn://earth/chess"]
+
+exit_code=0
+
+2026-12-12T09:10:57.580946+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "relay", "python3", "/experiments/bp_probe.py", "status", "--resource", "nodeid"]
+"dtn://relay/"
+
+exit_code=0
+
+2026-12-12T09:10:59.905828+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "relay", "python3", "/experiments/bp_probe.py", "status", "--resource", "peers"]
+{"earth": {"eid": [1, "//earth/"], "addr": {"Ip": "172.30.71.2"}, "con_type": "Static", "period": null, "cla_list": [["tcp", 4556]], "services": {}, "last_contact": 1797066641, "fails": 0}, "moon": {"eid": [1, "//moon/"], "addr": {"Ip": "172.30.72.3"}, "con_type": "Static", "period": null, "cla_list": [["tcp", 4556]], "services": {}, "last_contact": 1797066641, "fails": 0}}
+
+exit_code=0
+
+2026-12-12T09:11:03.733291+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "relay", "python3", "/experiments/bp_probe.py", "status", "--resource", "eids"]
+["dtn://relay/"]
+
+exit_code=0
+
+2026-12-12T09:11:07.237924+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "status", "--resource", "nodeid"]
+"dtn://moon/"
+
+exit_code=0
+
+2026-12-12T09:11:09.470961+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "status", "--resource", "peers"]
+{"relay": {"eid": [1, "//relay/"], "addr": {"Ip": "172.30.72.2"}, "con_type": "Static", "period": null, "cla_list": [["tcp", 4556]], "services": {}, "last_contact": 1797066641, "fails": 0}}
+
+exit_code=0
+
+2026-12-12T09:11:12.505893+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "status", "--resource", "eids"]
+["dtn://moon/", "dtn://moon/lab", "dtn://moon/chess"]
+
+exit_code=0
+
+2026-12-12T09:11:15.470444+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "earth", "dtnd", "--help"]
+A simple Bundle Protocol 7 Daemon for Delay Tolerant Networking
+
+Usage: dtnd [OPTIONS]
+
+Options:
+  -c, --config <FILE>
+          Sets a custom config file
+
+  -n, --nodeid <NODEID>
+          Sets local node name (e.g. 'dtn://node1')
+
+  -W, --workdir <PATH>
+          Sets the working directory (e.g. '/tmp/node1', default '.')
+
+  -e, --endpoint <ENDPOINT>
+          Registers an application agent for a node local endpoint (e.g. 'incoming' listens on 'dtn://node1/incoming')
+
+  -i, --interval <humantime>
+          Sets service discovery interval (0 = deactive, 2s = 2 seconds, 3m = 3 minutes, etc.) Refers to the discovery interval that is advertised when flag -b is set
+
+      --disable_nd
+          Explicitly disables the neighbour discovery
+
+  -j, --janitor <humantime>
+          Sets janitor interval (0 = deactive, 2s = 2 seconds, 3m = 3 minutes, etc.)
+
+  -E, --discovery-destination <DD[:port]>
+          Sets destination beacons shall be sent to for discovery purposes (default IPv4 = 224.0.0.26:3003, IPv6 = [FF02::300]:3003
+
+      --discovery-port <PORT>
+          Sets listening port for IPND node discovery (default = 3003)
+
+      --discovery-transport <TRANSPORT>
+          Sets discovery transport: udp-multicast (default), mdns, or both
+
+  -w, --web-port <PORT>
+          Sets web interface port (default = 3000)
+
+      --ecla-tcp <PORT>
+          Sets ECLA tcp port (disabled by default)
+
+      --ecla
+          Enable ECLA (WebSocket transport layer enabled by default)
+
+  -p, --peer-timeout <humantime>
+          Sets timeout to remove peer (default = 20s)
+
+  -r, --routing <ROUTING>
+          Set routing algorithm: epidemic, flooding, sink, external, sprayandwait, static
+
+  -R, --routing-options <ROUTING-OPTIONS>
+          Set routing options: 
+          sprayandwait.num_copies=<int>
+          static.routes=<file>
+
+  -D, --db <STORE>
+          Set bundle store: mem, sled
+
+  -C, --cla <CLA[:<key>=<value>]>
+          Available options: 
+          dummy:<>
+          external:port=1234:discovery_only=false
+          http:<>
+          httppull:<>
+          mtcp:port=16162:bind=0.0.0.0
+          tcp:port=4556:refuse-existing-bundles=true|false:transfer-mru=134217728:bind=0.0.0.0
+          udp:port=4556:bind=0.0.0.0
+
+  -O, --global <CLA:<key>=<value>>
+          Available options: 
+          dummy:<>
+          external:<>
+          http:<>
+          httppull:<>
+          mtcp:<>
+          tcp:refuse-existing-bundles=true|false:transfer-mru=134217728
+          udp:<>
+
+  -S, --service <TAG:payload>
+          Tag 63 can be used for any kind of unformatted string message. Usage: -S 63:'Hello World'
+          Tag 127 takes 2 floats and is interpreted as latitude/longitude. Usage: -S 127:'52.32 24.42'
+          Tag 191 takes 1 integer and is interpreted as battery level in %. Usage: -S 191:71
+          Tag 255 takes 5 arguments and is interpreted as address. Usage: -S 255:'Samplestreet 42 12345 SampleCity SC'
+
+  -s, --static-peer <PEER>
+          Adds a static peer (e.g. mtcp://192.168.2.1:2342/node2)
+
+  -b, --beacon-period
+          Enables the advertisement of the beacon sending interval to inform neighbors about when to expect new beacons
+
+  -d, --debug
+          Set log level to debug
+
+  -g, --generate-status-reports
+          Generate status report bundles, can lead to a lot of traffic (default: deactivated)
+
+      --strict-validation
+          Reject bundles without primary block CRC that are not protected by a BIB, as created by older dtn7 versions (default: deactivated)
+
+      --parallel-bundle-processing
+          (Re-)Process bundles in parallel, can cause congestion but might be faster (default: deactivated)
+
+  -U, --unsafe-httpd
+          Allow httpd RPC calls from anyhwere
+
+  -4, --ipv4
+          Use IPv4
+
+  -6, --ipv6
+          Use IPv6
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+exit_code=0
+
+2026-12-12T09:11:18.036054+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "earth", "dtnd", "--version"]
+dtn7-rs 0.22.0
+
+exit_code=0
+
+2026-12-12T09:11:21.516527+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "earth", "cat", "/usr/local/share/package-versions.txt"]
+adduser	3.134
+apt	2.6.2
+base-files	12.4+deb12u15
+base-passwd	3.6.1
+bash	5.2.15-2+b13
+bsdutils	1:2.38.1-5+deb12u3
+ca-certificates	20250419~deb12u2
+coreutils	9.1-1
+curl	7.88.1-10+deb12u15
+dash	0.5.12-2
+debconf	1.5.82
+debian-archive-keyring	2023.3+deb12u2
+debianutils	5.7-0.5~deb12u1
+diffutils	1:3.8-4
+dpkg	1.21.23
+e2fsprogs	1.47.0-2+b2
+findutils	4.9.0-4
+gcc-12-base:amd64	12.2.0-14+deb12u1
+gpgv	2.2.40-1.1+deb12u2
+grep	3.8-5
+gzip	1.12-1
+hostname	3.23+nmu1
+init-system-helpers	1.65.2+deb12u1
+iptables	1.8.9-2
+libacl1:amd64	2.3.1-3
+libapt-pkg6.0:amd64	2.6.2
+libattr1:amd64	1:2.5.1-4
+libaudit-common	1:3.0.9-1
+libaudit1:amd64	1:3.0.9-1
+libblkid1:amd64	2.38.1-5+deb12u3
+libbrotli1:amd64	1.0.9-2+deb12u1
+libbz2-1.0:amd64	1.0.8-5+b1
+libc-bin	2.36-9+deb12u14
+libc6:amd64	2.36-9+deb12u14
+libcap-ng0:amd64	0.8.3-1+b3
+libcap2:amd64	1:2.66-4+deb12u3+b1
+libcom-err2:amd64	1.47.0-2+b2
+libcrypt1:amd64	1:4.4.33-2
+libcurl4:amd64	7.88.1-10+deb12u15
+libdb5.3:amd64	5.3.28+dfsg2-1
+libdbus-1-3:amd64	1.14.10-1~deb12u2
+libdebconfclient0:amd64	0.270
+libexpat1:amd64	2.5.0-1+deb12u5
+libext2fs2:amd64	1.47.0-2+b2
+libffi8:amd64	3.4.4-1
+libgcc-s1:amd64	12.2.0-14+deb12u1
+libgcrypt20:amd64	1.10.1-3+deb12u1
+libgmp10:amd64	2:6.2.1+dfsg1-1.1
+libgnutls30:amd64	3.7.9-2+deb12u7
+libgpg-error0:amd64	1.46-1
+libgssapi-krb5-2:amd64	1.20.1-2+deb12u5
+libhogweed6:amd64	3.8.1-2
+libidn2-0:amd64	2.3.3-1+b1
+libip4tc2:amd64	1.8.9-2
+libip6tc2:amd64	1.8.9-2
+libk5crypto3:amd64	1.20.1-2+deb12u5
+libkeyutils1:amd64	1.6.3-2
+libkrb5-3:amd64	1.20.1-2+deb12u5
+libkrb5support0:amd64	1.20.1-2+deb12u5
+libldap-2.5-0:amd64	2.5.13+dfsg-5
+liblz4-1:amd64	1.9.4-1
+liblzma5:amd64	5.4.1-1+deb12u2
+libmd0:amd64	1.0.4-2
+libmnl0:amd64	1.0.4-3
+libmount1:amd64	2.38.1-5+deb12u3
+libncursesw6:amd64	6.4-4
+libnetfilter-conntrack3:amd64	1.0.9-3
+libnettle8:amd64	3.8.1-2
+libnfnetlink0:amd64	1.0.2-2
+libnftnl11:amd64	1.2.4-2
+libnghttp2-14:amd64	1.52.0-1+deb12u3
+libnsl2:amd64	1.3.0-2
+libp11-kit0:amd64	0.24.1-2
+libpam-modules:amd64	1.5.2-6+deb12u2
+libpam-modules-bin	1.5.2-6+deb12u2
+libpam-runtime	1.5.2-6+deb12u2
+libpam0g:amd64	1.5.2-6+deb12u2
+libpcap0.8:amd64	1.10.3-1
+libpcre2-8-0:amd64	10.42-1+deb12u2
+libpsl5:amd64	0.21.2-1
+libpython3-stdlib:amd64	3.11.2-1+b1
+libpython3.11-minimal:amd64	3.11.2-6+deb12u9
+libpython3.11-stdlib:amd64	3.11.2-6+deb12u9
+libreadline8:amd64	8.2-1.3
+librtmp1:amd64	2.4+20151223.gitfa8646d.1-2+b2
+libsasl2-2:amd64	2.1.28+dfsg-10+deb12u1
+libsasl2-modules-db:amd64	2.1.28+dfsg-10+deb12u1
+libseccomp2:amd64	2.5.4-1+deb12u1
+libselinux1:amd64	3.4-1+b6
+libsemanage-common	3.4-1
+libsemanage2:amd64	3.4-1+b5
+libsepol2:amd64	3.4-2.1
+libsmartcols1:amd64	2.38.1-5+deb12u3
+libsqlite3-0:amd64	3.40.1-2+deb12u2
+libss2:amd64	1.47.0-2+b2
+libssh2-1:amd64	1.10.0-3+deb12u1
+libssl3:amd64	3.0.22-1~deb12u2
+libstdc++6:amd64	12.2.0-14+deb12u1
+libsystemd0:amd64	252.39-1~deb12u2
+libtasn1-6:amd64	4.19.0-2+deb12u1
+libtinfo6:amd64	6.4-4
+libtirpc-common	1.3.3+ds-1
+libtirpc3:amd64	1.3.3+ds-1
+libudev1:amd64	252.39-1~deb12u2
+libunistring2:amd64	1.0-2
+libuuid1:amd64	2.38.1-5+deb12u3
+libxtables12:amd64	1.8.9-2
+libxxhash0:amd64	0.8.1-1
+libzstd1:amd64	1.5.4+dfsg2-5
+login	1:4.13+dfsg1-1+deb12u2
+logsave	1.47.0-2+b2
+mawk	1.3.4.20200120-3.1
+media-types	10.0.0
+mount	2.38.1-5+deb12u3
+ncurses-base	6.4-4
+ncurses-bin	6.4-4
+netbase	6.4
+openssl	3.0.22-1~deb12u2
+passwd	1:4.13+dfsg1-1+deb12u2
+perl-base	5.36.0-7+deb12u4
+python3	3.11.2-1+b1
+python3-cbor2	5.4.6-1+b1
+python3-minimal	3.11.2-1+b1
+python3-websocket	1.2.3-1
+python3.11	3.11.2-6+deb12u9
+python3.11-minimal	3.11.2-6+deb12u9
+readline-common	8.2-1.3
+sed	4.9-1+deb12u1
+sysvinit-utils	3.06-4
+tar	1.34+dfsg-1.2+deb12u1
+tcpdump	4.99.3-1
+tzdata	2026f-0+deb12u1
+usr-is-merged	37~deb12u1
+util-linux	2.38.1-5+deb12u3
+util-linux-extra	2.38.1-5+deb12u3
+zlib1g:amd64	1:1.2.13.dfsg-1
+
+exit_code=0
+
+2026-12-12T09:11:23.974833+00:00 ["docker", "image", "inspect", "dtn-chess-bpa:dc26e2ad", "--format", "{{json .Id}}"]
+"sha256:c11429deb460f943a77f427739291dbde71d83df9a2c4e54a004f0b0d8e2519e"
+
+exit_code=0
+
+2026-12-12T09:11:26.720577+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "earth", "python3", "-c", "import socket,sys; s=socket.socket(); s.settimeout(2); r=s.connect_ex((sys.argv[1],4556)); print(r); sys.exit(0 if r else 1)", "172.30.72.3"]
+101
+
+exit_code=0
+
+2026-12-12T09:11:29.191504+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "-c", "import socket,sys; s=socket.socket(); s.settimeout(2); r=s.connect_ex((sys.argv[1],4556)); print(r); sys.exit(0 if r else 1)", "172.30.71.2"]
+101
+
+exit_code=0
+
+2026-12-12T09:11:31.833888+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "earth", "python3", "/experiments/bp_probe.py", "send", "--destination", "dtn://moon/lab", "--payload", "{\"type\": \"probe\", \"run_id\": \"network-initial\", \"test\": \"T1-earth\", \"direction\": \"earth->moon\"}", "--lifetime-ms", "300000"]
+{"bundle_id": "dtn://earth/lab-850381893259-0", "payload_bytes": 94, "response": "200 Sent bundle dtn://earth/lab-850381893259-0 with 94 bytes"}
+
+exit_code=0
+
+2026-12-12T09:11:33.270905+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "receive", "--output", "/evidence/fase1/network-initial/T1-earth-moon.cbor"]
+{"received": false}
+
+exit_code=0
+
+2026-12-12T09:11:34.954895+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "receive", "--output", "/evidence/fase1/network-initial/T1-earth-moon.cbor"]
+{"received": false}
+
+exit_code=0
+
+2026-12-12T09:11:36.455385+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "receive", "--output", "/evidence/fase1/network-initial/T1-earth-moon.cbor"]
+{"received": false}
+
+exit_code=0
+
+2026-12-12T09:11:37.549478+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "receive", "--output", "/evidence/fase1/network-initial/T1-earth-moon.cbor"]
+{"received": false}
+
+exit_code=0
+
+2026-12-12T09:11:38.740990+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "receive", "--output", "/evidence/fase1/network-initial/T1-earth-moon.cbor"]
+{"received": false}
+
+exit_code=0
+
+2026-12-12T09:11:40.001241+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "receive", "--output", "/evidence/fase1/network-initial/T1-earth-moon.cbor"]
+{"received": false}
+
+exit_code=0
+
+2026-12-12T09:11:41.516014+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "receive", "--output", "/evidence/fase1/network-initial/T1-earth-moon.cbor"]
+{"received": false}
+
+exit_code=0
+
+2026-12-12T09:11:42.732974+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "receive", "--output", "/evidence/fase1/network-initial/T1-earth-moon.cbor"]
+{"received": false}
+
+exit_code=0
+
+2026-12-12T09:11:44.089706+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "receive", "--output", "/evidence/fase1/network-initial/T1-earth-moon.cbor"]
+{"received": false}
+
+exit_code=0
+
+2026-12-12T09:11:45.245056+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "receive", "--output", "/evidence/fase1/network-initial/T1-earth-moon.cbor"]
+{"received": false}
+
+exit_code=0
+
+2026-12-12T09:11:46.449253+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "receive", "--output", "/evidence/fase1/network-initial/T1-earth-moon.cbor"]
+{"received": false}
+
+exit_code=0
+
+2026-12-12T09:11:47.700671+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "receive", "--output", "/evidence/fase1/network-initial/T1-earth-moon.cbor"]
+{"received": false}
+
+exit_code=0
+
+2026-12-12T09:11:48.711516+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "receive", "--output", "/evidence/fase1/network-initial/T1-earth-moon.cbor"]
+{"received": false}
+
+exit_code=0
+
+2026-12-12T09:11:49.574107+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "receive", "--output", "/evidence/fase1/network-initial/T1-earth-moon.cbor"]
+{"received": false}
+
+exit_code=0
+
+2026-12-12T09:11:50.461480+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "receive", "--output", "/evidence/fase1/network-initial/T1-earth-moon.cbor"]
+{"received": false}
+
+exit_code=0
+
+2026-12-12T09:11:51.365355+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "receive", "--output", "/evidence/fase1/network-initial/T1-earth-moon.cbor"]
+{"received": false}
+
+exit_code=0
+
+2026-12-12T09:11:52.173058+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "receive", "--output", "/evidence/fase1/network-initial/T1-earth-moon.cbor"]
+{"received": false}
+
+exit_code=0
+
+2026-12-12T09:11:52.926500+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "receive", "--output", "/evidence/fase1/network-initial/T1-earth-moon.cbor"]
+{"received": false}
+
+exit_code=0
+
+2026-12-12T09:11:53.644937+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "relay", "sh", "-c", "kill -INT \"$(cat /tmp/dtn-capture-network-initial.pid)\""]
+
+exit_code=0
+
+2026-12-12T09:11:54.304879+00:00 ["bash", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/contact.sh", "restore"]
+2026-12-12T09:11:55Z earth-sat open
+2026-12-12T09:11:57Z sat-moon open
+
+exit_code=0
+
+2026-12-12T09:11:57.123600+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "logs", "--no-color", "earth"]
+earth-1  |  2026-12-12T09:10:41.252Z INFO  dtnd > starting dtnd
+earth-1  |  2026-12-12T09:10:41.252Z INFO  dtn7::core::bpsec > BPSec: inactive, no security rules configured
+earth-1  |  2026-12-12T09:10:41.252Z INFO  dtn7::dtnd::daemon > Local Node ID: dtn://earth/
+earth-1  |  2026-12-12T09:10:41.252Z INFO  dtn7::dtnd::daemon > Work Dir: "/data"
+earth-1  |  2026-12-12T09:10:41.252Z INFO  dtn7::dtnd::daemon > DB Backend: sled
+earth-1  |  2026-12-12T09:10:41.253Z INFO  dtn7::dtnd::daemon > Announcement Interval: 0s
+earth-1  |  2026-12-12T09:10:41.253Z INFO  dtn7::dtnd::daemon > Janitor Interval: 1s
+earth-1  |  2026-12-12T09:10:41.253Z INFO  dtn7::dtnd::daemon > Peer Timeout: 20s
+earth-1  |  2026-12-12T09:10:41.253Z INFO  dtn7::dtnd::daemon > Web Port: 3000
+earth-1  |  2026-12-12T09:10:41.253Z INFO  dtn7::dtnd::daemon > Discovery Port: 3003
+earth-1  |  2026-12-12T09:10:41.253Z INFO  dtn7::dtnd::daemon > IPv4: true
+earth-1  |  2026-12-12T09:10:41.253Z INFO  dtn7::dtnd::daemon > IPv6: false
+earth-1  |  2026-12-12T09:10:41.253Z INFO  dtn7::dtnd::daemon > Generate Status Reports: false
+earth-1  |  2026-12-12T09:10:41.253Z INFO  dtn7::dtnd::daemon > RoutingAgent: static
+earth-1  |  2026-12-12T09:10:41.253Z INFO  dtn7::dtnd::daemon > RoutingOptions: {"static": {"routes": "/config/earth.routes"}}
+earth-1  |  2026-12-12T09:10:41.253Z INFO  dtn7::dtnd::daemon > Adding CLA: TcpConvergenceLayer
+earth-1  |  2026-12-12T09:10:41.253Z INFO  dtn7::dtnd::daemon > Adding static peer: tcp://172.30.71.3/relay
+earth-1  |  2026-12-12T09:10:41.253Z INFO  dtn7::core         > Registered new application agent for EID: dtn://earth/
+earth-1  |  2026-12-12T09:10:41.253Z INFO  dtn7::core         > Registered new application agent for EID: dtn://earth/lab
+earth-1  |  2026-12-12T09:10:41.253Z INFO  dtn7::core         > Registered new application agent for EID: dtn://earth/chess
+earth-1  |  2026-12-12T09:10:41.253Z INFO  dtn7::dtnd::daemon > Starting convergency layers
+earth-1  |  2026-12-12T09:10:41.253Z INFO  dtn7::dtnd::daemon > Setup TcpConvergenceLayer(TcpConvergenceLayer { local_addr: "0.0.0.0", local_port: 4556, refuse_existing_bundles: false, transfer_mru: 134217728, tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6378a838b8a0, tail_position: 0 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 1, rx_fields: "..." } } } })
+earth-1  |  2026-12-12T09:11:33.259Z WARN  dtn7::core::processing > Transmission failed: bundle dtn://earth/lab-850381893259-0 is invalid: [PrimaryBlockError("CRC check failed"), CanonicalBlockError("CRC check failed")]
+
+exit_code=0
+
+2026-12-12T09:11:57.538044+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "logs", "--no-color", "relay"]
+relay-1  |  2026-12-12T09:10:41.534Z INFO  dtnd > starting dtnd
+relay-1  |  2026-12-12T09:10:41.534Z INFO  dtn7::core::bpsec > BPSec: inactive, no security rules configured
+relay-1  |  2026-12-12T09:10:41.534Z INFO  dtn7::dtnd::daemon > Local Node ID: dtn://relay/
+relay-1  |  2026-12-12T09:10:41.534Z INFO  dtn7::dtnd::daemon > Work Dir: "/data"
+relay-1  |  2026-12-12T09:10:41.534Z INFO  dtn7::dtnd::daemon > DB Backend: sled
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Announcement Interval: 0s
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Janitor Interval: 1s
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Peer Timeout: 20s
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Web Port: 3000
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Discovery Port: 3003
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > IPv4: true
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > IPv6: false
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Generate Status Reports: false
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > RoutingAgent: static
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > RoutingOptions: {"static": {"routes": "/config/relay.routes"}}
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Adding CLA: TcpConvergenceLayer
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Adding static peer: tcp://172.30.71.2/earth
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Adding static peer: tcp://172.30.72.3/moon
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::core         > Registered new application agent for EID: dtn://relay/
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Starting convergency layers
+relay-1  |  2026-12-12T09:10:41.536Z INFO  dtn7::dtnd::daemon > Setup TcpConvergenceLayer(TcpConvergenceLayer { local_addr: "0.0.0.0", local_port: 4556, refuse_existing_bundles: false, transfer_mru: 134217728, tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x55b8a7a18e60, tail_position: 0 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 1, rx_fields: "..." } } } })
+
+exit_code=0
+
+2026-12-12T09:11:57.978823+00:00 ["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/compose.local.yml", "logs", "--no-color", "moon"]
+moon-1  |  2026-12-12T09:10:41.096Z INFO  dtnd > starting dtnd
+moon-1  |  2026-12-12T09:10:41.096Z INFO  dtn7::core::bpsec > BPSec: inactive, no security rules configured
+moon-1  |  2026-12-12T09:10:41.096Z INFO  dtn7::dtnd::daemon > Local Node ID: dtn://moon/
+moon-1  |  2026-12-12T09:10:41.096Z INFO  dtn7::dtnd::daemon > Work Dir: "/data"
+moon-1  |  2026-12-12T09:10:41.096Z INFO  dtn7::dtnd::daemon > DB Backend: sled
+moon-1  |  2026-12-12T09:10:41.100Z INFO  dtn7::dtnd::daemon > Announcement Interval: 0s
+moon-1  |  2026-12-12T09:10:41.100Z INFO  dtn7::dtnd::daemon > Janitor Interval: 1s
+moon-1  |  2026-12-12T09:10:41.100Z INFO  dtn7::dtnd::daemon > Peer Timeout: 20s
+moon-1  |  2026-12-12T09:10:41.100Z INFO  dtn7::dtnd::daemon > Web Port: 3000
+moon-1  |  2026-12-12T09:10:41.100Z INFO  dtn7::dtnd::daemon > Discovery Port: 3003
+moon-1  |  2026-12-12T09:10:41.100Z INFO  dtn7::dtnd::daemon > IPv4: true
+moon-1  |  2026-12-12T09:10:41.100Z INFO  dtn7::dtnd::daemon > IPv6: false
+moon-1  |  2026-12-12T09:10:41.100Z INFO  dtn7::dtnd::daemon > Generate Status Reports: false
+moon-1  |  2026-12-12T09:10:41.100Z INFO  dtn7::dtnd::daemon > RoutingAgent: static
+moon-1  |  2026-12-12T09:10:41.100Z INFO  dtn7::dtnd::daemon > RoutingOptions: {"static": {"routes": "/config/moon.routes"}}
+moon-1  |  2026-12-12T09:10:41.102Z INFO  dtn7::dtnd::daemon > Adding CLA: TcpConvergenceLayer
+moon-1  |  2026-12-12T09:10:41.102Z INFO  dtn7::dtnd::daemon > Adding static peer: tcp://172.30.72.2/relay
+moon-1  |  2026-12-12T09:10:41.102Z INFO  dtn7::core         > Registered new application agent for EID: dtn://moon/
+moon-1  |  2026-12-12T09:10:41.102Z INFO  dtn7::core         > Registered new application agent for EID: dtn://moon/lab
+moon-1  |  2026-12-12T09:10:41.102Z INFO  dtn7::core         > Registered new application agent for EID: dtn://moon/chess
+moon-1  |  2026-12-12T09:10:41.102Z INFO  dtn7::dtnd::daemon > Starting convergency layers
+moon-1  |  2026-12-12T09:10:41.102Z INFO  dtn7::dtnd::daemon > Setup TcpConvergenceLayer(TcpConvergenceLayer { local_addr: "0.0.0.0", local_port: 4556, refuse_existing_bundles: false, transfer_mru: 134217728, tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x55ac69f0ef20, tail_position: 0 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 1, rx_fields: "..." } } } })
+
+exit_code=0

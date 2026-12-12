@@ -1,0 +1,38 @@
+["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avan\u00e7ada de Redes/Chess_BPv7/infra/compose.local.yml", "up", "-d", "--no-build", "--wait"]
+ Container dtn-chess-lab-relay-1 Running 
+ Container dtn-chess-lab-moon-1 Running 
+ Container dtn-chess-lab-earth-1 Running 
+ Container dtn-chess-lab-relay-1 Waiting 
+ Container dtn-chess-lab-moon-1 Waiting 
+ Container dtn-chess-lab-earth-1 Waiting 
+ Container dtn-chess-lab-relay-1 Healthy 
+ Container dtn-chess-lab-earth-1 Healthy 
+ Container dtn-chess-lab-moon-1 Healthy 
+
+exit_code=0
+["bash", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avan\u00e7ada de Redes/Chess_BPv7/infra/contact.sh", "restore"]
+2026-12-12T09:24:28Z earth-sat open
+2026-12-12T09:24:29Z sat-moon open
+
+exit_code=0
+["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avan\u00e7ada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "earth", "curl", "--fail", "--silent", "http://127.0.0.1:3000/register?apicheck"]
+Registered dtn://earth/apicheck
+exit_code=0
+["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avan\u00e7ada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "curl", "--fail", "--silent", "http://127.0.0.1:3000/register?apicheck"]
+Registered dtn://moon/apicheck
+exit_code=0
+["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avan\u00e7ada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "python3", "/experiments/bp_probe.py", "ws-receive", "--endpoint", "apicheck", "--timeout", "25"]
+["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avan\u00e7ada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "earth", "python3", "/experiments/bp_probe.py", "send", "--endpoint", "apicheck", "--destination", "dtn://moon/apicheck", "--payload", "{\"type\": \"api_probe\", \"run_id\": \"api-r1\", \"method\": \"websocket\"}"]
+{"bundle_id": "dtn://earth/apicheck-850382670687-0", "payload_bytes": 64, "response": "200 Sent bundle dtn://earth/apicheck-850382670687-0 with 64 bytes"}
+
+exit_code=0
+{"bid": "dtn://earth/apicheck-850382670687-0", "src": "dtn://earth/apicheck", "dst": "dtn://moon/apicheck", "cts": [850382670687, 0], "lifetime": 300000, "data": "eyJ0eXBlIjogImFwaV9wcm9iZSIsICJydW5faWQiOiAiYXBpLXIxIiwgIm1ldGhvZCI6ICJ3ZWJzb2NrZXQifQ==", "payload": "{\"type\": \"api_probe\", \"run_id\": \"api-r1\", \"method\": \"websocket\"}"}
+
+receiver_exit=0
+["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avan\u00e7ada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "earth", "python3", "/experiments/bp_probe.py", "ws-receive", "--endpoint", "apicheck", "--timeout", "25"]
+["docker", "compose", "-f", "/mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente de Trabalho/UBI/Mestrado/Arquitetura Avan\u00e7ada de Redes/Chess_BPv7/infra/compose.local.yml", "exec", "-T", "moon", "curl", "--fail", "--silent", "--data-binary", "{\"type\": \"api_probe\", \"run_id\": \"api-r1\", \"method\": \"http\"}", "http://127.0.0.1:3000/send?dst=dtn://earth/apicheck&lifetime=60s"]
+Sent ADU in bundle dtn://moon/-850382671056-0 with 59 bytes
+exit_code=0
+{"bid": "dtn://moon/-850382671056-0", "src": "dtn://moon/", "dst": "dtn://earth/apicheck", "cts": [850382671056, 0], "lifetime": 60000, "data": "eyJ0eXBlIjogImFwaV9wcm9iZSIsICJydW5faWQiOiAiYXBpLXIxIiwgIm1ldGhvZCI6ICJodHRwIn0=", "payload": "{\"type\": \"api_probe\", \"run_id\": \"api-r1\", \"method\": \"http\"}"}
+
+receiver_exit=0

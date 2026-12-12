@@ -1,0 +1,22 @@
+{
+  "run_id": "expiry-r4",
+  "parameters": {
+    "run_id": "expiry-r4",
+    "holds": [
+      10,
+      60
+    ],
+    "expiry": true,
+    "only_expiry": true
+  },
+  "host_count": 1,
+  "results": [
+    {
+      "test": "T3",
+      "passed": true,
+      "scope": "transport_only_no_application_resend"
+    }
+  ],
+  "application_validated": false,
+  "timing": "observer_monotonic_includes_docker_exec_and_polling"
+}

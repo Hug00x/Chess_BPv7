@@ -1,0 +1,489 @@
+ Image dtn-chess-bpa:dc26e2ad Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 757B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.50kB 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/rust:slim-bookworm@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc
+#3 DONE 0.1s
+
+#4 [internal] load metadata for docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#4 DONE 0.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 72B 0.1s done
+#5 DONE 0.2s
+
+#6 [stage-1 1/6] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#6 resolve docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e 0.1s done
+#6 DONE 0.1s
+
+#7 [build 1/6] FROM docker.io/library/rust:slim-bookworm@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc
+#7 resolve docker.io/library/rust:slim-bookworm@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc
+#7 resolve docker.io/library/rust:slim-bookworm@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc 0.1s done
+#7 DONE 0.1s
+
+#8 [stage-1 2/6] RUN apt-get update && apt-get install -y --no-install-recommends     ca-certificates curl iptables tcpdump python3 python3-cbor2 python3-websocket     && dpkg-query -W > /usr/local/share/package-versions.txt     && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [build 2/6] RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl gcc libc6-dev     && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [build 3/6] RUN curl --fail --location --retry 3 "https://codeload.github.com/dtn7/dtn7-rs/tar.gz/dc26e2adcb506227d3c205bb25aa1a003d6688fd"     | tar -xz -C /opt && mv "/opt/dtn7-rs-dc26e2adcb506227d3c205bb25aa1a003d6688fd" /opt/dtn7
+#10 CACHED
+
+#11 [build 4/6] WORKDIR /opt/dtn7
+#11 CACHED
+
+#12 [build 5/6] RUN sed -i '/    "examples"/d' Cargo.toml
+#12 DONE 0.3s
+
+#13 [build 6/6] RUN cargo build --release --jobs 2 --no-default-features --features store_sled -p dtn7     --bin dtnd --bin dtnsend --bin dtnrecv --bin dtnquery
+#13 0.551     Updating crates.io index
+#13 3.323  Downloading crates ...
+#13 3.478   Downloaded anstyle v1.0.6
+#13 3.482   Downloaded anstyle-parse v0.2.3
+#13 3.488   Downloaded anstyle-query v1.0.2
+#13 3.492   Downloaded anstream v0.6.13
+#13 3.506   Downloaded aho-corasick v1.1.3
+#13 3.511   Downloaded once_cell v1.21.4
+#13 3.513   Downloaded anyhow v1.0.104
+#13 3.516   Downloaded crossbeam-utils v0.8.19
+#13 3.518   Downloaded enum-ordinalize-derive v4.3.1
+#13 3.519   Downloaded crossbeam-epoch v0.9.18
+#13 3.520   Downloaded futures-io v0.3.30
+#13 3.521   Downloaded futures-executor v0.3.30
+#13 3.522   Downloaded digest v0.10.7
+#13 3.524   Downloaded http v1.5.0
+#13 3.526   Downloaded mime v0.3.17
+#13 3.527   Downloaded icu_collections v2.3.0
+#13 3.532   Downloaded parking_lot v0.12.1
+#13 3.533   Downloaded crypto-common v0.1.7
+#13 3.534   Downloaded http-range-header v0.3.1
+#13 3.535   Downloaded env_logger v0.10.2
+#13 3.537   Downloaded icu_provider v2.3.1
+#13 3.540   Downloaded displaydoc v0.2.7
+#13 3.542   Downloaded futures-channel v0.3.30
+#13 3.543   Downloaded log v0.4.34
+#13 3.545   Downloaded fnv v1.0.7
+#13 3.546   Downloaded num_cpus v1.16.0
+#13 3.549   Downloaded cpufeatures v0.2.17
+#13 3.550   Downloaded hashbrown v0.14.3
+#13 3.553   Downloaded futures-macro v0.3.30
+#13 3.554   Downloaded parking_lot v0.11.2
+#13 3.557   Downloaded futures-task v0.3.30
+#13 3.559   Downloaded fastrand v2.0.2
+#13 3.561   Downloaded fxhash v0.2.1
+#13 3.561   Downloaded is-terminal v0.4.12
+#13 3.562   Downloaded pathdiff v0.2.1
+#13 3.563   Downloaded async-trait v0.1.79
+#13 3.566   Downloaded byteorder v1.5.0
+#13 3.567   Downloaded data-encoding v2.11.1
+#13 3.568   Downloaded equivalent v1.0.1
+#13 3.569   Downloaded http-body v0.4.6
+#13 3.570   Downloaded httpdate v1.0.3
+#13 3.571   Downloaded lazy_static v1.4.0
+#13 3.572   Downloaded generic-array v0.14.7
+#13 3.574   Downloaded clap_lex v0.7.0
+#13 3.574   Downloaded futures-sink v0.3.30
+#13 3.575   Downloaded itoa v1.0.18
+#13 3.576   Downloaded humansize v2.1.3
+#13 3.578   Downloaded futures-core v0.3.30
+#13 3.580   Downloaded fs2 v0.4.3
+#13 3.582   Downloaded instant v0.1.13
+#13 3.584   Downloaded glob-match v0.2.1
+#13 3.585   Downloaded form_urlencoded v1.2.2
+#13 3.586   Downloaded autocfg v1.2.0
+#13 3.589   Downloaded polling v2.8.0
+#13 3.592   Downloaded proc-macro2 v1.0.107
+#13 3.595   Downloaded cfg-if v1.0.5
+#13 3.596   Downloaded enum-ordinalize v4.3.0
+#13 3.597   Downloaded block-buffer v0.10.4
+#13 3.598   Downloaded colorchoice v1.0.0
+#13 3.598   Downloaded idna_adapter v1.2.2
+#13 3.599   Downloaded errno v0.3.8
+#13 3.600   Downloaded matchit v0.5.0
+#13 3.601   Downloaded crc-catalog v2.5.0
+#13 3.603   Downloaded enum_dispatch v0.3.13
+#13 3.606   Downloaded axum-core v0.2.9
+#13 3.607   Downloaded crc v3.4.0
+#13 3.608   Downloaded heck v0.5.0
+#13 3.609   Downloaded lock_api v0.4.11
+#13 3.610   Downloaded rand v0.8.8
+#13 3.613   Downloaded num-derive v0.4.2
+#13 3.614   Downloaded quote v1.0.47
+#13 3.616   Downloaded rand_core v0.6.4
+#13 3.617   Downloaded pretty_env_logger v0.5.0
+#13 3.618   Downloaded bitflags v1.3.2
+#13 3.620   Downloaded clap_derive v4.5.4
+#13 3.622   Downloaded nanorand v0.8.0
+#13 3.624   Downloaded percent-encoding v2.3.2
+#13 3.624   Downloaded zerofrom v0.1.8
+#13 3.625   Downloaded rand_chacha v0.3.1
+#13 3.626   Downloaded httparse v1.10.1
+#13 3.628   Downloaded humantime v2.4.0
+#13 3.629   Downloaded crc32fast v1.4.0
+#13 3.630   Downloaded half v1.8.3
+#13 3.632   Downloaded litemap v0.8.3
+#13 3.634   Downloaded zerovec-derive v0.11.6
+#13 3.635   Downloaded educe v0.5.11
+#13 3.641   Downloaded getrandom v0.3.4
+#13 3.644   Downloaded base64 v0.13.1
+#13 3.646   Downloaded getrandom v0.2.17
+#13 3.648   Downloaded serde_urlencoded v0.7.1
+#13 3.650   Downloaded clap v4.5.4
+#13 3.655   Downloaded num-traits v0.2.18
+#13 3.657   Downloaded tower-layer v0.3.2
+#13 3.658   Downloaded serde_spanned v0.6.5
+#13 3.658   Downloaded pin-utils v0.1.0
+#13 3.659   Downloaded futures v0.3.30
+#13 3.662   Downloaded mdns-sd v0.11.5
+#13 3.664   Downloaded attohttpc v0.30.1
+#13 3.668   Downloaded bitflags v2.13.2
+#13 3.671   Downloaded flume v0.11.1
+#13 3.673   Downloaded icu_locale_core v2.3.0
+#13 3.678   Downloaded icu_normalizer_data v2.3.0
+#13 3.680   Downloaded base64 v0.22.1
+#13 3.683   Downloaded bytes v1.12.1
+#13 3.685   Downloaded indexmap v2.2.6
+#13 3.689   Downloaded config v0.14.0
+#13 3.695   Downloaded http v0.2.12
+#13 3.698   Downloaded libm v0.2.8
+#13 3.702   Downloaded memchr v2.8.3
+#13 3.706   Downloaded icu_properties v2.3.0
+#13 3.709   Downloaded nom v7.1.3
+#13 3.713   Downloaded idna v1.1.0
+#13 3.716   Downloaded sha-1 v0.10.1
+#13 3.717   Downloaded clap_builder v4.5.2
+#13 3.722   Downloaded futures-util v0.3.30
+#13 3.730   Downloaded icu_properties_data v2.3.0
+#13 3.736   Downloaded hyper v0.14.28
+#13 3.742   Downloaded parking_lot_core v0.8.6
+#13 3.743   Downloaded ppv-lite86 v0.2.21
+#13 3.744   Downloaded rand_chacha v0.9.0
+#13 3.745   Downloaded rand_core v0.9.5
+#13 3.746   Downloaded potential_utf v0.1.6
+#13 3.747   Downloaded scopeguard v1.2.0
+#13 3.748   Downloaded tokio-serde v0.9.0
+#13 3.749   Downloaded tower-service v0.3.2
+#13 3.750   Downloaded version_check v0.9.5
+#13 3.750   Downloaded pin-project-internal v1.1.5
+#13 3.752   Downloaded serde_bytes v0.11.19
+#13 3.753   Downloaded icu_normalizer v2.3.0
+#13 3.760   Downloaded sha1 v0.10.7
+#13 3.762   Downloaded strsim v0.11.1
+#13 3.763   Downloaded sync_wrapper v0.1.2
+#13 3.763   Downloaded tinystr v0.8.4
+#13 3.765   Downloaded try-lock v0.2.5
+#13 3.766   Downloaded want v0.3.1
+#13 3.766   Downloaded zerofrom-derive v0.1.8
+#13 3.767   Downloaded toml_datetime v0.6.5
+#13 3.768   Downloaded libc v0.2.191
+#13 3.808   Downloaded linux-raw-sys v0.4.13
+#13 3.832   Downloaded utf8parse v0.2.1
+#13 3.832   Downloaded stable_deref_trait v1.2.1
+#13 3.833   Downloaded yoke-derive v0.8.4
+#13 3.834   Downloaded termcolor v1.4.1
+#13 3.835   Downloaded thiserror v2.0.21
+#13 3.839   Downloaded pin-project-lite v0.2.14
+#13 3.843   Downloaded thiserror v1.0.69
+#13 3.846   Downloaded utf-8 v0.7.6
+#13 3.847   Downloaded thiserror-impl v1.0.69
+#13 3.848   Downloaded writeable v0.6.4
+#13 3.850   Downloaded zmij v1.0.23
+#13 3.851   Downloaded utf8_iter v1.0.4
+#13 3.852   Downloaded tokio-tungstenite v0.21.0
+#13 3.854   Downloaded web-time v1.1.0
+#13 3.855   Downloaded slab v0.4.9
+#13 3.856   Downloaded synstructure v0.14.0
+#13 3.857   Downloaded tokio-macros v2.2.0
+#13 3.858   Downloaded tokio-tungstenite v0.17.2
+#13 3.859   Downloaded parking_lot_core v0.9.9
+#13 3.860   Downloaded unicode-ident v1.0.27
+#13 3.863   Downloaded spin v0.9.8
+#13 3.865   Downloaded tinytemplate v1.2.1
+#13 3.866   Downloaded serde_derive v1.0.229
+#13 3.868   Downloaded tempfile v3.10.1
+#13 3.871   Downloaded thiserror-impl v2.0.21
+#13 3.872   Downloaded smallvec v1.13.2
+#13 3.874   Downloaded yoke v0.8.3
+#13 3.875   Downloaded serde_core v1.0.229
+#13 3.877   Downloaded toml v0.8.12
+#13 3.880   Downloaded serde_cbor v0.11.2
+#13 3.882   Downloaded tungstenite v0.21.0
+#13 3.884   Downloaded tungstenite v0.17.3
+#13 3.886   Downloaded ryu v1.0.23
+#13 3.889   Downloaded tracing-core v0.1.32
+#13 3.891   Downloaded pin-project v1.1.5
+#13 3.899   Downloaded serde v1.0.229
+#13 3.902   Downloaded tracing v0.1.40
+#13 3.904   Downloaded minimal-lexical v0.2.1
+#13 3.908   Downloaded rand v0.9.5
+#13 3.913   Downloaded tungstenite v0.27.0
+#13 3.916   Downloaded url v2.5.8
+#13 3.918   Downloaded tokio-util v0.7.10
+#13 3.923   Downloaded socket2 v0.5.6
+#13 3.925   Downloaded tower-http v0.3.5
+#13 3.931   Downloaded mio v0.8.11
+#13 3.936   Downloaded tower v0.4.13
+#13 3.945   Downloaded toml_edit v0.22.9
+#13 3.960   Downloaded zerotrie v0.2.5
+#13 3.963   Downloaded typenum v1.20.1
+#13 3.966   Downloaded zerovec v0.11.8
+#13 3.971   Downloaded serde_json v1.0.154
+#13 3.976   Downloaded regex v1.10.4
+#13 3.986   Downloaded syn v2.0.119
+#13 3.993   Downloaded syn v3.0.9
+#13 4.002   Downloaded zerocopy v0.8.63
+#13 4.017   Downloaded regex-syntax v0.8.3
+#13 4.023   Downloaded rustix v0.38.32
+#13 4.041   Downloaded sled v0.34.7
+#13 4.049   Downloaded regex-automata v0.4.6
+#13 4.061   Downloaded tokio v1.37.0
+#13 4.088   Downloaded bp7 v0.12.0
+#13 4.091   Downloaded if-addrs v0.13.3
+#13 4.092   Downloaded attohttpc v0.29.2
+#13 4.096   Downloaded axum v0.5.17
+#13 4.100   Downloaded dtn7-plus v0.9.0
+#13 4.102   Downloaded winnow v0.6.5
+#13 4.337    Compiling proc-macro2 v1.0.107
+#13 4.337    Compiling quote v1.0.47
+#13 4.746    Compiling unicode-ident v1.0.27
+#13 4.797    Compiling libc v0.2.191
+#13 5.254    Compiling syn v3.0.9
+#13 5.833    Compiling syn v2.0.119
+#13 6.660    Compiling cfg-if v1.0.5
+#13 6.677    Compiling autocfg v1.2.0
+#13 6.787    Compiling synstructure v0.14.0
+#13 6.998    Compiling zerofrom-derive v0.1.8
+#13 7.269    Compiling memchr v2.8.3
+#13 7.557    Compiling zerofrom v0.1.8
+#13 7.591    Compiling yoke-derive v0.8.4
+#13 7.838    Compiling stable_deref_trait v1.2.1
+#13 7.854    Compiling yoke v0.8.3
+#13 7.891    Compiling itoa v1.0.18
+#13 7.923    Compiling zerovec-derive v0.11.6
+#13 7.982    Compiling log v0.4.34
+#13 8.064    Compiling bytes v1.12.1
+#13 8.288    Compiling zerovec v0.11.8
+#13 8.481    Compiling displaydoc v0.2.7
+#13 8.605    Compiling smallvec v1.13.2
+#13 8.702    Compiling serde_core v1.0.229
+#13 8.704    Compiling tinystr v0.8.4
+#13 8.791    Compiling version_check v0.9.5
+#13 8.883    Compiling litemap v0.8.3
+#13 8.957    Compiling writeable v0.6.4
+#13 9.080    Compiling futures-core v0.3.30
+#13 9.140    Compiling futures-sink v0.3.30
+#13 9.166    Compiling icu_locale_core v2.3.0
+#13 9.879    Compiling generic-array v0.14.7
+#13 9.919    Compiling zerotrie v0.2.5
+#13 10.12    Compiling potential_utf v0.1.6
+#13 10.17    Compiling icu_properties_data v2.3.0
+#13 10.21    Compiling zerocopy v0.8.63
+#13 10.31    Compiling pin-project-lite v0.2.14
+#13 10.33    Compiling utf8_iter v1.0.4
+#13 10.37    Compiling icu_normalizer_data v2.3.0
+#13 10.41    Compiling serde v1.0.229
+#13 10.49    Compiling icu_collections v2.3.0
+#13 10.91    Compiling icu_provider v2.3.1
+#13 11.02    Compiling serde_derive v1.0.229
+#13 11.18    Compiling typenum v1.20.1
+#13 12.49    Compiling slab v0.4.9
+#13 12.55    Compiling icu_normalizer v2.3.0
+#13 13.18    Compiling icu_properties v2.3.0
+#13 13.63    Compiling ppv-lite86 v0.2.21
+#13 13.79    Compiling percent-encoding v2.3.2
+#13 13.88    Compiling form_urlencoded v1.2.2
+#13 13.99    Compiling idna_adapter v1.2.2
+#13 14.02    Compiling crypto-common v0.1.7
+#13 14.05    Compiling block-buffer v0.10.4
+#13 14.07    Compiling futures-channel v0.3.30
+#13 14.09    Compiling futures-macro v0.3.30
+#13 14.15    Compiling futures-io v0.3.30
+#13 14.21    Compiling pin-utils v0.1.0
+#13 14.23    Compiling httparse v1.10.1
+#13 14.30    Compiling futures-task v0.3.30
+#13 14.34    Compiling digest v0.10.7
+#13 14.37    Compiling futures-util v0.3.30
+#13 14.42    Compiling idna v1.1.0
+#13 15.58    Compiling socket2 v0.5.6
+#13 15.91    Compiling cpufeatures v0.2.17
+#13 15.93    Compiling getrandom v0.3.4
+#13 15.99    Compiling url v2.5.8
+#13 16.23    Compiling tokio-macros v2.2.0
+#13 16.41    Compiling lock_api v0.4.11
+#13 16.45    Compiling getrandom v0.2.17
+#13 16.55    Compiling num_cpus v1.16.0
+#13 17.04    Compiling mio v0.8.11
+#13 17.34    Compiling zmij v1.0.23
+#13 17.38    Compiling fnv v1.0.7
+#13 17.40    Compiling http v0.2.12
+#13 17.41    Compiling tokio v1.37.0
+#13 18.39    Compiling rand_core v0.6.4
+#13 18.58    Compiling byteorder v1.5.0
+#13 18.66    Compiling once_cell v1.21.4
+#13 18.75    Compiling serde_json v1.0.154
+#13 18.79    Compiling utf-8 v0.7.6
+#13 18.84    Compiling scopeguard v1.2.0
+#13 18.87    Compiling thiserror v1.0.69
+#13 19.03    Compiling tracing-core v0.1.32
+#13 19.46    Compiling rand_chacha v0.3.1
+#13 19.87    Compiling http v1.5.0
+#13 20.84    Compiling thiserror-impl v1.0.69
+#13 22.48    Compiling rand v0.8.8
+#13 22.66    Compiling tracing v0.1.40
+#13 22.81    Compiling pin-project-internal v1.1.5
+#13 22.84    Compiling tower-service v0.3.2
+#13 22.86    Compiling thiserror v2.0.21
+#13 22.96    Compiling rand_core v0.9.5
+#13 23.04    Compiling http-body v0.4.6
+#13 23.13    Compiling sha1 v0.10.7
+#13 23.18    Compiling pin-project v1.1.5
+#13 23.20    Compiling aho-corasick v1.1.3
+#13 23.34    Compiling thiserror-impl v2.0.21
+#13 23.77    Compiling data-encoding v2.11.1
+#13 25.15    Compiling utf8parse v0.2.1
+#13 25.18    Compiling tower-layer v0.3.2
+#13 25.25    Compiling parking_lot_core v0.8.6
+#13 25.30    Compiling bitflags v2.13.2
+#13 25.46    Compiling async-trait v0.1.79
+#13 25.52    Compiling hashbrown v0.14.3
+#13 25.84    Compiling humantime v2.4.0
+#13 26.02    Compiling regex-syntax v0.8.3
+#13 26.14    Compiling crossbeam-utils v0.8.19
+#13 26.21    Compiling equivalent v1.0.1
+#13 26.22    Compiling indexmap v2.2.6
+#13 26.57    Compiling anstyle-parse v0.2.3
+#13 26.63    Compiling regex-automata v0.4.6
+#13 29.22    Compiling rand_chacha v0.9.0
+#13 29.42    Compiling sha-1 v0.10.1
+#13 29.61    Compiling toml_datetime v0.6.5
+#13 29.72    Compiling serde_spanned v0.6.5
+#13 29.75    Compiling enum-ordinalize-derive v4.3.1
+#13 29.93    Compiling polling v2.8.0
+#13 29.97    Compiling instant v0.1.13
+#13 29.99    Compiling crc32fast v1.4.0
+#13 30.05    Compiling parking_lot_core v0.9.9
+#13 30.10    Compiling crc-catalog v2.5.0
+#13 30.13    Compiling rustix v0.38.32
+#13 30.21    Compiling anstyle v1.0.6
+#13 30.30    Compiling try-lock v0.2.5
+#13 30.33    Compiling base64 v0.22.1
+#13 30.54    Compiling base64 v0.13.1
+#13 30.67    Compiling winnow v0.6.5
+#13 31.61    Compiling libm v0.2.8
+#13 31.65    Compiling anstyle-query v1.0.2
+#13 31.68    Compiling colorchoice v1.0.0
+#13 31.70    Compiling half v1.8.3
+#13 31.87    Compiling anyhow v1.0.104
+#13 31.97    Compiling serde_cbor v0.11.2
+#13 32.42    Compiling anstream v0.6.13
+#13 32.46    Compiling toml_edit v0.22.9
+#13 32.62    Compiling tungstenite v0.17.3
+#13 33.72    Compiling want v0.3.1
+#13 33.78    Compiling crc v3.4.0
+#13 34.00    Compiling enum-ordinalize v4.3.0
+#13 34.01    Compiling rand v0.9.5
+#13 34.32    Compiling regex v1.10.4
+#13 35.81    Compiling tower v0.4.13
+#13 36.20    Compiling spin v0.9.8
+#13 36.27    Compiling nanorand v0.8.0
+#13 36.39    Compiling serde_bytes v0.11.19
+#13 36.47    Compiling num-traits v0.2.18
+#13 36.51    Compiling is-terminal v0.4.12
+#13 36.54    Compiling termcolor v1.4.1
+#13 36.72    Compiling clap_lex v0.7.0
+#13 36.85    Compiling minimal-lexical v0.2.1
+#13 36.97    Compiling strsim v0.11.1
+#13 37.62    Compiling mime v0.3.17
+#13 37.77    Compiling bitflags v1.3.2
+#13 37.79    Compiling linux-raw-sys v0.4.13
+#13 37.91    Compiling heck v0.5.0
+#13 37.91    Compiling httpdate v1.0.3
+#13 37.97    Compiling http-range-header v0.3.1
+#13 38.06    Compiling ryu v1.0.23
+#13 38.15    Compiling web-time v1.1.0
+#13 38.16    Compiling bp7 v0.12.0
+#13 38.17    Compiling serde_urlencoded v0.7.1
+#13 38.27    Compiling tower-http v0.3.5
+#13 38.66    Compiling clap_derive v4.5.4
+#13 39.29    Compiling hyper v0.14.28
+#13 42.83    Compiling axum-core v0.2.9
+#13 43.03    Compiling clap_builder v4.5.2
+#13 43.56    Compiling nom v7.1.3
+#13 44.47    Compiling env_logger v0.10.2
+#13 45.44    Compiling flume v0.11.1
+#13 45.57    Compiling crossbeam-epoch v0.9.18
+#13 45.74    Compiling tungstenite v0.27.0
+#13 47.15    Compiling educe v0.5.11
+#13 47.68    Compiling parking_lot v0.11.2
+#13 48.33    Compiling toml v0.8.12
+#13 49.17    Compiling tokio-tungstenite v0.17.2
+#13 49.88    Compiling attohttpc v0.30.1
+#13 50.04    Compiling tungstenite v0.21.0
+#13 51.23    Compiling fxhash v0.2.1
+#13 51.26    Compiling futures-executor v0.3.30
+#13 51.46    Compiling if-addrs v0.13.3
+#13 51.61    Compiling fs2 v0.4.3
+#13 51.66    Compiling pathdiff v0.2.1
+#13 51.68    Compiling lazy_static v1.4.0
+#13 51.75    Compiling matchit v0.5.0
+#13 51.79    Compiling fastrand v2.0.2
+#13 51.88    Compiling sync_wrapper v0.1.2
+#13 51.90    Compiling axum v0.5.17
+#13 51.90    Compiling tempfile v3.10.1
+#13 52.27    Compiling enum_dispatch v0.3.13
+#13 52.55    Compiling config v0.14.0
+#13 53.95    Compiling dtn7-codegen v0.1.2 (/opt/dtn7/core/codegen)
+#13 54.07    Compiling sled v0.34.7
+#13 54.92    Compiling mdns-sd v0.11.5
+#13 59.46    Compiling futures v0.3.30
+#13 59.48    Compiling tokio-tungstenite v0.21.0
+#13 59.59    Compiling dtn7-plus v0.9.0
+#13 60.73    Compiling humansize v2.1.3
+#13 60.77    Compiling parking_lot v0.12.1
+#13 61.21    Compiling tokio-serde v0.9.0
+#13 61.59    Compiling pretty_env_logger v0.5.0
+#13 61.72    Compiling clap v4.5.4
+#13 61.74    Compiling attohttpc v0.29.2
+#13 62.38    Compiling tokio-util v0.7.10
+#13 62.81    Compiling tinytemplate v1.2.1
+#13 63.45    Compiling num-derive v0.4.2
+#13 63.47    Compiling glob-match v0.2.1
+#13 63.72    Compiling dtn7 v0.22.0 (/opt/dtn7/core/dtn7)
+#13 90.24     Finished `release` profile [optimized] target(s) in 1m 29s
+#13 DONE 90.5s
+
+#14 [stage-1 3/6] COPY --from=build /opt/dtn7/target/release/dtnd /opt/dtn7/target/release/dtnsend /opt/dtn7/target/release/dtnrecv /opt/dtn7/target/release/dtnquery /usr/local/bin/
+#14 DONE 0.2s
+
+#15 [stage-1 4/6] COPY --from=build /opt/dtn7/Cargo.lock /usr/local/share/dtn7/Cargo.lock
+#15 DONE 0.1s
+
+#16 [stage-1 5/6] COPY --from=build /opt/dtn7/LICENSE-MIT /opt/dtn7/LICENSE-APACHE /usr/local/share/dtn7/
+#16 DONE 0.1s
+
+#17 [stage-1 6/6] WORKDIR /data
+#17 DONE 0.1s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 2.3s done
+#18 exporting manifest sha256:f8b08f7509663ae6443cb1b219ebac2c7f06f295bcec894b48f9daf51f3a6ce7 0.0s done
+#18 exporting config sha256:d1de32cc277d361f1a554ff2808ea71386eae6dcb23dea4e98d85940474ce294 0.0s done
+#18 exporting attestation manifest sha256:2422b8d4e40c6055863b072284eb9ed4c3c9e2613be385355025c5232f0276f1
+#18 exporting attestation manifest sha256:2422b8d4e40c6055863b072284eb9ed4c3c9e2613be385355025c5232f0276f1 0.1s done
+#18 exporting manifest list sha256:c11429deb460f943a77f427739291dbde71d83df9a2c4e54a004f0b0d8e2519e 0.0s done
+#18 naming to docker.io/library/dtn-chess-bpa:dc26e2ad
+#18 naming to docker.io/library/dtn-chess-bpa:dc26e2ad done
+#18 unpacking to docker.io/library/dtn-chess-bpa:dc26e2ad
+#18 unpacking to docker.io/library/dtn-chess-bpa:dc26e2ad 0.5s done
+#18 DONE 3.0s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.0s
+ Image dtn-chess-bpa:dc26e2ad Built 

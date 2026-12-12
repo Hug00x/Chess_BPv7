@@ -1,0 +1,21 @@
+{
+  "received": true,
+  "bundle_id": "dtn://earth/lab-850382399029-0",
+  "src": "dtn://earth/lab",
+  "dst": "dtn://moon/lab",
+  "version": 7,
+  "primary_crc_type": 2,
+  "crc_verified_by_probe": false,
+  "creation_timestamp": [
+    850382399029,
+    0
+  ],
+  "lifetime_ms": 300000,
+  "block_types": [
+    6,
+    1
+  ],
+  "size_bytes": 184,
+  "payload": "{\"type\": \"probe\", \"run_id\": \"network-r3\", \"test\": \"T2-10s\", \"direction\": \"earth->moon\"}",
+  "bytes_origin": "reserializacao_da_API_do_BPA"
+}

@@ -1,0 +1,4 @@
+experiment_id,run_id,params,game_id,move_id,bundle_id,msg_type,node,event,ts,size_bytes,final_state,reason,observer_elapsed_s,evidence_file
+TOPOLOGY,network-crc1,"{""expiry"": true, ""holds"": [10, 60], ""run_id"": ""network-crc1""}",,,,probe,earth,direct_tcp_connection_failed,2026-12-12T09:17:37.479104+00:00,,,connect_ex=101,43.432671,
+TOPOLOGY,network-crc1,"{""expiry"": true, ""holds"": [10, 60], ""run_id"": ""network-crc1""}",,,,probe,moon,direct_tcp_connection_failed,2026-12-12T09:17:38.568723+00:00,,,connect_ex=101,44.522317,
+T1-earth,network-crc1,"{""expiry"": true, ""holds"": [10, 60], ""run_id"": ""network-crc1""}",,,dtn://earth/lab-850382259044-0,probe,earth,submitted_to_local_bpa,2026-12-12T09:17:39.054349+00:00,91,,,45.007917,commands.log

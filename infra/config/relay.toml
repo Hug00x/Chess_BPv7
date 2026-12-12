@@ -1,0 +1,25 @@
+nodeid = "relay"
+debug = true
+webport = 3000
+workdir = "/data"
+db = "sled"
+strict-validation = true
+generate-status-reports = false
+
+[routing]
+strategy = "static"
+settings.static.routes = "/config/relay.routes"
+
+[core]
+janitor = "1s"
+
+[discovery]
+interval = "0s"
+
+[convergencylayers]
+cla.0.id = "tcp"
+cla.0.port = 4556
+
+[statics]
+peers = ["tcp://172.30.71.2:4556/earth", "tcp://172.30.72.3:4556/moon"]
+

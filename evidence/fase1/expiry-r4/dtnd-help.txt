@@ -1,0 +1,116 @@
+A simple Bundle Protocol 7 Daemon for Delay Tolerant Networking
+
+Usage: dtnd [OPTIONS]
+
+Options:
+  -c, --config <FILE>
+          Sets a custom config file
+
+  -n, --nodeid <NODEID>
+          Sets local node name (e.g. 'dtn://node1')
+
+  -W, --workdir <PATH>
+          Sets the working directory (e.g. '/tmp/node1', default '.')
+
+  -e, --endpoint <ENDPOINT>
+          Registers an application agent for a node local endpoint (e.g. 'incoming' listens on 'dtn://node1/incoming')
+
+  -i, --interval <humantime>
+          Sets service discovery interval (0 = deactive, 2s = 2 seconds, 3m = 3 minutes, etc.) Refers to the discovery interval that is advertised when flag -b is set
+
+      --disable_nd
+          Explicitly disables the neighbour discovery
+
+  -j, --janitor <humantime>
+          Sets janitor interval (0 = deactive, 2s = 2 seconds, 3m = 3 minutes, etc.)
+
+  -E, --discovery-destination <DD[:port]>
+          Sets destination beacons shall be sent to for discovery purposes (default IPv4 = 224.0.0.26:3003, IPv6 = [FF02::300]:3003
+
+      --discovery-port <PORT>
+          Sets listening port for IPND node discovery (default = 3003)
+
+      --discovery-transport <TRANSPORT>
+          Sets discovery transport: udp-multicast (default), mdns, or both
+
+  -w, --web-port <PORT>
+          Sets web interface port (default = 3000)
+
+      --ecla-tcp <PORT>
+          Sets ECLA tcp port (disabled by default)
+
+      --ecla
+          Enable ECLA (WebSocket transport layer enabled by default)
+
+  -p, --peer-timeout <humantime>
+          Sets timeout to remove peer (default = 20s)
+
+  -r, --routing <ROUTING>
+          Set routing algorithm: epidemic, flooding, sink, external, sprayandwait, static
+
+  -R, --routing-options <ROUTING-OPTIONS>
+          Set routing options: 
+          sprayandwait.num_copies=<int>
+          static.routes=<file>
+
+  -D, --db <STORE>
+          Set bundle store: mem, sled
+
+  -C, --cla <CLA[:<key>=<value>]>
+          Available options: 
+          dummy:<>
+          external:port=1234:discovery_only=false
+          http:<>
+          httppull:<>
+          mtcp:port=16162:bind=0.0.0.0
+          tcp:port=4556:refuse-existing-bundles=true|false:transfer-mru=134217728:bind=0.0.0.0
+          udp:port=4556:bind=0.0.0.0
+
+  -O, --global <CLA:<key>=<value>>
+          Available options: 
+          dummy:<>
+          external:<>
+          http:<>
+          httppull:<>
+          mtcp:<>
+          tcp:refuse-existing-bundles=true|false:transfer-mru=134217728
+          udp:<>
+
+  -S, --service <TAG:payload>
+          Tag 63 can be used for any kind of unformatted string message. Usage: -S 63:'Hello World'
+          Tag 127 takes 2 floats and is interpreted as latitude/longitude. Usage: -S 127:'52.32 24.42'
+          Tag 191 takes 1 integer and is interpreted as battery level in %. Usage: -S 191:71
+          Tag 255 takes 5 arguments and is interpreted as address. Usage: -S 255:'Samplestreet 42 12345 SampleCity SC'
+
+  -s, --static-peer <PEER>
+          Adds a static peer (e.g. mtcp://192.168.2.1:2342/node2)
+
+  -b, --beacon-period
+          Enables the advertisement of the beacon sending interval to inform neighbors about when to expect new beacons
+
+  -d, --debug
+          Set log level to debug
+
+  -g, --generate-status-reports
+          Generate status report bundles, can lead to a lot of traffic (default: deactivated)
+
+      --strict-validation
+          Reject bundles without primary block CRC that are not protected by a BIB, as created by older dtn7 versions (default: deactivated)
+
+      --parallel-bundle-processing
+          (Re-)Process bundles in parallel, can cause congestion but might be faster (default: deactivated)
+
+  -U, --unsafe-httpd
+          Allow httpd RPC calls from anyhwere
+
+  -4, --ipv4
+          Use IPv4
+
+  -6, --ipv6
+          Use IPv6
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version

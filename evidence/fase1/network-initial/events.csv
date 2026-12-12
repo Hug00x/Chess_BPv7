@@ -1,0 +1,4 @@
+experiment_id,run_id,params,game_id,move_id,bundle_id,msg_type,node,event,ts,size_bytes,final_state,reason,observer_elapsed_s,evidence_file
+TOPOLOGY,network-initial,"{""expiry"": true, ""holds"": [10], ""run_id"": ""network-initial""}",,,,probe,earth,direct_tcp_connection_failed,2026-12-12T09:11:29.191459+00:00,,,connect_ex=101,50.625153,
+TOPOLOGY,network-initial,"{""expiry"": true, ""holds"": [10], ""run_id"": ""network-initial""}",,,,probe,moon,direct_tcp_connection_failed,2026-12-12T09:11:31.833839+00:00,,,connect_ex=101,53.267535,
+T1-earth,network-initial,"{""expiry"": true, ""holds"": [10], ""run_id"": ""network-initial""}",,,dtn://earth/lab-850381893259-0,probe,earth,submitted_to_local_bpa,2026-12-12T09:11:33.270786+00:00,94,,,54.704479,commands.log

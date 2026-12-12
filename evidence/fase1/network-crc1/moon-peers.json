@@ -1,0 +1,22 @@
+{
+  "relay": {
+    "eid": [
+      1,
+      "//relay/"
+    ],
+    "addr": {
+      "Ip": "172.30.72.2"
+    },
+    "con_type": "Static",
+    "period": null,
+    "cla_list": [
+      [
+        "tcp",
+        4556
+      ]
+    ],
+    "services": {},
+    "last_contact": 1797067017,
+    "fails": 0
+  }
+}

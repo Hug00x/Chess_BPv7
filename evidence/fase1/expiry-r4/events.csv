@@ -1,0 +1,9 @@
+experiment_id,run_id,params,game_id,move_id,bundle_id,msg_type,node,event,ts,size_bytes,final_state,reason,observer_elapsed_s,evidence_file
+TOPOLOGY,expiry-r4,"{""expiry"": true, ""holds"": [10, 60], ""only_expiry"": true, ""run_id"": ""expiry-r4""}",,,,probe,earth,direct_tcp_connection_failed,2026-12-12T09:23:41.116239+00:00,,,connect_ex=101,18.455212,
+TOPOLOGY,expiry-r4,"{""expiry"": true, ""holds"": [10, 60], ""only_expiry"": true, ""run_id"": ""expiry-r4""}",,,,probe,moon,direct_tcp_connection_failed,2026-12-12T09:23:41.913808+00:00,,,connect_ex=101,19.252797,
+CONTACT,expiry-r4,"{""expiry"": true, ""holds"": [10, 60], ""only_expiry"": true, ""run_id"": ""expiry-r4""}",,,,probe,sat-moon,close,2026-12-12T09:23:43.098642+00:00,,,2026-12-12T09:23:43Z sat-moon close,20.437611,
+T3,expiry-r4,"{""expiry"": true, ""holds"": [10, 60], ""only_expiry"": true, ""run_id"": ""expiry-r4""}",,,dtn://earth/lab-850382623572-0,probe,earth,submitted_to_local_bpa,2026-12-12T09:23:43.582706+00:00,82,,,20.921677,commands.log
+T3,expiry-r4,"{""expiry"": true, ""holds"": [10, 60], ""only_expiry"": true, ""run_id"": ""expiry-r4""}",,,dtn://earth/lab-850382623572-0,probe,relay,stored_observed,2026-12-12T09:23:44.674409+00:00,,,,22.01338,T3-relay-stored.cbor
+T3,expiry-r4,"{""expiry"": true, ""holds"": [10, 60], ""only_expiry"": true, ""run_id"": ""expiry-r4""}",,,dtn://earth/lab-850382623572-0,probe,relay,expiry_observed_in_bpa_log,2026-12-12T09:24:09.191387+00:00,,expired,,46.530357,T3-expiry-observed.log
+CONTACT,expiry-r4,"{""expiry"": true, ""holds"": [10, 60], ""only_expiry"": true, ""run_id"": ""expiry-r4""}",,,,probe,sat-moon,open,2026-12-12T09:24:11.212230+00:00,,,2026-12-12T09:24:11Z sat-moon open,48.551214,
+T3,expiry-r4,"{""expiry"": true, ""holds"": [10, 60], ""only_expiry"": true, ""run_id"": ""expiry-r4""}",,,dtn://earth/lab-850382623572-0,probe,moon,not_delivered_at_observation,2026-12-12T09:24:15.762563+00:00,,,,53.101534,commands.log

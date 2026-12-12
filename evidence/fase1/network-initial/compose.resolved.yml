@@ -1,0 +1,201 @@
+name: dtn-chess-lab
+services:
+  earth:
+    build:
+      context: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+        de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra
+      dockerfile: Dockerfile
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    command:
+      - -c
+      - /config/earth.toml
+      - --disable_nd
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - --fail
+        - --silent
+        - http://127.0.0.1:3000/status/nodeid
+      timeout: 2s
+      interval: 2s
+      retries: 20
+    image: dtn-chess-bpa:dc26e2ad
+    init: true
+    networks:
+      earth-sat:
+        ipv4_address: 172.30.71.2
+    stop_grace_period: 10s
+    sysctls:
+      net.ipv4.ip_forward: "0"
+    volumes:
+      - type: bind
+        source: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+          de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/config
+        target: /config
+        read_only: true
+        bind: {}
+      - type: volume
+        source: earth-data
+        target: /data
+        volume: {}
+      - type: bind
+        source: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+          de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/evidence
+        target: /evidence
+        bind: {}
+      - type: bind
+        source: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+          de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/experiments
+        target: /experiments
+        read_only: true
+        bind: {}
+  moon:
+    build:
+      context: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+        de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra
+      dockerfile: Dockerfile
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    command:
+      - -c
+      - /config/moon.toml
+      - --disable_nd
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - --fail
+        - --silent
+        - http://127.0.0.1:3000/status/nodeid
+      timeout: 2s
+      interval: 2s
+      retries: 20
+    image: dtn-chess-bpa:dc26e2ad
+    init: true
+    networks:
+      sat-moon:
+        ipv4_address: 172.30.72.3
+    stop_grace_period: 10s
+    sysctls:
+      net.ipv4.ip_forward: "0"
+    volumes:
+      - type: bind
+        source: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+          de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/config
+        target: /config
+        read_only: true
+        bind: {}
+      - type: volume
+        source: moon-data
+        target: /data
+        volume: {}
+      - type: bind
+        source: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+          de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/evidence
+        target: /evidence
+        bind: {}
+      - type: bind
+        source: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+          de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/experiments
+        target: /experiments
+        read_only: true
+        bind: {}
+  relay:
+    build:
+      context: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+        de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra
+      dockerfile: Dockerfile
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    command:
+      - -c
+      - /config/relay.toml
+      - --disable_nd
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - --fail
+        - --silent
+        - http://127.0.0.1:3000/status/nodeid
+      timeout: 2s
+      interval: 2s
+      retries: 20
+    image: dtn-chess-bpa:dc26e2ad
+    init: true
+    networks:
+      earth-sat:
+        ipv4_address: 172.30.71.3
+      sat-moon:
+        ipv4_address: 172.30.72.2
+    stop_grace_period: 10s
+    sysctls:
+      net.ipv4.ip_forward: "0"
+    volumes:
+      - type: bind
+        source: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+          de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/infra/config
+        target: /config
+        read_only: true
+        bind: {}
+      - type: volume
+        source: relay-data
+        target: /data
+        volume: {}
+      - type: bind
+        source: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+          de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/evidence
+        target: /evidence
+        bind: {}
+      - type: bind
+        source: /mnt/c/Users/Hugo Serra/OneDrive - Universidade da Beira Interior/Ambiente
+          de Trabalho/UBI/Mestrado/Arquitetura Avançada de Redes/Chess_BPv7/experiments
+        target: /experiments
+        read_only: true
+        bind: {}
+networks:
+  earth-sat:
+    name: dtn-chess-lab_earth-sat
+    ipam:
+      config:
+        - subnet: 172.30.71.0/24
+    internal: true
+  sat-moon:
+    name: dtn-chess-lab_sat-moon
+    ipam:
+      config:
+        - subnet: 172.30.72.0/24
+    internal: true
+volumes:
+  earth-data:
+    name: dtn-chess-lab_earth-data
+  moon-data:
+    name: dtn-chess-lab_moon-data
+  relay-data:
+    name: dtn-chess-lab_relay-data
+x-node:
+  build:
+    context: .
+  cap_add:
+    - NET_ADMIN
+    - NET_RAW
+  healthcheck:
+    interval: 2s
+    retries: 20
+    test:
+      - CMD
+      - curl
+      - --fail
+      - --silent
+      - http://127.0.0.1:3000/status/nodeid
+    timeout: 2s
+  image: dtn-chess-bpa:dc26e2ad
+  init: true
+  stop_grace_period: 10s
+  sysctls:
+    net.ipv4.ip_forward: "0"

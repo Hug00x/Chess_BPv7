@@ -1,0 +1,1121 @@
+relay-1  |  2026-12-12T09:16:56.905Z DEBUG dtn7::dtnconfig > Loading config: /config/relay.toml
+relay-1  |  2026-12-12T09:16:56.913Z DEBUG dtn7::dtnconfig > ipv4: true
+relay-1  |  2026-12-12T09:16:56.913Z DEBUG dtn7::dtnconfig > ipv6: false
+relay-1  |  2026-12-12T09:16:56.913Z DEBUG dtn7::dtnconfig > announcing period: false
+relay-1  |  2026-12-12T09:16:56.913Z DEBUG dtn7::dtnconfig > debug: true
+relay-1  |  2026-12-12T09:16:56.913Z DEBUG dtn7::dtnconfig > nodeid: Dtn(1, DtnAddress("//relay/"))
+relay-1  |  2026-12-12T09:16:56.913Z DEBUG dtn7::dtnconfig > routing: "static"
+relay-1  |  2026-12-12T09:16:56.914Z DEBUG dtn7::dtnconfig > routing options: {"static": {"routes": "/config/relay.routes"}}
+relay-1  |  2026-12-12T09:16:56.915Z DEBUG dtn7::dtnconfig > workdir: "/data"
+relay-1  |  2026-12-12T09:16:56.915Z DEBUG dtn7::dtnconfig > db: "sled"
+relay-1  |  2026-12-12T09:16:56.915Z DEBUG dtn7::dtnconfig > webport: 3000
+relay-1  |  2026-12-12T09:16:56.915Z DEBUG dtn7::dtnconfig > discovery-listen-port: 3003
+relay-1  |  2026-12-12T09:16:56.915Z DEBUG dtn7::dtnconfig > janitor: 1s
+relay-1  |  2026-12-12T09:16:56.915Z DEBUG dtn7::dtnconfig > discovery-interval: 0ns
+relay-1  |  2026-12-12T09:16:56.915Z DEBUG dtn7::dtnconfig > discovery-transport: UdpMulticast
+relay-1  |  2026-12-12T09:16:56.915Z DEBUG dtn7::dtnconfig > discovery-peer-timeout: 20s
+relay-1  |  2026-12-12T09:16:56.915Z DEBUG dtn7::dtnconfig > Peer: DtnPeer { eid: Dtn(1, DtnAddress("//earth/")), addr: Ip(172.30.71.2), con_type: Static, period: None, cla_list: [("tcp", Some(4556))], services: {}, last_contact: 1797067016, fails: 0 }
+relay-1  |  2026-12-12T09:16:56.915Z DEBUG dtn7::dtnconfig > Peer: DtnPeer { eid: Dtn(1, DtnAddress("//moon/")), addr: Ip(172.30.72.3), con_type: Static, period: None, cla_list: [("tcp", Some(4556))], services: {}, last_contact: 1797067016, fails: 0 }
+relay-1  |  2026-12-12T09:16:56.916Z DEBUG dtn7::dtnconfig > CLA: "tcp"
+relay-1  |  2026-12-12T09:16:56.916Z INFO  dtnd            > starting dtnd
+relay-1  |  2026-12-12T09:16:56.916Z INFO  dtn7::core::bpsec > BPSec: inactive, no security rules configured
+relay-1  |  2026-12-12T09:16:56.916Z INFO  dtn7::dtnd::daemon > Local Node ID: dtn://relay/
+relay-1  |  2026-12-12T09:16:56.916Z INFO  dtn7::dtnd::daemon > Work Dir: "/data"
+relay-1  |  2026-12-12T09:16:56.916Z INFO  dtn7::dtnd::daemon > DB Backend: sled
+relay-1  |  2026-12-12T09:16:56.934Z INFO  dtn7::dtnd::daemon > Announcement Interval: 0s
+relay-1  |  2026-12-12T09:16:56.934Z INFO  dtn7::dtnd::daemon > Janitor Interval: 1s
+relay-1  |  2026-12-12T09:16:56.934Z INFO  dtn7::dtnd::daemon > Peer Timeout: 20s
+relay-1  |  2026-12-12T09:16:56.934Z INFO  dtn7::dtnd::daemon > Web Port: 3000
+relay-1  |  2026-12-12T09:16:56.934Z INFO  dtn7::dtnd::daemon > Discovery Port: 3003
+relay-1  |  2026-12-12T09:16:56.934Z INFO  dtn7::dtnd::daemon > IPv4: true
+relay-1  |  2026-12-12T09:16:56.934Z INFO  dtn7::dtnd::daemon > IPv6: false
+relay-1  |  2026-12-12T09:16:56.934Z INFO  dtn7::dtnd::daemon > Generate Status Reports: false
+relay-1  |  2026-12-12T09:16:56.934Z DEBUG dtn7::routing      > Creating routing agent static
+relay-1  |  2026-12-12T09:16:56.934Z INFO  dtn7::dtnd::daemon > RoutingAgent: static
+relay-1  |  2026-12-12T09:16:56.934Z INFO  dtn7::dtnd::daemon > RoutingOptions: {"static": {"routes": "/config/relay.routes"}}
+relay-1  |  2026-12-12T09:16:56.934Z INFO  dtn7::dtnd::daemon > Adding CLA: TcpConvergenceLayer
+relay-1  |  2026-12-12T09:16:56.934Z DEBUG dtn7::cla::tcp     > Extension settings: {}
+relay-1  |  2026-12-12T09:16:56.934Z INFO  dtn7::dtnd::daemon > Adding static peer: tcp://172.30.71.2/earth
+relay-1  |  2026-12-12T09:16:56.934Z DEBUG dtn7               > Adding peer eid=earth
+relay-1  |  2026-12-12T09:16:56.934Z INFO  dtn7::dtnd::daemon > Adding static peer: tcp://172.30.72.3/moon
+relay-1  |  2026-12-12T09:16:56.934Z DEBUG dtn7               > Adding peer eid=moon
+relay-1  |  2026-12-12T09:16:56.934Z INFO  dtn7::core         > Registered new application agent for EID: dtn://relay/
+relay-1  |  2026-12-12T09:16:56.934Z INFO  dtn7::dtnd::daemon > Starting convergency layers
+relay-1  |  2026-12-12T09:16:56.934Z INFO  dtn7::dtnd::daemon > Setup TcpConvergenceLayer(TcpConvergenceLayer { local_addr: "0.0.0.0", local_port: 4556, refuse_existing_bundles: false, transfer_mru: 134217728, tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x593086fdc580, tail_position: 0 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 1, rx_fields: "..." } } } })
+relay-1  |  2026-12-12T09:16:56.939Z DEBUG dtn7::dtnd::janitor > running janitor
+relay-1  |  2026-12-12T09:16:56.946Z DEBUG dtn7::routing::static_routing > Adding static route: #1: route from * to dtn://earth/* via dtn://earth/
+relay-1  |  2026-12-12T09:16:56.946Z DEBUG dtn7::routing::static_routing > Adding static route: #2: route from * to dtn://moon/* via dtn://moon/
+relay-1  |  2026-12-12T09:16:57.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:16:58.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:16:59.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:00.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:01.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:02.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:03.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:04.938Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:05.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:06.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:07.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:08.938Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:09.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:10.938Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:11.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:12.938Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:13.938Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:14.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:15.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:16.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:17.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:18.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:19.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:20.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:21.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:22.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:23.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:24.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:25.940Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:26.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:27.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:28.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:29.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:30.938Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:31.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:32.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:33.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:34.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:35.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:36.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:37.938Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:38.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:39.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:40.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:41.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:42.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:43.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:44.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:45.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:46.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:47.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:48.938Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:49.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:50.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:51.938Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:52.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:53.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:54.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:55.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:56.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:57.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:58.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:17:59.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:00.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:01.938Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:02.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:03.938Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:04.938Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:05.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:06.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:07.938Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:08.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:09.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:10.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:11.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:12.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:13.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:14.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:15.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:16.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:17.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:18.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:19.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:20.938Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:21.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:22.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:23.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:24.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:25.940Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:26.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:27.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:28.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:18:29.939Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:21.652Z DEBUG dtn7::dtnconfig > Loading config: /config/relay.toml
+relay-1  |  2026-12-12T09:19:21.668Z DEBUG dtn7::dtnconfig > ipv4: true
+relay-1  |  2026-12-12T09:19:21.668Z DEBUG dtn7::dtnconfig > ipv6: false
+relay-1  |  2026-12-12T09:19:21.668Z DEBUG dtn7::dtnconfig > announcing period: false
+relay-1  |  2026-12-12T09:19:21.668Z DEBUG dtn7::dtnconfig > debug: true
+relay-1  |  2026-12-12T09:19:21.668Z DEBUG dtn7::dtnconfig > nodeid: Dtn(1, DtnAddress("//relay/"))
+relay-1  |  2026-12-12T09:19:21.668Z DEBUG dtn7::dtnconfig > routing: "static"
+relay-1  |  2026-12-12T09:19:21.668Z DEBUG dtn7::dtnconfig > routing options: {"static": {"routes": "/config/relay.routes"}}
+relay-1  |  2026-12-12T09:19:21.668Z DEBUG dtn7::dtnconfig > workdir: "/data"
+relay-1  |  2026-12-12T09:19:21.668Z DEBUG dtn7::dtnconfig > db: "sled"
+relay-1  |  2026-12-12T09:19:21.668Z DEBUG dtn7::dtnconfig > webport: 3000
+relay-1  |  2026-12-12T09:19:21.668Z DEBUG dtn7::dtnconfig > discovery-listen-port: 3003
+relay-1  |  2026-12-12T09:19:21.668Z DEBUG dtn7::dtnconfig > janitor: 1s
+relay-1  |  2026-12-12T09:19:21.668Z DEBUG dtn7::dtnconfig > discovery-interval: 0ns
+relay-1  |  2026-12-12T09:19:21.668Z DEBUG dtn7::dtnconfig > discovery-transport: UdpMulticast
+relay-1  |  2026-12-12T09:19:21.668Z DEBUG dtn7::dtnconfig > discovery-peer-timeout: 20s
+relay-1  |  2026-12-12T09:19:21.668Z DEBUG dtn7::dtnconfig > Peer: DtnPeer { eid: Dtn(1, DtnAddress("//earth/")), addr: Ip(172.30.71.2), con_type: Static, period: None, cla_list: [("tcp", Some(4556))], services: {}, last_contact: 1797067161, fails: 0 }
+relay-1  |  2026-12-12T09:19:21.668Z DEBUG dtn7::dtnconfig > Peer: DtnPeer { eid: Dtn(1, DtnAddress("//moon/")), addr: Ip(172.30.72.3), con_type: Static, period: None, cla_list: [("tcp", Some(4556))], services: {}, last_contact: 1797067161, fails: 0 }
+relay-1  |  2026-12-12T09:19:21.668Z DEBUG dtn7::dtnconfig > CLA: "tcp"
+relay-1  |  2026-12-12T09:19:21.668Z INFO  dtnd            > starting dtnd
+relay-1  |  2026-12-12T09:19:21.668Z INFO  dtn7::core::bpsec > BPSec: inactive, no security rules configured
+relay-1  |  2026-12-12T09:19:21.668Z INFO  dtn7::dtnd::daemon > Local Node ID: dtn://relay/
+relay-1  |  2026-12-12T09:19:21.668Z INFO  dtn7::dtnd::daemon > Work Dir: "/data"
+relay-1  |  2026-12-12T09:19:21.668Z INFO  dtn7::dtnd::daemon > DB Backend: sled
+relay-1  |  2026-12-12T09:19:21.694Z INFO  dtn7::dtnd::daemon > Announcement Interval: 0s
+relay-1  |  2026-12-12T09:19:21.694Z INFO  dtn7::dtnd::daemon > Janitor Interval: 1s
+relay-1  |  2026-12-12T09:19:21.694Z INFO  dtn7::dtnd::daemon > Peer Timeout: 20s
+relay-1  |  2026-12-12T09:19:21.694Z INFO  dtn7::dtnd::daemon > Web Port: 3000
+relay-1  |  2026-12-12T09:19:21.694Z INFO  dtn7::dtnd::daemon > Discovery Port: 3003
+relay-1  |  2026-12-12T09:19:21.694Z INFO  dtn7::dtnd::daemon > IPv4: true
+relay-1  |  2026-12-12T09:19:21.694Z INFO  dtn7::dtnd::daemon > IPv6: false
+relay-1  |  2026-12-12T09:19:21.694Z INFO  dtn7::dtnd::daemon > Generate Status Reports: false
+relay-1  |  2026-12-12T09:19:21.694Z DEBUG dtn7::routing      > Creating routing agent static
+relay-1  |  2026-12-12T09:19:21.694Z INFO  dtn7::dtnd::daemon > RoutingAgent: static
+relay-1  |  2026-12-12T09:19:21.694Z INFO  dtn7::dtnd::daemon > RoutingOptions: {"static": {"routes": "/config/relay.routes"}}
+relay-1  |  2026-12-12T09:19:21.694Z INFO  dtn7::dtnd::daemon > Adding CLA: TcpConvergenceLayer
+relay-1  |  2026-12-12T09:19:21.694Z DEBUG dtn7::cla::tcp     > Extension settings: {}
+relay-1  |  2026-12-12T09:19:21.694Z INFO  dtn7::dtnd::daemon > Adding static peer: tcp://172.30.71.2/earth
+relay-1  |  2026-12-12T09:19:21.694Z DEBUG dtn7               > Adding peer eid=earth
+relay-1  |  2026-12-12T09:19:21.694Z INFO  dtn7::dtnd::daemon > Adding static peer: tcp://172.30.72.3/moon
+relay-1  |  2026-12-12T09:19:21.694Z DEBUG dtn7               > Adding peer eid=moon
+relay-1  |  2026-12-12T09:19:21.694Z INFO  dtn7::core         > Registered new application agent for EID: dtn://relay/
+relay-1  |  2026-12-12T09:19:21.694Z INFO  dtn7::dtnd::daemon > Starting convergency layers
+relay-1  |  2026-12-12T09:19:21.694Z INFO  dtn7::dtnd::daemon > Setup TcpConvergenceLayer(TcpConvergenceLayer { local_addr: "0.0.0.0", local_port: 4556, refuse_existing_bundles: false, transfer_mru: 134217728, tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 0 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 1, rx_fields: "..." } } } })
+relay-1  |  2026-12-12T09:19:21.695Z DEBUG dtn7::dtnd::janitor > running janitor
+relay-1  |  2026-12-12T09:19:21.698Z DEBUG dtn7::routing::static_routing > Adding static route: #1: route from ** to dtn://earth/* via dtn://earth/
+relay-1  |  2026-12-12T09:19:21.698Z DEBUG dtn7::routing::static_routing > Adding static route: #2: route from ** to dtn://moon/* via dtn://moon/
+relay-1  |  2026-12-12T09:19:22.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:23.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:24.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:25.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:26.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:27.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:28.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:29.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:30.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:31.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:32.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:33.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:34.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:35.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:36.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:37.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:38.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:39.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:40.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:41.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:42.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:43.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:44.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:45.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:46.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:47.589Z INFO  dtn7::cla::tcp                > Incoming connection from: 172.30.71.2:38078
+relay-1  |  2026-12-12T09:19:47.590Z DEBUG dtn7::cla::tcp                > Exchanging contact header, 172.30.71.2:38078
+relay-1  |  2026-12-12T09:19:47.590Z DEBUG dtn7::cla::tcp                > Negotiating session parameters, 172.30.71.2:38078
+relay-1  |  2026-12-12T09:19:47.590Z DEBUG dtn7::cla::tcp                > Received session parameters
+relay-1  |  2026-12-12T09:19:47.590Z INFO  dtn7::cla::tcp                > Started TCP session for dtn://earth/ @ 172.30.71.2:38078 | refuse existing bundles: false
+relay-1  |  2026-12-12T09:19:47.630Z DEBUG dtn7::cla::tcp::net           > Reading xfer segment with len 186
+relay-1  |  2026-12-12T09:19:47.630Z DEBUG dtn7::cla::tcp                > Received XferSeg: TID=1 LEN=186 FLAGS=XferSegmentFlags(END | START)
+relay-1  |  2026-12-12T09:19:47.631Z INFO  dtn7::core::processing        > Received new bundle: dtn://earth/lab-850382387585-0
+relay-1  |  2026-12-12T09:19:47.631Z DEBUG dtn7::core::store::sled       > Bundle dtn://earth/lab-850382387585-0 already in store, updating it!
+relay-1  |  2026-12-12T09:19:47.631Z INFO  dtn7::core::processing        > Dispatching bundle: dtn://earth/lab-850382387585-0
+relay-1  |  2026-12-12T09:19:47.631Z DEBUG dtn7::routing::static_routing > Received notification: IncomingBundle(Bundle { primary: PrimaryBlock { version: 7, bundle_control_flags: 4, crc: Crc32([76, 182, 191, 237]), destination: Dtn(1, DtnAddress("//moon/lab")), source: Dtn(1, DtnAddress("//earth/lab")), report_to: Dtn(1, DtnAddress("//earth/lab")), creation_timestamp: CreationTimestamp(850382387585, 0), lifetime: 300s, fragmentation_offset: 0, total_data_length: 0 }, canonicals: [CanonicalBlock { block_type: 6, block_number: 2, block_control_flags: 0, crc: CrcNo, data: PreviousNode(Dtn(1, DtnAddress("//earth/"))) }, CanonicalBlock { block_type: 1, block_number: 1, block_control_flags: 0, crc: Crc32([245, 222, 153, 144]), data: Data([123, 34, 116, 121, 112, 101, 34, 58, 32, 34, 112, 114, 111, 98, 101, 34, 44, 32, 34, 114, 117, 110, 95, 105, 100, 34, 58, 32, 34, 110, 101, 116, 119, 111, 114, 107, 45, 114, 51, 34, 44, 32, 34, 116, 101, 115, 116, 34, 58, 32, 34, 84, 49, 45, 101, 97, 114, 116, 104, 34, 44, 32, 34, 100, 105, 114, 101, 99, 116, 105, 111, 110, 34, 58, 32, 34, 101, 97, 114, 116, 104, 45, 62, 109, 111, 111, 110, 34, 125]) }] })
+relay-1  |  2026-12-12T09:19:47.631Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:19:47.631Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382387585-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 0 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:19:47.631Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382387585-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 0 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:19:47.631Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382387585-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:19:47.631Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382387585-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:19:47.631Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:19:47.631Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:19:47.631Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:19:47.632Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:19:47.632Z DEBUG dtn7::cla::tcp                > Exchanging contact header, 172.30.72.3:4556
+relay-1  |  2026-12-12T09:19:47.632Z DEBUG dtn7::cla::tcp                > Negotiating session parameters, 172.30.72.3:4556
+relay-1  |  2026-12-12T09:19:47.632Z DEBUG dtn7::cla::tcp                > Received session parameters
+relay-1  |  2026-12-12T09:19:47.632Z INFO  dtn7::cla::tcp                > Started TCP session for dtn://moon/ @ 172.30.72.3:4556 | refuse existing bundles: false
+relay-1  |  2026-12-12T09:19:47.632Z INFO  dtn7::cla::tcp                > Transmission time: 2.124µs for 1 bundles in 186 bytes to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:19:47.674Z INFO  dtn7::core::processing        > Bundle send success: id=dtn://earth/lab-850382387585-0 dest=172.30.72.3:4556 cla=tcp in 42.929648ms
+relay-1  |  2026-12-12T09:19:47.674Z INFO  dtn7                          > Removing bundle dtn://earth/lab-850382387585-0
+relay-1  |  2026-12-12T09:19:47.674Z DEBUG dtn7::routing::static_routing > Received notification: SendingSucceeded("dtn://earth/lab-850382387585-0", "moon")
+relay-1  |  2026-12-12T09:19:47.674Z DEBUG dtn7::routing::static_routing > Sending succeeded for bundle dtn://earth/lab-850382387585-0 on CLA moon
+relay-1  |  2026-12-12T09:19:47.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:48.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:49.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:50.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:51.424Z INFO  dtn7::cla::tcp                > Incoming connection from: 172.30.72.3:57264
+relay-1  |  2026-12-12T09:19:51.424Z DEBUG dtn7::cla::tcp                > Exchanging contact header, 172.30.72.3:57264
+relay-1  |  2026-12-12T09:19:51.424Z DEBUG dtn7::cla::tcp                > Negotiating session parameters, 172.30.72.3:57264
+relay-1  |  2026-12-12T09:19:51.424Z DEBUG dtn7::cla::tcp                > Received session parameters
+relay-1  |  2026-12-12T09:19:51.424Z INFO  dtn7::cla::tcp                > Started TCP session for dtn://moon/ @ 172.30.72.3:57264 | refuse existing bundles: false
+relay-1  |  2026-12-12T09:19:51.466Z DEBUG dtn7::cla::tcp::net           > Reading xfer segment with len 183
+relay-1  |  2026-12-12T09:19:51.466Z DEBUG dtn7::cla::tcp                > Received XferSeg: TID=1 LEN=183 FLAGS=XferSegmentFlags(END | START)
+relay-1  |  2026-12-12T09:19:51.467Z INFO  dtn7::core::processing        > Received new bundle: dtn://moon/lab-850382391422-0
+relay-1  |  2026-12-12T09:19:51.467Z DEBUG dtn7::core::store::sled       > Bundle dtn://moon/lab-850382391422-0 already in store, updating it!
+relay-1  |  2026-12-12T09:19:51.467Z INFO  dtn7::core::processing        > Dispatching bundle: dtn://moon/lab-850382391422-0
+relay-1  |  2026-12-12T09:19:51.467Z DEBUG dtn7::routing::static_routing > Received notification: IncomingBundle(Bundle { primary: PrimaryBlock { version: 7, bundle_control_flags: 4, crc: Crc32([162, 178, 207, 106]), destination: Dtn(1, DtnAddress("//earth/lab")), source: Dtn(1, DtnAddress("//moon/lab")), report_to: Dtn(1, DtnAddress("//moon/lab")), creation_timestamp: CreationTimestamp(850382391422, 0), lifetime: 300s, fragmentation_offset: 0, total_data_length: 0 }, canonicals: [CanonicalBlock { block_type: 6, block_number: 2, block_control_flags: 0, crc: CrcNo, data: PreviousNode(Dtn(1, DtnAddress("//moon/"))) }, CanonicalBlock { block_type: 1, block_number: 1, block_control_flags: 0, crc: Crc32([56, 11, 233, 197]), data: Data([123, 34, 116, 121, 112, 101, 34, 58, 32, 34, 112, 114, 111, 98, 101, 34, 44, 32, 34, 114, 117, 110, 95, 105, 100, 34, 58, 32, 34, 110, 101, 116, 119, 111, 114, 107, 45, 114, 51, 34, 44, 32, 34, 116, 101, 115, 116, 34, 58, 32, 34, 84, 49, 45, 109, 111, 111, 110, 34, 44, 32, 34, 100, 105, 114, 101, 99, 116, 105, 111, 110, 34, 58, 32, 34, 109, 111, 111, 110, 45, 62, 101, 97, 114, 116, 104, 34, 125]) }] })
+relay-1  |  2026-12-12T09:19:51.467Z DEBUG dtn7::routing::static_routing > Found route: #1: route from ** to dtn://earth/* via dtn://earth/, looking for valid peer (dtn://earth/)
+relay-1  |  2026-12-12T09:19:51.467Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://moon/lab-850382391422-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 1 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.2:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//earth/")) }]
+relay-1  |  2026-12-12T09:19:51.467Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://moon/lab-850382391422-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 1 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.2:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//earth/")) }]
+relay-1  |  2026-12-12T09:19:51.467Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://moon/lab-850382391422-0 dtn://moon/ dtn://relay/
+relay-1  |  2026-12-12T09:19:51.467Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://moon/lab-850382391422-0 172.30.71.2:4556 tcp
+relay-1  |  2026-12-12T09:19:51.467Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.71.2:4556
+relay-1  |  2026-12-12T09:19:51.467Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.71.2:4556
+relay-1  |  2026-12-12T09:19:51.467Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.71.2:4556
+relay-1  |  2026-12-12T09:19:51.468Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.71.2:4556
+relay-1  |  2026-12-12T09:19:51.468Z DEBUG dtn7::cla::tcp                > Exchanging contact header, 172.30.71.2:4556
+relay-1  |  2026-12-12T09:19:51.468Z DEBUG dtn7::cla::tcp                > Negotiating session parameters, 172.30.71.2:4556
+relay-1  |  2026-12-12T09:19:51.468Z DEBUG dtn7::cla::tcp                > Received session parameters
+relay-1  |  2026-12-12T09:19:51.468Z INFO  dtn7::cla::tcp                > Started TCP session for dtn://earth/ @ 172.30.71.2:4556 | refuse existing bundles: false
+relay-1  |  2026-12-12T09:19:51.468Z INFO  dtn7::cla::tcp                > Transmission time: 6.114µs for 1 bundles in 184 bytes to 172.30.71.2:4556
+relay-1  |  2026-12-12T09:19:51.514Z INFO  dtn7::core::processing        > Bundle send success: id=dtn://moon/lab-850382391422-0 dest=172.30.71.2:4556 cla=tcp in 46.492905ms
+relay-1  |  2026-12-12T09:19:51.514Z INFO  dtn7                          > Removing bundle dtn://moon/lab-850382391422-0
+relay-1  |  2026-12-12T09:19:51.514Z DEBUG dtn7::routing::static_routing > Received notification: SendingSucceeded("dtn://moon/lab-850382391422-0", "earth")
+relay-1  |  2026-12-12T09:19:51.514Z DEBUG dtn7::routing::static_routing > Sending succeeded for bundle dtn://moon/lab-850382391422-0 on CLA earth
+relay-1  |  2026-12-12T09:19:51.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:52.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:53.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:54.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:55.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:56.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:57.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:58.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:59.035Z DEBUG dtn7::cla::tcp::net           > Reading xfer segment with len 184
+relay-1  |  2026-12-12T09:19:59.035Z DEBUG dtn7::cla::tcp                > Received XferSeg: TID=2 LEN=184 FLAGS=XferSegmentFlags(END | START)
+relay-1  |  2026-12-12T09:19:59.036Z INFO  dtn7::core::processing        > Received new bundle: dtn://earth/lab-850382399029-0
+relay-1  |  2026-12-12T09:19:59.036Z DEBUG dtn7::core::store::sled       > Bundle dtn://earth/lab-850382399029-0 already in store, updating it!
+relay-1  |  2026-12-12T09:19:59.036Z INFO  dtn7::core::processing        > Dispatching bundle: dtn://earth/lab-850382399029-0
+relay-1  |  2026-12-12T09:19:59.036Z DEBUG dtn7::routing::static_routing > Received notification: IncomingBundle(Bundle { primary: PrimaryBlock { version: 7, bundle_control_flags: 4, crc: Crc32([109, 245, 217, 53]), destination: Dtn(1, DtnAddress("//moon/lab")), source: Dtn(1, DtnAddress("//earth/lab")), report_to: Dtn(1, DtnAddress("//earth/lab")), creation_timestamp: CreationTimestamp(850382399029, 0), lifetime: 300s, fragmentation_offset: 0, total_data_length: 0 }, canonicals: [CanonicalBlock { block_type: 6, block_number: 2, block_control_flags: 0, crc: CrcNo, data: PreviousNode(Dtn(1, DtnAddress("//earth/"))) }, CanonicalBlock { block_type: 1, block_number: 1, block_control_flags: 0, crc: Crc32([175, 11, 211, 81]), data: Data([123, 34, 116, 121, 112, 101, 34, 58, 32, 34, 112, 114, 111, 98, 101, 34, 44, 32, 34, 114, 117, 110, 95, 105, 100, 34, 58, 32, 34, 110, 101, 116, 119, 111, 114, 107, 45, 114, 51, 34, 44, 32, 34, 116, 101, 115, 116, 34, 58, 32, 34, 84, 50, 45, 49, 48, 115, 34, 44, 32, 34, 100, 105, 114, 101, 99, 116, 105, 111, 110, 34, 58, 32, 34, 101, 97, 114, 116, 104, 45, 62, 109, 111, 111, 110, 34, 125]) }] })
+relay-1  |  2026-12-12T09:19:59.036Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:19:59.036Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382399029-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 2 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:19:59.036Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382399029-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 2 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:19:59.036Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382399029-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:19:59.036Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382399029-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:19:59.036Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:19:59.036Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:19:59.036Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:19:59.036Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:19:59.036Z INFO  dtn7::cla::tcp                > Transmission time: 24.241µs for 1 bundles in 184 bytes to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:19:59.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:19:59.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:00.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:00.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:01.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:01.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:02.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:02.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:03.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:03.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:04.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:04.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:05.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:05.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:06.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:06.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:07.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:07.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:08.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:08.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:09.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:09.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:10.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:10.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:11.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:11.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:12.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:12.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:13.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:13.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:14.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:14.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:15.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:15.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:16.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:16.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:17.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:17.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:18.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:18.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:19.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:19.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:20.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:20.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:21.468Z INFO  dtn7::cla::tcp                > Session terminated for dtn://moon/ (172.30.72.3:57264)
+relay-1  |  2026-12-12T09:20:21.515Z INFO  dtn7::cla::tcp                > Session terminated for dtn://earth/ (172.30.71.2:4556)
+relay-1  |  2026-12-12T09:20:21.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:21.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:22.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:22.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:23.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:23.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:24.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:24.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:25.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:25.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:26.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:26.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382399029-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:26.894Z ERROR dtn7::cla::tcp                > Failed parsing package: ReadError(Os { code: 104, kind: ConnectionReset, message: "Connection reset by peer" })
+relay-1  |  2026-12-12T09:20:26.894Z INFO  dtn7::cla::tcp                > Session terminated for dtn://moon/ (172.30.72.3:4556)
+relay-1  |  2026-12-12T09:20:26.894Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382399029-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 27.857786704s
+relay-1  |  2026-12-12T09:20:26.894Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382399029-0: channel closed
+relay-1  |  2026-12-12T09:20:26.894Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:20:26.894Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382399029-0
+relay-1  |  2026-12-12T09:20:26.894Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382399029-0", "moon")
+relay-1  |  2026-12-12T09:20:26.894Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382399029-0 on CLA moon
+relay-1  |  2026-12-12T09:20:27.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:27.695Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:20:27.695Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382399029-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 3 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:20:27.695Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382399029-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 3 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:20:27.695Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382399029-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:20:27.695Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382399029-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:20:27.695Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:20:27.695Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:20:27.695Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:20:27.695Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:20:27.695Z DEBUG dtn7::cla::tcp                > Exchanging contact header, 172.30.72.3:4556
+relay-1  |  2026-12-12T09:20:27.695Z DEBUG dtn7::cla::tcp                > Negotiating session parameters, 172.30.72.3:4556
+relay-1  |  2026-12-12T09:20:27.695Z DEBUG dtn7::cla::tcp                > Received session parameters
+relay-1  |  2026-12-12T09:20:27.695Z INFO  dtn7::cla::tcp                > Started TCP session for dtn://moon/ @ 172.30.72.3:4556 | refuse existing bundles: false
+relay-1  |  2026-12-12T09:20:27.695Z INFO  dtn7::cla::tcp                > Transmission time: 2.24µs for 1 bundles in 184 bytes to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:20:27.738Z INFO  dtn7::core::processing        > Bundle send success: id=dtn://earth/lab-850382399029-0 dest=172.30.72.3:4556 cla=tcp in 43.106224ms
+relay-1  |  2026-12-12T09:20:27.738Z INFO  dtn7                          > Removing bundle dtn://earth/lab-850382399029-0
+relay-1  |  2026-12-12T09:20:27.738Z DEBUG dtn7::routing::static_routing > Received notification: SendingSucceeded("dtn://earth/lab-850382399029-0", "moon")
+relay-1  |  2026-12-12T09:20:27.738Z DEBUG dtn7::routing::static_routing > Sending succeeded for bundle dtn://earth/lab-850382399029-0 on CLA moon
+relay-1  |  2026-12-12T09:20:28.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:29.036Z INFO  dtn7::cla::tcp                > Session terminated for dtn://earth/ (172.30.71.2:38078)
+relay-1  |  2026-12-12T09:20:29.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:30.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:31.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:32.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:33.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:34.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:35.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:36.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:37.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:38.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:39.664Z INFO  dtn7::cla::tcp                > Incoming connection from: 172.30.71.2:36072
+relay-1  |  2026-12-12T09:20:39.664Z DEBUG dtn7::cla::tcp                > Exchanging contact header, 172.30.71.2:36072
+relay-1  |  2026-12-12T09:20:39.664Z DEBUG dtn7::cla::tcp                > Negotiating session parameters, 172.30.71.2:36072
+relay-1  |  2026-12-12T09:20:39.664Z DEBUG dtn7::cla::tcp                > Received session parameters
+relay-1  |  2026-12-12T09:20:39.664Z INFO  dtn7::cla::tcp                > Started TCP session for dtn://earth/ @ 172.30.71.2:36072 | refuse existing bundles: false
+relay-1  |  2026-12-12T09:20:39.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:39.706Z DEBUG dtn7::cla::tcp::net           > Reading xfer segment with len 184
+relay-1  |  2026-12-12T09:20:39.706Z DEBUG dtn7::cla::tcp                > Received XferSeg: TID=1 LEN=184 FLAGS=XferSegmentFlags(END | START)
+relay-1  |  2026-12-12T09:20:39.707Z INFO  dtn7::core::processing        > Received new bundle: dtn://earth/lab-850382439658-0
+relay-1  |  2026-12-12T09:20:39.707Z DEBUG dtn7::core::store::sled       > Bundle dtn://earth/lab-850382439658-0 already in store, updating it!
+relay-1  |  2026-12-12T09:20:39.707Z INFO  dtn7::core::processing        > Dispatching bundle: dtn://earth/lab-850382439658-0
+relay-1  |  2026-12-12T09:20:39.707Z DEBUG dtn7::routing::static_routing > Received notification: IncomingBundle(Bundle { primary: PrimaryBlock { version: 7, bundle_control_flags: 4, crc: Crc32([78, 101, 112, 129]), destination: Dtn(1, DtnAddress("//moon/lab")), source: Dtn(1, DtnAddress("//earth/lab")), report_to: Dtn(1, DtnAddress("//earth/lab")), creation_timestamp: CreationTimestamp(850382439658, 0), lifetime: 300s, fragmentation_offset: 0, total_data_length: 0 }, canonicals: [CanonicalBlock { block_type: 6, block_number: 2, block_control_flags: 0, crc: CrcNo, data: PreviousNode(Dtn(1, DtnAddress("//earth/"))) }, CanonicalBlock { block_type: 1, block_number: 1, block_control_flags: 0, crc: Crc32([96, 73, 197, 64]), data: Data([123, 34, 116, 121, 112, 101, 34, 58, 32, 34, 112, 114, 111, 98, 101, 34, 44, 32, 34, 114, 117, 110, 95, 105, 100, 34, 58, 32, 34, 110, 101, 116, 119, 111, 114, 107, 45, 114, 51, 34, 44, 32, 34, 116, 101, 115, 116, 34, 58, 32, 34, 84, 50, 45, 54, 48, 115, 34, 44, 32, 34, 100, 105, 114, 101, 99, 116, 105, 111, 110, 34, 58, 32, 34, 101, 97, 114, 116, 104, 45, 62, 109, 111, 111, 110, 34, 125]) }] })
+relay-1  |  2026-12-12T09:20:39.708Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:20:39.708Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 4 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:20:39.708Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 4 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:20:39.708Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382439658-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:20:39.708Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382439658-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:20:39.708Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:20:39.708Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:20:39.708Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:20:39.708Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:20:39.708Z INFO  dtn7::cla::tcp                > Transmission time: 24.442µs for 1 bundles in 184 bytes to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:20:40.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:40.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:41.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:41.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:42.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:42.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:43.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:43.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:44.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:44.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:45.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:45.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:46.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:46.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:47.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:47.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:48.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:48.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:49.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:49.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:50.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:50.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:51.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:51.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:52.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:52.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:53.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:53.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:54.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:54.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:55.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:55.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:56.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:56.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:57.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:57.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:58.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:58.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:20:59.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:20:59.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:21:00.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:00.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:21:01.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:01.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:21:02.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:02.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:21:03.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:03.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:21:04.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:04.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:21:05.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:05.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:21:06.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:06.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:21:07.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:07.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:21:08.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:08.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:21:09.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:09.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382439658-0 is already being forwarded
+relay-1  |  2026-12-12T09:21:09.707Z INFO  dtn7::cla::tcp                > Session terminated for dtn://earth/ (172.30.71.2:36072)
+relay-1  |  2026-12-12T09:21:09.710Z INFO  dtn7::cla::tcp                > Session terminated for dtn://moon/ (172.30.72.3:4556)
+relay-1  |  2026-12-12T09:21:09.710Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382439658-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 30.002091587s
+relay-1  |  2026-12-12T09:21:09.710Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382439658-0: channel closed
+relay-1  |  2026-12-12T09:21:09.710Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:21:09.710Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382439658-0", "moon")
+relay-1  |  2026-12-12T09:21:09.710Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382439658-0 on CLA moon
+relay-1  |  2026-12-12T09:21:09.710Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382439658-0
+relay-1  |  2026-12-12T09:21:10.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:10.695Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:21:10.695Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 5 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:10.695Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 5 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:10.695Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382439658-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:21:10.695Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382439658-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:21:10.695Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:10.695Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:10.695Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:13.696Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:13.696Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382439658-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.000913278s
+relay-1  |  2026-12-12T09:21:13.696Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382439658-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:21:13.696Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:21:13.696Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382439658-0
+relay-1  |  2026-12-12T09:21:13.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:13.696Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382439658-0", "moon")
+relay-1  |  2026-12-12T09:21:13.696Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382439658-0 on CLA moon
+relay-1  |  2026-12-12T09:21:13.696Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:21:13.696Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 6 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:13.696Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 6 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:13.696Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382439658-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:21:13.696Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382439658-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:21:13.696Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:13.696Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:13.696Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:16.697Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:16.697Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382439658-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.001025483s
+relay-1  |  2026-12-12T09:21:16.697Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382439658-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:21:16.697Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:21:16.697Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382439658-0
+relay-1  |  2026-12-12T09:21:16.697Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:16.697Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382439658-0", "moon")
+relay-1  |  2026-12-12T09:21:16.697Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382439658-0 on CLA moon
+relay-1  |  2026-12-12T09:21:16.697Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:21:16.697Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 7 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:16.698Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 7 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:16.698Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382439658-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:21:16.698Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382439658-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:21:16.698Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:16.698Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:16.698Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:19.699Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:19.699Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382439658-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.001829527s
+relay-1  |  2026-12-12T09:21:19.699Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382439658-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:21:19.699Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:21:19.699Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382439658-0
+relay-1  |  2026-12-12T09:21:19.699Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:19.699Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382439658-0", "moon")
+relay-1  |  2026-12-12T09:21:19.699Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382439658-0 on CLA moon
+relay-1  |  2026-12-12T09:21:19.699Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:21:19.699Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 8 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:19.699Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 8 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:19.699Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382439658-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:21:19.699Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382439658-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:21:19.699Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:19.700Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:19.700Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:22.700Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:22.700Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382439658-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.000620372s
+relay-1  |  2026-12-12T09:21:22.700Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382439658-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:21:22.700Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:21:22.700Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382439658-0
+relay-1  |  2026-12-12T09:21:22.700Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:22.700Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382439658-0", "moon")
+relay-1  |  2026-12-12T09:21:22.700Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382439658-0 on CLA moon
+relay-1  |  2026-12-12T09:21:22.700Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:21:22.700Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 9 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:22.700Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 9 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:22.700Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382439658-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:21:22.700Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382439658-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:21:22.700Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:22.700Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:22.700Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:25.701Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:25.701Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382439658-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.001090388s
+relay-1  |  2026-12-12T09:21:25.701Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382439658-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:21:25.701Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:21:25.701Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382439658-0
+relay-1  |  2026-12-12T09:21:25.701Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:25.701Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382439658-0", "moon")
+relay-1  |  2026-12-12T09:21:25.701Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382439658-0 on CLA moon
+relay-1  |  2026-12-12T09:21:25.701Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:21:25.701Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 10 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:25.701Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 10 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:25.701Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382439658-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:21:25.701Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382439658-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:21:25.701Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:25.701Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:25.701Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:28.703Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:28.703Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382439658-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.001228217s
+relay-1  |  2026-12-12T09:21:28.703Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382439658-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:21:28.703Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:21:28.703Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382439658-0
+relay-1  |  2026-12-12T09:21:28.703Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:28.703Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382439658-0", "moon")
+relay-1  |  2026-12-12T09:21:28.703Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382439658-0 on CLA moon
+relay-1  |  2026-12-12T09:21:28.703Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:21:28.703Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 11 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:28.703Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 11 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:28.703Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382439658-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:21:28.703Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382439658-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:21:28.703Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:28.703Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:28.703Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:31.704Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:31.704Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382439658-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.001569044s
+relay-1  |  2026-12-12T09:21:31.704Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382439658-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:21:31.704Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:21:31.704Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382439658-0
+relay-1  |  2026-12-12T09:21:31.704Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:31.704Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382439658-0", "moon")
+relay-1  |  2026-12-12T09:21:31.704Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382439658-0 on CLA moon
+relay-1  |  2026-12-12T09:21:31.704Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:21:31.704Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 12 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:31.704Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 12 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:31.704Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382439658-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:21:31.705Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382439658-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:21:31.705Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:31.705Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:31.705Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:34.705Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:34.705Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382439658-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.000696223s
+relay-1  |  2026-12-12T09:21:34.705Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382439658-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:21:34.705Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:21:34.705Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382439658-0
+relay-1  |  2026-12-12T09:21:34.705Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:34.705Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382439658-0", "moon")
+relay-1  |  2026-12-12T09:21:34.705Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382439658-0 on CLA moon
+relay-1  |  2026-12-12T09:21:34.705Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:21:34.705Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 13 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:34.705Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 13 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:34.705Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382439658-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:21:34.705Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382439658-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:21:34.705Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:34.705Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:34.705Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:37.707Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:37.707Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382439658-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.001363113s
+relay-1  |  2026-12-12T09:21:37.707Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382439658-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:21:37.707Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:21:37.707Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382439658-0
+relay-1  |  2026-12-12T09:21:37.707Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:37.707Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382439658-0", "moon")
+relay-1  |  2026-12-12T09:21:37.707Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382439658-0 on CLA moon
+relay-1  |  2026-12-12T09:21:37.707Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:21:37.707Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 14 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:37.707Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 14 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:37.707Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382439658-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:21:37.707Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382439658-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:21:37.707Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:37.707Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:37.707Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:40.708Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:40.708Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382439658-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.001576365s
+relay-1  |  2026-12-12T09:21:40.708Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382439658-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:21:40.708Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:21:40.708Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382439658-0
+relay-1  |  2026-12-12T09:21:40.708Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:40.708Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382439658-0", "moon")
+relay-1  |  2026-12-12T09:21:40.708Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382439658-0 on CLA moon
+relay-1  |  2026-12-12T09:21:40.708Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:21:40.708Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 15 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:40.708Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 15 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:40.709Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382439658-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:21:40.709Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382439658-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:21:40.709Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:40.709Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:40.709Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:43.710Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:43.711Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382439658-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.002090826s
+relay-1  |  2026-12-12T09:21:43.711Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382439658-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:21:43.711Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:21:43.711Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382439658-0
+relay-1  |  2026-12-12T09:21:43.711Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:43.711Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382439658-0", "moon")
+relay-1  |  2026-12-12T09:21:43.711Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382439658-0 on CLA moon
+relay-1  |  2026-12-12T09:21:43.711Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:21:43.711Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 16 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:43.711Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 16 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:43.711Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382439658-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:21:43.711Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382439658-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:21:43.711Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:43.711Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:43.711Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:46.713Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:46.713Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382439658-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.001770572s
+relay-1  |  2026-12-12T09:21:46.713Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382439658-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:21:46.713Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:21:46.713Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382439658-0
+relay-1  |  2026-12-12T09:21:46.713Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:46.713Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382439658-0", "moon")
+relay-1  |  2026-12-12T09:21:46.713Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382439658-0 on CLA moon
+relay-1  |  2026-12-12T09:21:46.713Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:21:46.713Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 17 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:46.713Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 17 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:46.713Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382439658-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:21:46.713Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382439658-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:21:46.713Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:46.713Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:46.713Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:49.714Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:49.714Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382439658-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.001415624s
+relay-1  |  2026-12-12T09:21:49.714Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382439658-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:21:49.714Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:21:49.714Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382439658-0
+relay-1  |  2026-12-12T09:21:49.714Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:49.714Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382439658-0", "moon")
+relay-1  |  2026-12-12T09:21:49.714Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382439658-0 on CLA moon
+relay-1  |  2026-12-12T09:21:49.714Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:21:49.714Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 18 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:49.714Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 18 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:49.714Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382439658-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:21:49.714Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382439658-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:21:49.714Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:49.714Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:49.714Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:52.715Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:52.715Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382439658-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.000602076s
+relay-1  |  2026-12-12T09:21:52.715Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382439658-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:21:52.715Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:21:52.715Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382439658-0
+relay-1  |  2026-12-12T09:21:52.715Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:52.715Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382439658-0", "moon")
+relay-1  |  2026-12-12T09:21:52.715Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382439658-0 on CLA moon
+relay-1  |  2026-12-12T09:21:52.715Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:21:52.715Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 19 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:52.715Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 19 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:52.715Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382439658-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:21:52.715Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382439658-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:21:52.715Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:52.715Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:52.715Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:55.716Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:55.716Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382439658-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.00079308s
+relay-1  |  2026-12-12T09:21:55.716Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382439658-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:21:55.716Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:21:55.716Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382439658-0
+relay-1  |  2026-12-12T09:21:55.716Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.716Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382439658-0", "moon")
+relay-1  |  2026-12-12T09:21:55.716Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382439658-0 on CLA moon
+relay-1  |  2026-12-12T09:21:55.716Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:21:55.716Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 20 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:55.716Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382439658-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 20 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:21:55.716Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382439658-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:21:55.716Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382439658-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:21:55.716Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:55.716Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:55.716Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:55.716Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:55.716Z DEBUG dtn7::cla::tcp                > Exchanging contact header, 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:55.716Z DEBUG dtn7::cla::tcp                > Negotiating session parameters, 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:55.716Z DEBUG dtn7::cla::tcp                > Received session parameters
+relay-1  |  2026-12-12T09:21:55.716Z INFO  dtn7::cla::tcp                > Started TCP session for dtn://moon/ @ 172.30.72.3:4556 | refuse existing bundles: false
+relay-1  |  2026-12-12T09:21:55.716Z INFO  dtn7::cla::tcp                > Transmission time: 2.188µs for 1 bundles in 184 bytes to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:21:55.758Z INFO  dtn7::core::processing        > Bundle send success: id=dtn://earth/lab-850382439658-0 dest=172.30.72.3:4556 cla=tcp in 42.079825ms
+relay-1  |  2026-12-12T09:21:55.758Z INFO  dtn7                          > Removing bundle dtn://earth/lab-850382439658-0
+relay-1  |  2026-12-12T09:21:55.758Z DEBUG dtn7::routing::static_routing > Received notification: SendingSucceeded("dtn://earth/lab-850382439658-0", "moon")
+relay-1  |  2026-12-12T09:21:55.758Z DEBUG dtn7::routing::static_routing > Sending succeeded for bundle dtn://earth/lab-850382439658-0 on CLA moon
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:55.763Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:56.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:57.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:58.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:21:59.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:00.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:01.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:02.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:03.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:04.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:05.402Z INFO  dtn7::cla::tcp                > Incoming connection from: 172.30.71.2:58842
+relay-1  |  2026-12-12T09:22:05.402Z DEBUG dtn7::cla::tcp                > Exchanging contact header, 172.30.71.2:58842
+relay-1  |  2026-12-12T09:22:05.402Z DEBUG dtn7::cla::tcp                > Negotiating session parameters, 172.30.71.2:58842
+relay-1  |  2026-12-12T09:22:05.402Z DEBUG dtn7::cla::tcp                > Received session parameters
+relay-1  |  2026-12-12T09:22:05.402Z INFO  dtn7::cla::tcp                > Started TCP session for dtn://earth/ @ 172.30.71.2:58842 | refuse existing bundles: false
+relay-1  |  2026-12-12T09:22:05.446Z DEBUG dtn7::cla::tcp::net           > Reading xfer segment with len 178
+relay-1  |  2026-12-12T09:22:05.446Z DEBUG dtn7::cla::tcp                > Received XferSeg: TID=1 LEN=178 FLAGS=XferSegmentFlags(END | START)
+relay-1  |  2026-12-12T09:22:05.446Z INFO  dtn7::core::processing        > Received new bundle: dtn://earth/lab-850382525397-0
+relay-1  |  2026-12-12T09:22:05.447Z DEBUG dtn7::core::store::sled       > Bundle dtn://earth/lab-850382525397-0 already in store, updating it!
+relay-1  |  2026-12-12T09:22:05.447Z INFO  dtn7::core::processing        > Dispatching bundle: dtn://earth/lab-850382525397-0
+relay-1  |  2026-12-12T09:22:05.447Z DEBUG dtn7::routing::static_routing > Received notification: IncomingBundle(Bundle { primary: PrimaryBlock { version: 7, bundle_control_flags: 4, crc: Crc32([214, 58, 209, 210]), destination: Dtn(1, DtnAddress("//moon/lab")), source: Dtn(1, DtnAddress("//earth/lab")), report_to: Dtn(1, DtnAddress("//earth/lab")), creation_timestamp: CreationTimestamp(850382525397, 0), lifetime: 20s, fragmentation_offset: 0, total_data_length: 0 }, canonicals: [CanonicalBlock { block_type: 6, block_number: 2, block_control_flags: 0, crc: CrcNo, data: PreviousNode(Dtn(1, DtnAddress("//earth/"))) }, CanonicalBlock { block_type: 1, block_number: 1, block_control_flags: 0, crc: Crc32([210, 51, 83, 171]), data: Data([123, 34, 116, 121, 112, 101, 34, 58, 32, 34, 112, 114, 111, 98, 101, 34, 44, 32, 34, 114, 117, 110, 95, 105, 100, 34, 58, 32, 34, 110, 101, 116, 119, 111, 114, 107, 45, 114, 51, 34, 44, 32, 34, 116, 101, 115, 116, 34, 58, 32, 34, 84, 51, 34, 44, 32, 34, 100, 105, 114, 101, 99, 116, 105, 111, 110, 34, 58, 32, 34, 101, 97, 114, 116, 104, 45, 62, 109, 111, 111, 110, 34, 125]) }] })
+relay-1  |  2026-12-12T09:22:05.447Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:22:05.447Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382525397-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 21 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:22:05.447Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382525397-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5a3296845670, tail_position: 21 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:22:05.447Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382525397-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:22:05.447Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382525397-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:22:05.447Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:22:05.447Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:22:05.447Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:22:05.447Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:22:05.447Z INFO  dtn7::cla::tcp                > Transmission time: 22.264µs for 1 bundles in 178 bytes to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:22:05.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:05.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382525397-0 is already being forwarded
+relay-1  |  2026-12-12T09:22:06.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:06.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382525397-0 is already being forwarded
+relay-1  |  2026-12-12T09:22:07.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:07.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382525397-0 is already being forwarded
+relay-1  |  2026-12-12T09:22:08.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:08.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382525397-0 is already being forwarded
+relay-1  |  2026-12-12T09:22:09.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:09.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382525397-0 is already being forwarded
+relay-1  |  2026-12-12T09:22:10.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:10.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382525397-0 is already being forwarded
+relay-1  |  2026-12-12T09:22:11.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:11.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382525397-0 is already being forwarded
+relay-1  |  2026-12-12T09:22:12.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:12.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382525397-0 is already being forwarded
+relay-1  |  2026-12-12T09:22:13.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:13.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382525397-0 is already being forwarded
+relay-1  |  2026-12-12T09:22:14.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:14.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382525397-0 is already being forwarded
+relay-1  |  2026-12-12T09:22:15.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:15.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382525397-0 is already being forwarded
+relay-1  |  2026-12-12T09:22:16.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:16.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382525397-0 is already being forwarded
+relay-1  |  2026-12-12T09:22:17.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:17.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382525397-0 is already being forwarded
+relay-1  |  2026-12-12T09:22:18.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:18.696Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382525397-0 is already being forwarded
+relay-1  |  2026-12-12T09:22:19.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:19.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382525397-0 is already being forwarded
+relay-1  |  2026-12-12T09:22:20.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:20.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382525397-0 is already being forwarded
+relay-1  |  2026-12-12T09:22:21.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:21.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382525397-0 is already being forwarded
+relay-1  |  2026-12-12T09:22:22.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:22.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382525397-0 is already being forwarded
+relay-1  |  2026-12-12T09:22:23.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:23.695Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382525397-0 is already being forwarded
+relay-1  |  2026-12-12T09:22:24.697Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:24.697Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382525397-0 is already being forwarded
+relay-1  |  2026-12-12T09:22:25.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:25.696Z DEBUG dtn7                          > Bundle dtn://earth/lab-850382525397-0 is too old, deleting it
+relay-1  |  2026-12-12T09:22:25.696Z INFO  dtn7                          > Removing bundle dtn://earth/lab-850382525397-0
+relay-1  |  2026-12-12T09:22:26.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:27.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:28.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:29.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:30.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:31.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:32.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:33.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:34.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:35.447Z ERROR dtn7::cla::tcp                > error while sending session terminate: Broken pipe (os error 32)
+relay-1  |  2026-12-12T09:22:35.447Z INFO  dtn7::cla::tcp                > Session terminated for dtn://earth/ (172.30.71.2:58842)
+relay-1  |  2026-12-12T09:22:35.449Z INFO  dtn7::cla::tcp                > Session terminated for dtn://moon/ (172.30.72.3:4556)
+relay-1  |  2026-12-12T09:22:35.449Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382525397-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 30.001647983s
+relay-1  |  2026-12-12T09:22:35.449Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382525397-0: channel closed
+relay-1  |  2026-12-12T09:22:35.449Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:22:35.449Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382525397-0
+relay-1  |  2026-12-12T09:22:35.449Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382525397-0", "moon")
+relay-1  |  2026-12-12T09:22:35.449Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382525397-0 on CLA moon
+relay-1  |  2026-12-12T09:22:35.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:36.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:37.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:38.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:39.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:40.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:41.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:42.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:43.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:44.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:45.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:46.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:47.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:48.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:49.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:50.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:51.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:52.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:53.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:54.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:55.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:56.695Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:57.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:58.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:22:59.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:00.696Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:24.276Z DEBUG dtn7::dtnconfig > Loading config: /config/relay.toml
+relay-1  |  2026-12-12T09:23:24.280Z DEBUG dtn7::dtnconfig > ipv4: true
+relay-1  |  2026-12-12T09:23:24.280Z DEBUG dtn7::dtnconfig > ipv6: false
+relay-1  |  2026-12-12T09:23:24.280Z DEBUG dtn7::dtnconfig > announcing period: false
+relay-1  |  2026-12-12T09:23:24.280Z DEBUG dtn7::dtnconfig > debug: true
+relay-1  |  2026-12-12T09:23:24.280Z DEBUG dtn7::dtnconfig > nodeid: Dtn(1, DtnAddress("//relay/"))
+relay-1  |  2026-12-12T09:23:24.280Z DEBUG dtn7::dtnconfig > routing: "static"
+relay-1  |  2026-12-12T09:23:24.280Z DEBUG dtn7::dtnconfig > routing options: {"static": {"routes": "/config/relay.routes"}}
+relay-1  |  2026-12-12T09:23:24.280Z DEBUG dtn7::dtnconfig > workdir: "/data"
+relay-1  |  2026-12-12T09:23:24.280Z DEBUG dtn7::dtnconfig > db: "sled"
+relay-1  |  2026-12-12T09:23:24.280Z DEBUG dtn7::dtnconfig > webport: 3000
+relay-1  |  2026-12-12T09:23:24.280Z DEBUG dtn7::dtnconfig > discovery-listen-port: 3003
+relay-1  |  2026-12-12T09:23:24.280Z DEBUG dtn7::dtnconfig > janitor: 1s
+relay-1  |  2026-12-12T09:23:24.280Z DEBUG dtn7::dtnconfig > discovery-interval: 0ns
+relay-1  |  2026-12-12T09:23:24.280Z DEBUG dtn7::dtnconfig > discovery-transport: UdpMulticast
+relay-1  |  2026-12-12T09:23:24.280Z DEBUG dtn7::dtnconfig > discovery-peer-timeout: 20s
+relay-1  |  2026-12-12T09:23:24.280Z DEBUG dtn7::dtnconfig > Peer: DtnPeer { eid: Dtn(1, DtnAddress("//earth/")), addr: Ip(172.30.71.2), con_type: Static, period: None, cla_list: [("tcp", Some(4556))], services: {}, last_contact: 1797067404, fails: 0 }
+relay-1  |  2026-12-12T09:23:24.280Z DEBUG dtn7::dtnconfig > Peer: DtnPeer { eid: Dtn(1, DtnAddress("//moon/")), addr: Ip(172.30.72.3), con_type: Static, period: None, cla_list: [("tcp", Some(4556))], services: {}, last_contact: 1797067404, fails: 0 }
+relay-1  |  2026-12-12T09:23:24.280Z DEBUG dtn7::dtnconfig > CLA: "tcp"
+relay-1  |  2026-12-12T09:23:24.280Z INFO  dtnd            > starting dtnd
+relay-1  |  2026-12-12T09:23:24.280Z INFO  dtn7::core::bpsec > BPSec: inactive, no security rules configured
+relay-1  |  2026-12-12T09:23:24.280Z INFO  dtn7::dtnd::daemon > Local Node ID: dtn://relay/
+relay-1  |  2026-12-12T09:23:24.280Z INFO  dtn7::dtnd::daemon > Work Dir: "/data"
+relay-1  |  2026-12-12T09:23:24.280Z INFO  dtn7::dtnd::daemon > DB Backend: sled
+relay-1  |  2026-12-12T09:23:24.307Z INFO  dtn7::dtnd::daemon > Announcement Interval: 0s
+relay-1  |  2026-12-12T09:23:24.307Z INFO  dtn7::dtnd::daemon > Janitor Interval: 1s
+relay-1  |  2026-12-12T09:23:24.307Z INFO  dtn7::dtnd::daemon > Peer Timeout: 20s
+relay-1  |  2026-12-12T09:23:24.307Z INFO  dtn7::dtnd::daemon > Web Port: 3000
+relay-1  |  2026-12-12T09:23:24.307Z INFO  dtn7::dtnd::daemon > Discovery Port: 3003
+relay-1  |  2026-12-12T09:23:24.307Z INFO  dtn7::dtnd::daemon > IPv4: true
+relay-1  |  2026-12-12T09:23:24.307Z INFO  dtn7::dtnd::daemon > IPv6: false
+relay-1  |  2026-12-12T09:23:24.307Z INFO  dtn7::dtnd::daemon > Generate Status Reports: false
+relay-1  |  2026-12-12T09:23:24.307Z DEBUG dtn7::routing      > Creating routing agent static
+relay-1  |  2026-12-12T09:23:24.307Z INFO  dtn7::dtnd::daemon > RoutingAgent: static
+relay-1  |  2026-12-12T09:23:24.307Z INFO  dtn7::dtnd::daemon > RoutingOptions: {"static": {"routes": "/config/relay.routes"}}
+relay-1  |  2026-12-12T09:23:24.308Z INFO  dtn7::dtnd::daemon > Adding CLA: TcpConvergenceLayer
+relay-1  |  2026-12-12T09:23:24.308Z DEBUG dtn7::cla::tcp     > Extension settings: {}
+relay-1  |  2026-12-12T09:23:24.308Z INFO  dtn7::dtnd::daemon > Adding static peer: tcp://172.30.71.2/earth
+relay-1  |  2026-12-12T09:23:24.308Z DEBUG dtn7               > Adding peer eid=earth
+relay-1  |  2026-12-12T09:23:24.308Z INFO  dtn7::dtnd::daemon > Adding static peer: tcp://172.30.72.3/moon
+relay-1  |  2026-12-12T09:23:24.308Z DEBUG dtn7               > Adding peer eid=moon
+relay-1  |  2026-12-12T09:23:24.308Z INFO  dtn7::core         > Registered new application agent for EID: dtn://relay/
+relay-1  |  2026-12-12T09:23:24.308Z INFO  dtn7::dtnd::daemon > Starting convergency layers
+relay-1  |  2026-12-12T09:23:24.308Z INFO  dtn7::dtnd::daemon > Setup TcpConvergenceLayer(TcpConvergenceLayer { local_addr: "0.0.0.0", local_port: 4556, refuse_existing_bundles: false, transfer_mru: 134217728, tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5e8e661358e0, tail_position: 0 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 1, rx_fields: "..." } } } })
+relay-1  |  2026-12-12T09:23:24.309Z DEBUG dtn7::dtnd::janitor > running janitor
+relay-1  |  2026-12-12T09:23:24.310Z DEBUG dtn7::routing::static_routing > Adding static route: #1: route from ** to dtn://earth/* via dtn://earth/
+relay-1  |  2026-12-12T09:23:24.310Z DEBUG dtn7::routing::static_routing > Adding static route: #2: route from ** to dtn://moon/* via dtn://moon/
+relay-1  |  2026-12-12T09:23:25.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:26.309Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:27.309Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:28.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:29.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:30.309Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:31.309Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:32.309Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:33.309Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:34.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:35.309Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:36.309Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:37.309Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:38.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:39.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:40.309Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:41.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:42.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:43.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:43.576Z INFO  dtn7::cla::tcp                > Incoming connection from: 172.30.71.2:45884
+relay-1  |  2026-12-12T09:23:43.576Z DEBUG dtn7::cla::tcp                > Exchanging contact header, 172.30.71.2:45884
+relay-1  |  2026-12-12T09:23:43.576Z DEBUG dtn7::cla::tcp                > Negotiating session parameters, 172.30.71.2:45884
+relay-1  |  2026-12-12T09:23:43.576Z DEBUG dtn7::cla::tcp                > Received session parameters
+relay-1  |  2026-12-12T09:23:43.576Z INFO  dtn7::cla::tcp                > Started TCP session for dtn://earth/ @ 172.30.71.2:45884 | refuse existing bundles: false
+relay-1  |  2026-12-12T09:23:43.618Z DEBUG dtn7::cla::tcp::net           > Reading xfer segment with len 177
+relay-1  |  2026-12-12T09:23:43.618Z DEBUG dtn7::cla::tcp                > Received XferSeg: TID=1 LEN=177 FLAGS=XferSegmentFlags(END | START)
+relay-1  |  2026-12-12T09:23:43.618Z INFO  dtn7::core::processing        > Received new bundle: dtn://earth/lab-850382623572-0
+relay-1  |  2026-12-12T09:23:43.619Z DEBUG dtn7::core::store::sled       > Bundle dtn://earth/lab-850382623572-0 already in store, updating it!
+relay-1  |  2026-12-12T09:23:43.619Z INFO  dtn7::core::processing        > Dispatching bundle: dtn://earth/lab-850382623572-0
+relay-1  |  2026-12-12T09:23:43.619Z DEBUG dtn7::routing::static_routing > Received notification: IncomingBundle(Bundle { primary: PrimaryBlock { version: 7, bundle_control_flags: 4, crc: Crc32([230, 181, 224, 81]), destination: Dtn(1, DtnAddress("//moon/lab")), source: Dtn(1, DtnAddress("//earth/lab")), report_to: Dtn(1, DtnAddress("//earth/lab")), creation_timestamp: CreationTimestamp(850382623572, 0), lifetime: 20s, fragmentation_offset: 0, total_data_length: 0 }, canonicals: [CanonicalBlock { block_type: 6, block_number: 2, block_control_flags: 0, crc: CrcNo, data: PreviousNode(Dtn(1, DtnAddress("//earth/"))) }, CanonicalBlock { block_type: 1, block_number: 1, block_control_flags: 0, crc: Crc32([58, 122, 47, 194]), data: Data([123, 34, 116, 121, 112, 101, 34, 58, 32, 34, 112, 114, 111, 98, 101, 34, 44, 32, 34, 114, 117, 110, 95, 105, 100, 34, 58, 32, 34, 101, 120, 112, 105, 114, 121, 45, 114, 52, 34, 44, 32, 34, 116, 101, 115, 116, 34, 58, 32, 34, 84, 51, 34, 44, 32, 34, 100, 105, 114, 101, 99, 116, 105, 111, 110, 34, 58, 32, 34, 101, 97, 114, 116, 104, 45, 62, 109, 111, 111, 110, 34, 125]) }] })
+relay-1  |  2026-12-12T09:23:43.619Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:23:43.619Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382623572-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5e8e661358e0, tail_position: 0 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:23:43.619Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382623572-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5e8e661358e0, tail_position: 0 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:23:43.619Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382623572-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:23:43.619Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382623572-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:23:43.619Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:43.619Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:43.619Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:44.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:44.308Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382623572-0 is already being forwarded
+relay-1  |  2026-12-12T09:23:45.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:45.308Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382623572-0 is already being forwarded
+relay-1  |  2026-12-12T09:23:46.309Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:46.309Z DEBUG dtn7::core::processing        > Bundle dtn://earth/lab-850382623572-0 is already being forwarded
+relay-1  |  2026-12-12T09:23:46.620Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:46.620Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382623572-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.000787317s
+relay-1  |  2026-12-12T09:23:46.620Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382623572-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:23:46.620Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:23:46.620Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382623572-0
+relay-1  |  2026-12-12T09:23:46.620Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382623572-0", "moon")
+relay-1  |  2026-12-12T09:23:46.620Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382623572-0 on CLA moon
+relay-1  |  2026-12-12T09:23:47.309Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:47.309Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:23:47.309Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382623572-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5e8e661358e0, tail_position: 1 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:23:47.309Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382623572-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5e8e661358e0, tail_position: 1 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:23:47.309Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382623572-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:23:47.309Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382623572-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:23:47.309Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:47.309Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:47.309Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:50.310Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:50.310Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382623572-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.001316557s
+relay-1  |  2026-12-12T09:23:50.310Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382623572-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:23:50.310Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:23:50.310Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382623572-0
+relay-1  |  2026-12-12T09:23:50.310Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:50.310Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382623572-0", "moon")
+relay-1  |  2026-12-12T09:23:50.310Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382623572-0 on CLA moon
+relay-1  |  2026-12-12T09:23:50.310Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:23:50.310Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382623572-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5e8e661358e0, tail_position: 2 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:23:50.310Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382623572-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5e8e661358e0, tail_position: 2 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:23:50.310Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382623572-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:23:50.310Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382623572-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:23:50.310Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:50.310Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:50.310Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:53.312Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:53.312Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382623572-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.001426769s
+relay-1  |  2026-12-12T09:23:53.312Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382623572-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:23:53.312Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:23:53.312Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382623572-0
+relay-1  |  2026-12-12T09:23:53.312Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:53.312Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382623572-0", "moon")
+relay-1  |  2026-12-12T09:23:53.312Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382623572-0 on CLA moon
+relay-1  |  2026-12-12T09:23:53.312Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:23:53.312Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382623572-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5e8e661358e0, tail_position: 3 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:23:53.312Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382623572-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5e8e661358e0, tail_position: 3 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:23:53.312Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382623572-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:23:53.312Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382623572-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:23:53.312Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:53.312Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:53.312Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:56.314Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:56.314Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382623572-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.002427429s
+relay-1  |  2026-12-12T09:23:56.314Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382623572-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:23:56.314Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:23:56.314Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382623572-0
+relay-1  |  2026-12-12T09:23:56.314Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:56.314Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382623572-0", "moon")
+relay-1  |  2026-12-12T09:23:56.314Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382623572-0 on CLA moon
+relay-1  |  2026-12-12T09:23:56.314Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:23:56.314Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382623572-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5e8e661358e0, tail_position: 4 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:23:56.314Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382623572-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5e8e661358e0, tail_position: 4 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:23:56.314Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382623572-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:23:56.314Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382623572-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:23:56.315Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:56.315Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:56.315Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:59.315Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:59.315Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382623572-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.000855067s
+relay-1  |  2026-12-12T09:23:59.315Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382623572-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:23:59.315Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:23:59.315Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382623572-0
+relay-1  |  2026-12-12T09:23:59.315Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:23:59.315Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382623572-0", "moon")
+relay-1  |  2026-12-12T09:23:59.315Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382623572-0 on CLA moon
+relay-1  |  2026-12-12T09:23:59.315Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:23:59.315Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382623572-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5e8e661358e0, tail_position: 5 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:23:59.315Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382623572-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5e8e661358e0, tail_position: 5 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:23:59.315Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382623572-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:23:59.315Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382623572-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:23:59.315Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:59.315Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:23:59.315Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:24:02.317Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:24:02.317Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382623572-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.001410439s
+relay-1  |  2026-12-12T09:24:02.317Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382623572-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:24:02.317Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:24:02.317Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382623572-0
+relay-1  |  2026-12-12T09:24:02.317Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:02.317Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382623572-0", "moon")
+relay-1  |  2026-12-12T09:24:02.317Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382623572-0 on CLA moon
+relay-1  |  2026-12-12T09:24:02.317Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+relay-1  |  2026-12-12T09:24:02.317Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382623572-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5e8e661358e0, tail_position: 6 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:24:02.317Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/lab-850382623572-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x5e8e661358e0, tail_position: 6 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+relay-1  |  2026-12-12T09:24:02.317Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/lab-850382623572-0 dtn://earth/ dtn://relay/
+relay-1  |  2026-12-12T09:24:02.317Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/lab-850382623572-0 172.30.72.3:4556 tcp
+relay-1  |  2026-12-12T09:24:02.317Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:24:02.317Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+relay-1  |  2026-12-12T09:24:02.317Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:24:05.318Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Timeout connecting to 172.30.72.3:4556
+relay-1  |  2026-12-12T09:24:05.319Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/lab-850382623572-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 3.00126891s
+relay-1  |  2026-12-12T09:24:05.319Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/lab-850382623572-0: CLA tcp failed to send bundle
+relay-1  |  2026-12-12T09:24:05.319Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+relay-1  |  2026-12-12T09:24:05.319Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/lab-850382623572-0
+relay-1  |  2026-12-12T09:24:05.319Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:05.319Z DEBUG dtn7                          > Bundle dtn://earth/lab-850382623572-0 is too old, deleting it
+relay-1  |  2026-12-12T09:24:05.319Z INFO  dtn7                          > Removing bundle dtn://earth/lab-850382623572-0
+relay-1  |  2026-12-12T09:24:05.319Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/lab-850382623572-0", "moon")
+relay-1  |  2026-12-12T09:24:05.319Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/lab-850382623572-0 on CLA moon
+relay-1  |  2026-12-12T09:24:05.323Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:05.323Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:05.323Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:05.323Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:05.323Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:05.323Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:05.323Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:05.323Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:05.323Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:05.323Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:05.323Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:05.323Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:06.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:07.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:08.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:09.309Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:10.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:11.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:12.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:13.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:13.620Z ERROR dtn7::cla::tcp                > error while sending session terminate: Broken pipe (os error 32)
+relay-1  |  2026-12-12T09:24:13.620Z INFO  dtn7::cla::tcp                > Session terminated for dtn://earth/ (172.30.71.2:45884)
+relay-1  |  2026-12-12T09:24:14.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:15.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:16.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:17.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:18.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:19.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:20.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:21.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:22.308Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:23.309Z DEBUG dtn7::dtnd::janitor           > running janitor
+relay-1  |  2026-12-12T09:24:24.308Z DEBUG dtn7::dtnd::janitor           > running janitor

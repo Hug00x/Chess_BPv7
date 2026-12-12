@@ -1,0 +1,9 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+Dockerfile text eol=lf
+*.pcap binary
+*.cbor binary
+

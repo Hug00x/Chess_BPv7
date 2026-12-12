@@ -1,0 +1,42 @@
+[
+  {
+    "method": "websocket",
+    "passed": true,
+    "sent": {
+      "bundle_id": "dtn://earth/apicheck-850382670687-0",
+      "payload_bytes": 64,
+      "response": "200 Sent bundle dtn://earth/apicheck-850382670687-0 with 64 bytes"
+    },
+    "received": {
+      "bid": "dtn://earth/apicheck-850382670687-0",
+      "src": "dtn://earth/apicheck",
+      "dst": "dtn://moon/apicheck",
+      "cts": [
+        850382670687,
+        0
+      ],
+      "lifetime": 300000,
+      "data": "eyJ0eXBlIjogImFwaV9wcm9iZSIsICJydW5faWQiOiAiYXBpLXIxIiwgIm1ldGhvZCI6ICJ3ZWJzb2NrZXQifQ==",
+      "payload": "{\"type\": \"api_probe\", \"run_id\": \"api-r1\", \"method\": \"websocket\"}"
+    }
+  },
+  {
+    "method": "http",
+    "passed": true,
+    "sent": {
+      "response": "Sent ADU in bundle dtn://moon/-850382671056-0 with 59 bytes"
+    },
+    "received": {
+      "bid": "dtn://moon/-850382671056-0",
+      "src": "dtn://moon/",
+      "dst": "dtn://earth/apicheck",
+      "cts": [
+        850382671056,
+        0
+      ],
+      "lifetime": 60000,
+      "data": "eyJ0eXBlIjogImFwaV9wcm9iZSIsICJydW5faWQiOiAiYXBpLXIxIiwgIm1ldGhvZCI6ICJodHRwIn0=",
+      "payload": "{\"type\": \"api_probe\", \"run_id\": \"api-r1\", \"method\": \"http\"}"
+    }
+  }
+]
