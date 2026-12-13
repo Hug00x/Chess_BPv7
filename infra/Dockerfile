@@ -10,7 +10,9 @@ RUN sed -i '/    "examples"/d' Cargo.toml
 COPY dtn7.Cargo.lock ./Cargo.lock
 COPY patches /patches
 RUN patch -p1 < /patches/finalize-crc.patch
-RUN cargo build --locked --release --jobs 2 --no-default-features --features store_sled -p dtn7 \
+# Por omissão 2 jobs (portáteis modestos); em máquinas maiores: --build-arg CARGO_BUILD_JOBS=8.
+ARG CARGO_BUILD_JOBS=2
+RUN cargo build --locked --release --jobs ${CARGO_BUILD_JOBS} --no-default-features --features store_sled -p dtn7 \
     --bin dtnd --bin dtnsend --bin dtnrecv --bin dtnquery
 
 FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e

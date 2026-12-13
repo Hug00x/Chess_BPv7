@@ -1,0 +1,586 @@
+ 2026-12-13T00:02:17.558Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:18.180Z INFO  dtn7::cla::tcp                > Incoming connection from: 172.30.71.2:58128
+ 2026-12-13T00:02:18.180Z DEBUG dtn7::cla::tcp                > Exchanging contact header, 172.30.71.2:58128
+ 2026-12-13T00:02:18.180Z DEBUG dtn7::cla::tcp                > Negotiating session parameters, 172.30.71.2:58128
+ 2026-12-13T00:02:18.180Z DEBUG dtn7::cla::tcp                > Received session parameters
+ 2026-12-13T00:02:18.180Z INFO  dtn7::cla::tcp                > Started TCP session for dtn://earth/ @ 172.30.71.2:58128 | refuse existing bundles: false
+ 2026-12-13T00:02:18.220Z DEBUG dtn7::cla::tcp::net           > Reading xfer segment with len 339
+ 2026-12-13T00:02:18.220Z DEBUG dtn7::cla::tcp                > Received XferSeg: TID=1 LEN=339 FLAGS=XferSegmentFlags(END | START)
+ 2026-12-13T00:02:18.222Z INFO  dtn7::core::processing        > Received new bundle: dtn://earth/chess-850435338176-0
+ 2026-12-13T00:02:18.222Z DEBUG dtn7::core::store::sled       > Bundle dtn://earth/chess-850435338176-0 already in store, updating it!
+ 2026-12-13T00:02:18.222Z INFO  dtn7::core::processing        > Dispatching bundle: dtn://earth/chess-850435338176-0
+ 2026-12-13T00:02:18.222Z DEBUG dtn7::routing::static_routing > Received notification: IncomingBundle(Bundle { primary: PrimaryBlock { version: 7, bundle_control_flags: 4, crc: Crc32([157, 249, 145, 210]), destination: Dtn(1, DtnAddress("//moon/chess")), source: Dtn(1, DtnAddress("//earth/chess")), report_to: Dtn(1, DtnAddress("//earth/chess")), creation_timestamp: CreationTimestamp(850435338176, 0), lifetime: 300s, fragmentation_offset: 0, total_data_length: 0 }, canonicals: [CanonicalBlock { block_type: 6, block_number: 2, block_control_flags: 0, crc: CrcNo, data: PreviousNode(Dtn(1, DtnAddress("//earth/"))) }, CanonicalBlock { block_type: 1, block_number: 1, block_control_flags: 0, crc: Crc32([116, 208, 28, 36]), data: Data([123, 34, 98, 108, 97, 99, 107, 95, 101, 105, 100, 34, 58, 34, 100, 116, 110, 58, 47, 47, 109, 111, 111, 110, 47, 99, 104, 101, 115, 115, 34, 44, 34, 99, 114, 101, 97, 116, 101, 100, 95, 109, 115, 34, 58, 49, 55, 57, 55, 49, 50, 48, 49, 51, 56, 49, 55, 49, 44, 34, 103, 97, 109, 101, 95, 105, 100, 34, 58, 34, 103, 45, 50, 48, 50, 54, 49, 50, 49, 51, 84, 48, 48, 48, 50, 49, 56, 45, 52, 101, 99, 97, 34, 44, 34, 105, 110, 105, 116, 105, 97, 108, 95, 102, 101, 110, 34, 58, 34, 114, 110, 98, 113, 107, 98, 110, 114, 47, 112, 112, 112, 112, 112, 112, 112, 112, 47, 56, 47, 56, 47, 56, 47, 56, 47, 80, 80, 80, 80, 80, 80, 80, 80, 47, 82, 78, 66, 81, 75, 66, 78, 82, 32, 119, 32, 75, 81, 107, 113, 32, 45, 32, 48, 32, 49, 34, 44, 34, 115, 99, 104, 101, 109, 97, 95, 118, 101, 114, 115, 105, 111, 110, 34, 58, 49, 44, 34, 116, 121, 112, 101, 34, 58, 34, 110, 101, 119, 95, 103, 97, 109, 101, 34, 44, 34, 119, 104, 105, 116, 101, 95, 101, 105, 100, 34, 58, 34, 100, 116, 110, 58, 47, 47, 101, 97, 114, 116, 104, 47, 99, 104, 101, 115, 115, 34, 125]) }] })
+ 2026-12-13T00:02:18.222Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:18.222Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338176-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 271 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:18.222Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338176-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 271 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:18.222Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435338176-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:18.222Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435338176-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:18.222Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:18.222Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:18.222Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:18.222Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.72.3:4556
+ 2026-12-13T00:02:18.222Z DEBUG dtn7::cla::tcp                > Exchanging contact header, 172.30.72.3:4556
+ 2026-12-13T00:02:18.223Z DEBUG dtn7::cla::tcp                > Negotiating session parameters, 172.30.72.3:4556
+ 2026-12-13T00:02:18.223Z DEBUG dtn7::cla::tcp                > Received session parameters
+ 2026-12-13T00:02:18.223Z INFO  dtn7::cla::tcp                > Started TCP session for dtn://moon/ @ 172.30.72.3:4556 | refuse existing bundles: false
+ 2026-12-13T00:02:18.223Z INFO  dtn7::cla::tcp                > Transmission time: 8.031µs for 1 bundles in 339 bytes to 172.30.72.3:4556
+ 2026-12-13T00:02:18.264Z INFO  dtn7::core::processing        > Bundle send success: id=dtn://earth/chess-850435338176-0 dest=172.30.72.3:4556 cla=tcp in 42.090848ms
+ 2026-12-13T00:02:18.264Z INFO  dtn7                          > Removing bundle dtn://earth/chess-850435338176-0
+ 2026-12-13T00:02:18.264Z DEBUG dtn7::routing::static_routing > Received notification: SendingSucceeded("dtn://earth/chess-850435338176-0", "moon")
+ 2026-12-13T00:02:18.264Z DEBUG dtn7::routing::static_routing > Sending succeeded for bundle dtn://earth/chess-850435338176-0 on CLA moon
+ 2026-12-13T00:02:18.277Z INFO  dtn7::cla::tcp                > Incoming connection from: 172.30.72.3:32826
+ 2026-12-13T00:02:18.277Z DEBUG dtn7::cla::tcp                > Exchanging contact header, 172.30.72.3:32826
+ 2026-12-13T00:02:18.277Z DEBUG dtn7::cla::tcp                > Negotiating session parameters, 172.30.72.3:32826
+ 2026-12-13T00:02:18.277Z DEBUG dtn7::cla::tcp                > Received session parameters
+ 2026-12-13T00:02:18.277Z INFO  dtn7::cla::tcp                > Started TCP session for dtn://moon/ @ 172.30.72.3:32826 | refuse existing bundles: false
+ 2026-12-13T00:02:18.277Z DEBUG dtn7::cla::tcp::net           > Reading xfer segment with len 286
+ 2026-12-13T00:02:18.278Z DEBUG dtn7::cla::tcp                > Received XferSeg: TID=1 LEN=286 FLAGS=XferSegmentFlags(END | START)
+ 2026-12-13T00:02:18.280Z INFO  dtn7::core::processing        > Received new bundle: dtn://moon/chess-850435338270-0
+ 2026-12-13T00:02:18.280Z DEBUG dtn7::core::store::sled       > Bundle dtn://moon/chess-850435338270-0 already in store, updating it!
+ 2026-12-13T00:02:18.280Z INFO  dtn7::core::processing        > Dispatching bundle: dtn://moon/chess-850435338270-0
+ 2026-12-13T00:02:18.280Z DEBUG dtn7::routing::static_routing > Received notification: IncomingBundle(Bundle { primary: PrimaryBlock { version: 7, bundle_control_flags: 4, crc: Crc32([152, 230, 194, 47]), destination: Dtn(1, DtnAddress("//earth/chess")), source: Dtn(1, DtnAddress("//moon/chess")), report_to: Dtn(1, DtnAddress("//moon/chess")), creation_timestamp: CreationTimestamp(850435338270, 0), lifetime: 300s, fragmentation_offset: 0, total_data_length: 0 }, canonicals: [CanonicalBlock { block_type: 6, block_number: 2, block_control_flags: 0, crc: CrcNo, data: PreviousNode(Dtn(1, DtnAddress("//moon/"))) }, CanonicalBlock { block_type: 1, block_number: 1, block_control_flags: 0, crc: Crc32([78, 75, 139, 167]), data: Data([123, 34, 102, 101, 110, 95, 97, 112, 112, 108, 105, 101, 100, 34, 58, 34, 114, 110, 98, 113, 107, 98, 110, 114, 47, 112, 112, 112, 112, 112, 112, 112, 112, 47, 56, 47, 56, 47, 56, 47, 56, 47, 80, 80, 80, 80, 80, 80, 80, 80, 47, 82, 78, 66, 81, 75, 66, 78, 82, 32, 119, 32, 75, 81, 107, 113, 32, 45, 32, 48, 32, 49, 34, 44, 34, 103, 97, 109, 101, 95, 105, 100, 34, 58, 34, 103, 45, 50, 48, 50, 54, 49, 50, 49, 51, 84, 48, 48, 48, 50, 49, 56, 45, 52, 101, 99, 97, 34, 44, 34, 109, 111, 118, 101, 95, 105, 100, 34, 58, 110, 117, 108, 108, 44, 34, 115, 99, 104, 101, 109, 97, 95, 118, 101, 114, 115, 105, 111, 110, 34, 58, 49, 44, 34, 115, 101, 113, 34, 58, 48, 44, 34, 115, 117, 98, 106, 101, 99, 116, 34, 58, 34, 110, 101, 119, 95, 103, 97, 109, 101, 34, 44, 34, 116, 121, 112, 101, 34, 58, 34, 97, 99, 107, 34, 125]) }] })
+ 2026-12-13T00:02:18.280Z DEBUG dtn7::routing::static_routing > Found route: #1: route from ** to dtn://earth/* via dtn://earth/, looking for valid peer (dtn://earth/)
+ 2026-12-13T00:02:18.280Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://moon/chess-850435338270-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 272 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.2:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//earth/")) }]
+ 2026-12-13T00:02:18.281Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://moon/chess-850435338270-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 272 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.2:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//earth/")) }]
+ 2026-12-13T00:02:18.281Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://moon/chess-850435338270-0 dtn://moon/ dtn://relay/
+ 2026-12-13T00:02:18.281Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://moon/chess-850435338270-0 172.30.71.2:4556 tcp
+ 2026-12-13T00:02:18.281Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.71.2:4556
+ 2026-12-13T00:02:18.281Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.71.2:4556
+ 2026-12-13T00:02:18.281Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.71.2:4556
+ 2026-12-13T00:02:18.281Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.71.2:4556
+ 2026-12-13T00:02:18.281Z DEBUG dtn7::cla::tcp                > Exchanging contact header, 172.30.71.2:4556
+ 2026-12-13T00:02:18.281Z DEBUG dtn7::cla::tcp                > Negotiating session parameters, 172.30.71.2:4556
+ 2026-12-13T00:02:18.281Z DEBUG dtn7::cla::tcp                > Received session parameters
+ 2026-12-13T00:02:18.281Z INFO  dtn7::cla::tcp                > Started TCP session for dtn://earth/ @ 172.30.71.2:4556 | refuse existing bundles: false
+ 2026-12-13T00:02:18.281Z INFO  dtn7::cla::tcp                > Transmission time: 7.124µs for 1 bundles in 287 bytes to 172.30.71.2:4556
+ 2026-12-13T00:02:18.322Z INFO  dtn7::core::processing        > Bundle send success: id=dtn://moon/chess-850435338270-0 dest=172.30.71.2:4556 cla=tcp in 41.729419ms
+ 2026-12-13T00:02:18.322Z INFO  dtn7                          > Removing bundle dtn://moon/chess-850435338270-0
+ 2026-12-13T00:02:18.322Z DEBUG dtn7::routing::static_routing > Received notification: SendingSucceeded("dtn://moon/chess-850435338270-0", "earth")
+ 2026-12-13T00:02:18.322Z DEBUG dtn7::routing::static_routing > Sending succeeded for bundle dtn://moon/chess-850435338270-0 on CLA earth
+
+thread 'tokio-runtime-worker' (9) panicked at core/dtn7/src/core/store/sled.rs:140:41:
+called `Option::unwrap()` on a `None` value
+ 2026-12-13T00:02:18.557Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:18.697Z DEBUG dtn7::cla::tcp::net           > Reading xfer segment with len 394
+ 2026-12-13T00:02:18.697Z DEBUG dtn7::cla::tcp                > Received XferSeg: TID=2 LEN=394 FLAGS=XferSegmentFlags(END | START)
+ 2026-12-13T00:02:18.699Z INFO  dtn7::core::processing        > Received new bundle: dtn://earth/chess-850435338696-0
+ 2026-12-13T00:02:18.699Z DEBUG dtn7::core::store::sled       > Bundle dtn://earth/chess-850435338696-0 already in store, updating it!
+ 2026-12-13T00:02:18.699Z INFO  dtn7::core::processing        > Dispatching bundle: dtn://earth/chess-850435338696-0
+ 2026-12-13T00:02:18.699Z DEBUG dtn7::routing::static_routing > Received notification: IncomingBundle(Bundle { primary: PrimaryBlock { version: 7, bundle_control_flags: 4, crc: Crc32([49, 29, 127, 103]), destination: Dtn(1, DtnAddress("//moon/chess")), source: Dtn(1, DtnAddress("//earth/chess")), report_to: Dtn(1, DtnAddress("//earth/chess")), creation_timestamp: CreationTimestamp(850435338696, 0), lifetime: 300s, fragmentation_offset: 0, total_data_length: 0 }, canonicals: [CanonicalBlock { block_type: 6, block_number: 2, block_control_flags: 0, crc: CrcNo, data: PreviousNode(Dtn(1, DtnAddress("//earth/"))) }, CanonicalBlock { block_type: 1, block_number: 1, block_control_flags: 0, crc: Crc32([179, 133, 51, 56]), data: Data([123, 34, 102, 101, 110, 95, 97, 102, 116, 101, 114, 34, 58, 34, 114, 110, 98, 113, 107, 98, 110, 114, 47, 112, 112, 112, 112, 112, 112, 112, 112, 47, 56, 47, 56, 47, 52, 80, 51, 47, 56, 47, 80, 80, 80, 80, 49, 80, 80, 80, 47, 82, 78, 66, 81, 75, 66, 78, 82, 32, 98, 32, 75, 81, 107, 113, 32, 45, 32, 48, 32, 49, 34, 44, 34, 102, 101, 110, 95, 98, 101, 102, 111, 114, 101, 34, 58, 34, 114, 110, 98, 113, 107, 98, 110, 114, 47, 112, 112, 112, 112, 112, 112, 112, 112, 47, 56, 47, 56, 47, 56, 47, 56, 47, 80, 80, 80, 80, 80, 80, 80, 80, 47, 82, 78, 66, 81, 75, 66, 78, 82, 32, 119, 32, 75, 81, 107, 113, 32, 45, 32, 48, 32, 49, 34, 44, 34, 103, 97, 109, 101, 95, 105, 100, 34, 58, 34, 103, 45, 50, 48, 50, 54, 49, 50, 49, 51, 84, 48, 48, 48, 50, 49, 56, 45, 52, 101, 99, 97, 34, 44, 34, 109, 111, 118, 101, 34, 58, 34, 101, 50, 101, 52, 34, 44, 34, 109, 111, 118, 101, 95, 105, 100, 34, 58, 34, 103, 45, 50, 48, 50, 54, 49, 50, 49, 51, 84, 48, 48, 48, 50, 49, 56, 45, 52, 101, 99, 97, 58, 49, 34, 44, 34, 112, 108, 97, 121, 101, 114, 34, 58, 34, 119, 104, 105, 116, 101, 34, 44, 34, 115, 99, 104, 101, 109, 97, 95, 118, 101, 114, 115, 105, 111, 110, 34, 58, 49, 44, 34, 115, 101, 113, 34, 58, 49, 44, 34, 116, 121, 112, 101, 34, 58, 34, 109, 111, 118, 101, 34, 125]) }] })
+ 2026-12-13T00:02:18.699Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:18.700Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 273 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:18.700Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 273 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:18.700Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435338696-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:18.700Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435338696-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:18.700Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:18.700Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:18.700Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:18.700Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.72.3:4556
+ 2026-12-13T00:02:18.700Z INFO  dtn7::cla::tcp                > Transmission time: 90.514µs for 1 bundles in 394 bytes to 172.30.72.3:4556
+ 2026-12-13T00:02:18.700Z ERROR dtn7::cla::tcp                > Failed parsing package: ReadError(Os { code: 104, kind: ConnectionReset, message: "Connection reset by peer" })
+ 2026-12-13T00:02:18.700Z INFO  dtn7::cla::tcp                > Session terminated for dtn://moon/ (172.30.72.3:4556)
+ 2026-12-13T00:02:18.700Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435338696-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 236.133µs
+ 2026-12-13T00:02:18.700Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435338696-0: channel closed
+ 2026-12-13T00:02:18.700Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:18.700Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435338696-0
+ 2026-12-13T00:02:18.700Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435338696-0", "moon")
+ 2026-12-13T00:02:18.700Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435338696-0 on CLA moon
+ 2026-12-13T00:02:19.558Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:19.558Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:19.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 274 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:19.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 274 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:19.558Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435338696-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:19.558Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435338696-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:19.558Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:19.558Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:19.558Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:19.558Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Couldn't connect to 172.30.72.3:4556
+ 2026-12-13T00:02:19.558Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435338696-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 172.788µs
+ 2026-12-13T00:02:19.558Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435338696-0: CLA tcp failed to send bundle
+ 2026-12-13T00:02:19.558Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:19.558Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435338696-0
+ 2026-12-13T00:02:19.558Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435338696-0", "moon")
+ 2026-12-13T00:02:19.558Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435338696-0 on CLA moon
+ 2026-12-13T00:02:20.557Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:20.558Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:20.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 275 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:20.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 275 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:20.558Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435338696-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:20.558Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435338696-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:20.558Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:20.558Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:20.558Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:20.558Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Couldn't connect to 172.30.72.3:4556
+ 2026-12-13T00:02:20.558Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435338696-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 180.47µs
+ 2026-12-13T00:02:20.558Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435338696-0: CLA tcp failed to send bundle
+ 2026-12-13T00:02:20.558Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:20.558Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435338696-0
+ 2026-12-13T00:02:20.558Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435338696-0", "moon")
+ 2026-12-13T00:02:20.558Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435338696-0 on CLA moon
+ 2026-12-13T00:02:21.557Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:21.558Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:21.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 276 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:21.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 276 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:21.558Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435338696-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:21.558Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435338696-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:21.558Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:21.558Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:21.558Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:21.558Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Couldn't connect to 172.30.72.3:4556
+ 2026-12-13T00:02:21.558Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435338696-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 208.337µs
+ 2026-12-13T00:02:21.558Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435338696-0: CLA tcp failed to send bundle
+ 2026-12-13T00:02:21.558Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:21.558Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435338696-0
+ 2026-12-13T00:02:21.558Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435338696-0", "moon")
+ 2026-12-13T00:02:21.558Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435338696-0 on CLA moon
+ 2026-12-13T00:02:22.557Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:22.558Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:22.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 277 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:22.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 277 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:22.558Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435338696-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:22.558Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435338696-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:22.558Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:22.558Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:22.558Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:22.558Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Couldn't connect to 172.30.72.3:4556
+ 2026-12-13T00:02:22.558Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435338696-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 325.81µs
+ 2026-12-13T00:02:22.558Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435338696-0: CLA tcp failed to send bundle
+ 2026-12-13T00:02:22.558Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:22.558Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435338696-0
+ 2026-12-13T00:02:22.558Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435338696-0", "moon")
+ 2026-12-13T00:02:22.558Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435338696-0 on CLA moon
+ 2026-12-13T00:02:23.557Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:23.558Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:23.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 278 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:23.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 278 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:23.558Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435338696-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:23.558Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435338696-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:23.558Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:23.558Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:23.558Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:23.558Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Couldn't connect to 172.30.72.3:4556
+ 2026-12-13T00:02:23.558Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435338696-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 182.286µs
+ 2026-12-13T00:02:23.558Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435338696-0: CLA tcp failed to send bundle
+ 2026-12-13T00:02:23.558Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:23.558Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435338696-0
+ 2026-12-13T00:02:23.558Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435338696-0", "moon")
+ 2026-12-13T00:02:23.558Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435338696-0 on CLA moon
+ 2026-12-13T00:02:24.557Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:24.558Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:24.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 279 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:24.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 279 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:24.558Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435338696-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:24.558Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435338696-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:24.558Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:24.558Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:24.558Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:24.558Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Couldn't connect to 172.30.72.3:4556
+ 2026-12-13T00:02:24.558Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435338696-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 182.286µs
+ 2026-12-13T00:02:24.558Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435338696-0: CLA tcp failed to send bundle
+ 2026-12-13T00:02:24.558Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:24.558Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435338696-0
+ 2026-12-13T00:02:24.558Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435338696-0", "moon")
+ 2026-12-13T00:02:24.558Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435338696-0 on CLA moon
+ 2026-12-13T00:02:25.557Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:25.558Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:25.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 280 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:25.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 280 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:25.558Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435338696-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:25.558Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435338696-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:25.558Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:25.558Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:25.558Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:25.558Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Couldn't connect to 172.30.72.3:4556
+ 2026-12-13T00:02:25.558Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435338696-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 218.115µs
+ 2026-12-13T00:02:25.558Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435338696-0: CLA tcp failed to send bundle
+ 2026-12-13T00:02:25.558Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:25.558Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435338696-0
+ 2026-12-13T00:02:25.558Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435338696-0", "moon")
+ 2026-12-13T00:02:25.558Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435338696-0 on CLA moon
+ 2026-12-13T00:02:26.557Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:26.558Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:26.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 281 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:26.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 281 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:26.558Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435338696-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:26.558Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435338696-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:26.558Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:26.558Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:26.558Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:26.558Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Couldn't connect to 172.30.72.3:4556
+ 2026-12-13T00:02:26.558Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435338696-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 174.603µs
+ 2026-12-13T00:02:26.558Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435338696-0: CLA tcp failed to send bundle
+ 2026-12-13T00:02:26.558Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:26.558Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435338696-0
+ 2026-12-13T00:02:26.558Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435338696-0", "moon")
+ 2026-12-13T00:02:26.558Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435338696-0 on CLA moon
+ 2026-12-13T00:02:27.557Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:27.558Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:27.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 282 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:27.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 282 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:27.558Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435338696-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:27.558Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435338696-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:27.558Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:27.558Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:27.558Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:27.558Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Couldn't connect to 172.30.72.3:4556
+ 2026-12-13T00:02:27.558Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435338696-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 189.34µs
+ 2026-12-13T00:02:27.558Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435338696-0: CLA tcp failed to send bundle
+ 2026-12-13T00:02:27.558Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:27.558Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435338696-0
+ 2026-12-13T00:02:27.558Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435338696-0", "moon")
+ 2026-12-13T00:02:27.558Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435338696-0 on CLA moon
+ 2026-12-13T00:02:28.557Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:28.558Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:28.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 283 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:28.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 283 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:28.558Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435338696-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:28.558Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435338696-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:28.558Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:28.558Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:28.558Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:28.558Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Couldn't connect to 172.30.72.3:4556
+ 2026-12-13T00:02:28.558Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435338696-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 232.153µs
+ 2026-12-13T00:02:28.558Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435338696-0: CLA tcp failed to send bundle
+ 2026-12-13T00:02:28.558Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:28.558Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435338696-0
+ 2026-12-13T00:02:28.558Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435338696-0", "moon")
+ 2026-12-13T00:02:28.558Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435338696-0 on CLA moon
+ 2026-12-13T00:02:29.558Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:29.558Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:29.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 284 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:29.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435338696-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 284 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:29.558Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435338696-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:29.558Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435338696-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:29.558Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:29.558Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:29.558Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:29.559Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.72.3:4556
+ 2026-12-13T00:02:29.559Z DEBUG dtn7::cla::tcp                > Exchanging contact header, 172.30.72.3:4556
+ 2026-12-13T00:02:29.559Z DEBUG dtn7::cla::tcp                > Negotiating session parameters, 172.30.72.3:4556
+ 2026-12-13T00:02:29.559Z DEBUG dtn7::cla::tcp                > Received session parameters
+ 2026-12-13T00:02:29.559Z INFO  dtn7::cla::tcp                > Started TCP session for dtn://moon/ @ 172.30.72.3:4556 | refuse existing bundles: false
+ 2026-12-13T00:02:29.559Z INFO  dtn7::cla::tcp                > Transmission time: 6.704µs for 1 bundles in 394 bytes to 172.30.72.3:4556
+ 2026-12-13T00:02:29.600Z INFO  dtn7::core::processing        > Bundle send success: id=dtn://earth/chess-850435338696-0 dest=172.30.72.3:4556 cla=tcp in 41.844587ms
+ 2026-12-13T00:02:29.600Z INFO  dtn7                          > Removing bundle dtn://earth/chess-850435338696-0
+ 2026-12-13T00:02:29.600Z DEBUG dtn7::routing::static_routing > Received notification: SendingSucceeded("dtn://earth/chess-850435338696-0", "moon")
+ 2026-12-13T00:02:29.600Z DEBUG dtn7::routing::static_routing > Sending succeeded for bundle dtn://earth/chess-850435338696-0 on CLA moon
+ 2026-12-13T00:02:29.608Z DEBUG dtn7::cla::tcp::net           > Reading xfer segment with len 306
+ 2026-12-13T00:02:29.608Z DEBUG dtn7::cla::tcp                > Received XferSeg: TID=2 LEN=306 FLAGS=XferSegmentFlags(END | START)
+ 2026-12-13T00:02:29.609Z INFO  dtn7::core::processing        > Received new bundle: dtn://moon/chess-850435349605-0
+ 2026-12-13T00:02:29.609Z DEBUG dtn7::core::store::sled       > Bundle dtn://moon/chess-850435349605-0 already in store, updating it!
+ 2026-12-13T00:02:29.609Z INFO  dtn7::core::processing        > Dispatching bundle: dtn://moon/chess-850435349605-0
+ 2026-12-13T00:02:29.609Z DEBUG dtn7::routing::static_routing > Received notification: IncomingBundle(Bundle { primary: PrimaryBlock { version: 7, bundle_control_flags: 4, crc: Crc32([88, 52, 144, 168]), destination: Dtn(1, DtnAddress("//earth/chess")), source: Dtn(1, DtnAddress("//moon/chess")), report_to: Dtn(1, DtnAddress("//moon/chess")), creation_timestamp: CreationTimestamp(850435349605, 0), lifetime: 300s, fragmentation_offset: 0, total_data_length: 0 }, canonicals: [CanonicalBlock { block_type: 6, block_number: 2, block_control_flags: 0, crc: CrcNo, data: PreviousNode(Dtn(1, DtnAddress("//moon/"))) }, CanonicalBlock { block_type: 1, block_number: 1, block_control_flags: 0, crc: Crc32([251, 51, 74, 98]), data: Data([123, 34, 102, 101, 110, 95, 97, 112, 112, 108, 105, 101, 100, 34, 58, 34, 114, 110, 98, 113, 107, 98, 110, 114, 47, 112, 112, 112, 112, 112, 112, 112, 112, 47, 56, 47, 56, 47, 52, 80, 51, 47, 56, 47, 80, 80, 80, 80, 49, 80, 80, 80, 47, 82, 78, 66, 81, 75, 66, 78, 82, 32, 98, 32, 75, 81, 107, 113, 32, 45, 32, 48, 32, 49, 34, 44, 34, 103, 97, 109, 101, 95, 105, 100, 34, 58, 34, 103, 45, 50, 48, 50, 54, 49, 50, 49, 51, 84, 48, 48, 48, 50, 49, 56, 45, 52, 101, 99, 97, 34, 44, 34, 109, 111, 118, 101, 95, 105, 100, 34, 58, 34, 103, 45, 50, 48, 50, 54, 49, 50, 49, 51, 84, 48, 48, 48, 50, 49, 56, 45, 52, 101, 99, 97, 58, 49, 34, 44, 34, 115, 99, 104, 101, 109, 97, 95, 118, 101, 114, 115, 105, 111, 110, 34, 58, 49, 44, 34, 115, 101, 113, 34, 58, 49, 44, 34, 115, 117, 98, 106, 101, 99, 116, 34, 58, 34, 109, 111, 118, 101, 34, 44, 34, 116, 121, 112, 101, 34, 58, 34, 97, 99, 107, 34, 125]) }] })
+ 2026-12-13T00:02:29.609Z DEBUG dtn7::routing::static_routing > Found route: #1: route from ** to dtn://earth/* via dtn://earth/, looking for valid peer (dtn://earth/)
+ 2026-12-13T00:02:29.609Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://moon/chess-850435349605-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 285 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.2:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//earth/")) }]
+ 2026-12-13T00:02:29.609Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://moon/chess-850435349605-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 285 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.2:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//earth/")) }]
+ 2026-12-13T00:02:29.609Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://moon/chess-850435349605-0 dtn://moon/ dtn://relay/
+ 2026-12-13T00:02:29.609Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://moon/chess-850435349605-0 172.30.71.2:4556 tcp
+ 2026-12-13T00:02:29.609Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.71.2:4556
+ 2026-12-13T00:02:29.609Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.71.2:4556
+ 2026-12-13T00:02:29.609Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.71.2:4556
+ 2026-12-13T00:02:29.609Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.71.2:4556
+ 2026-12-13T00:02:29.609Z INFO  dtn7::cla::tcp                > Transmission time: 56.99µs for 1 bundles in 307 bytes to 172.30.71.2:4556
+ 2026-12-13T00:02:29.609Z ERROR dtn7::cla::tcp                > Failed parsing package: ReadError(Os { code: 104, kind: ConnectionReset, message: "Connection reset by peer" })
+ 2026-12-13T00:02:29.609Z INFO  dtn7::cla::tcp                > Session terminated for dtn://earth/ (172.30.71.2:4556)
+ 2026-12-13T00:02:29.609Z INFO  dtn7::core::processing        > Sending bundle dtn://moon/chess-850435349605-0 via tcp to 172.30.71.2:4556 (dtn://earth/) failed after 150.858µs
+ 2026-12-13T00:02:29.609Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://moon/chess-850435349605-0: channel closed
+ 2026-12-13T00:02:29.609Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: earth
+ 2026-12-13T00:02:29.609Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://moon/chess-850435349605-0
+ 2026-12-13T00:02:29.609Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://moon/chess-850435349605-0", "earth")
+ 2026-12-13T00:02:29.609Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://moon/chess-850435349605-0 on CLA earth
+ 2026-12-13T00:02:30.558Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:30.558Z DEBUG dtn7::routing::static_routing > Found route: #1: route from ** to dtn://earth/* via dtn://earth/, looking for valid peer (dtn://earth/)
+ 2026-12-13T00:02:30.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://moon/chess-850435349605-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 286 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.2:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//earth/")) }]
+ 2026-12-13T00:02:30.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://moon/chess-850435349605-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 286 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.2:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//earth/")) }]
+ 2026-12-13T00:02:30.558Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://moon/chess-850435349605-0 dtn://moon/ dtn://relay/
+ 2026-12-13T00:02:30.558Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://moon/chess-850435349605-0 172.30.71.2:4556 tcp
+ 2026-12-13T00:02:30.558Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.71.2:4556
+ 2026-12-13T00:02:30.558Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.71.2:4556
+ 2026-12-13T00:02:30.558Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.71.2:4556
+ 2026-12-13T00:02:30.559Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.71.2:4556
+ 2026-12-13T00:02:30.559Z DEBUG dtn7::cla::tcp                > Exchanging contact header, 172.30.71.2:4556
+ 2026-12-13T00:02:30.559Z DEBUG dtn7::cla::tcp                > Negotiating session parameters, 172.30.71.2:4556
+ 2026-12-13T00:02:30.559Z DEBUG dtn7::cla::tcp                > Received session parameters
+ 2026-12-13T00:02:30.559Z INFO  dtn7::cla::tcp                > Started TCP session for dtn://earth/ @ 172.30.71.2:4556 | refuse existing bundles: false
+ 2026-12-13T00:02:30.559Z INFO  dtn7::cla::tcp                > Transmission time: 8.94µs for 1 bundles in 307 bytes to 172.30.71.2:4556
+ 2026-12-13T00:02:30.599Z INFO  dtn7::core::processing        > Bundle send success: id=dtn://moon/chess-850435349605-0 dest=172.30.71.2:4556 cla=tcp in 40.965493ms
+ 2026-12-13T00:02:30.599Z INFO  dtn7                          > Removing bundle dtn://moon/chess-850435349605-0
+ 2026-12-13T00:02:30.599Z DEBUG dtn7::routing::static_routing > Received notification: SendingSucceeded("dtn://moon/chess-850435349605-0", "earth")
+ 2026-12-13T00:02:30.599Z DEBUG dtn7::routing::static_routing > Sending succeeded for bundle dtn://moon/chess-850435349605-0 on CLA earth
+ 2026-12-13T00:02:31.557Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:32.293Z DEBUG dtn7::cla::tcp::net           > Reading xfer segment with len 339
+ 2026-12-13T00:02:32.293Z DEBUG dtn7::cla::tcp                > Received XferSeg: TID=3 LEN=339 FLAGS=XferSegmentFlags(END | START)
+ 2026-12-13T00:02:32.296Z INFO  dtn7::core::processing        > Received new bundle: dtn://earth/chess-850435352293-0
+ 2026-12-13T00:02:32.296Z DEBUG dtn7::core::store::sled       > Bundle dtn://earth/chess-850435352293-0 already in store, updating it!
+ 2026-12-13T00:02:32.296Z INFO  dtn7::core::processing        > Dispatching bundle: dtn://earth/chess-850435352293-0
+ 2026-12-13T00:02:32.296Z DEBUG dtn7::routing::static_routing > Received notification: IncomingBundle(Bundle { primary: PrimaryBlock { version: 7, bundle_control_flags: 4, crc: Crc32([252, 87, 183, 172]), destination: Dtn(1, DtnAddress("//moon/chess")), source: Dtn(1, DtnAddress("//earth/chess")), report_to: Dtn(1, DtnAddress("//earth/chess")), creation_timestamp: CreationTimestamp(850435352293, 0), lifetime: 300s, fragmentation_offset: 0, total_data_length: 0 }, canonicals: [CanonicalBlock { block_type: 6, block_number: 2, block_control_flags: 0, crc: CrcNo, data: PreviousNode(Dtn(1, DtnAddress("//earth/"))) }, CanonicalBlock { block_type: 1, block_number: 1, block_control_flags: 0, crc: Crc32([84, 142, 197, 75]), data: Data([123, 34, 98, 108, 97, 99, 107, 95, 101, 105, 100, 34, 58, 34, 100, 116, 110, 58, 47, 47, 109, 111, 111, 110, 47, 99, 104, 101, 115, 115, 34, 44, 34, 99, 114, 101, 97, 116, 101, 100, 95, 109, 115, 34, 58, 49, 55, 57, 55, 49, 50, 48, 49, 53, 50, 50, 56, 51, 44, 34, 103, 97, 109, 101, 95, 105, 100, 34, 58, 34, 103, 45, 50, 48, 50, 54, 49, 50, 49, 51, 84, 48, 48, 48, 50, 51, 50, 45, 99, 102, 99, 50, 34, 44, 34, 105, 110, 105, 116, 105, 97, 108, 95, 102, 101, 110, 34, 58, 34, 114, 110, 98, 113, 107, 98, 110, 114, 47, 112, 112, 112, 112, 112, 112, 112, 112, 47, 56, 47, 56, 47, 56, 47, 56, 47, 80, 80, 80, 80, 80, 80, 80, 80, 47, 82, 78, 66, 81, 75, 66, 78, 82, 32, 119, 32, 75, 81, 107, 113, 32, 45, 32, 48, 32, 49, 34, 44, 34, 115, 99, 104, 101, 109, 97, 95, 118, 101, 114, 115, 105, 111, 110, 34, 58, 49, 44, 34, 116, 121, 112, 101, 34, 58, 34, 110, 101, 119, 95, 103, 97, 109, 101, 34, 44, 34, 119, 104, 105, 116, 101, 95, 101, 105, 100, 34, 58, 34, 100, 116, 110, 58, 47, 47, 101, 97, 114, 116, 104, 47, 99, 104, 101, 115, 115, 34, 125]) }] })
+ 2026-12-13T00:02:32.296Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:32.296Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352293-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 287 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:32.296Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352293-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 287 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:32.296Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435352293-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:32.296Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435352293-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:32.296Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:32.296Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:32.296Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:32.296Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.72.3:4556
+ 2026-12-13T00:02:32.296Z INFO  dtn7::cla::tcp                > Transmission time: 79.41µs for 1 bundles in 339 bytes to 172.30.72.3:4556
+ 2026-12-13T00:02:32.296Z INFO  dtn7::core::processing        > Bundle send success: id=dtn://earth/chess-850435352293-0 dest=172.30.72.3:4556 cla=tcp in 281.881µs
+ 2026-12-13T00:02:32.296Z INFO  dtn7                          > Removing bundle dtn://earth/chess-850435352293-0
+ 2026-12-13T00:02:32.296Z DEBUG dtn7::routing::static_routing > Received notification: SendingSucceeded("dtn://earth/chess-850435352293-0", "moon")
+ 2026-12-13T00:02:32.296Z DEBUG dtn7::routing::static_routing > Sending succeeded for bundle dtn://earth/chess-850435352293-0 on CLA moon
+ 2026-12-13T00:02:32.303Z DEBUG dtn7::cla::tcp::net           > Reading xfer segment with len 286
+ 2026-12-13T00:02:32.303Z DEBUG dtn7::cla::tcp                > Received XferSeg: TID=3 LEN=286 FLAGS=XferSegmentFlags(END | START)
+ 2026-12-13T00:02:32.305Z INFO  dtn7::core::processing        > Received new bundle: dtn://moon/chess-850435352302-0
+ 2026-12-13T00:02:32.305Z DEBUG dtn7::core::store::sled       > Bundle dtn://moon/chess-850435352302-0 already in store, updating it!
+ 2026-12-13T00:02:32.305Z INFO  dtn7::core::processing        > Dispatching bundle: dtn://moon/chess-850435352302-0
+ 2026-12-13T00:02:32.305Z DEBUG dtn7::routing::static_routing > Received notification: IncomingBundle(Bundle { primary: PrimaryBlock { version: 7, bundle_control_flags: 4, crc: Crc32([171, 106, 25, 199]), destination: Dtn(1, DtnAddress("//earth/chess")), source: Dtn(1, DtnAddress("//moon/chess")), report_to: Dtn(1, DtnAddress("//moon/chess")), creation_timestamp: CreationTimestamp(850435352302, 0), lifetime: 300s, fragmentation_offset: 0, total_data_length: 0 }, canonicals: [CanonicalBlock { block_type: 6, block_number: 2, block_control_flags: 0, crc: CrcNo, data: PreviousNode(Dtn(1, DtnAddress("//moon/"))) }, CanonicalBlock { block_type: 1, block_number: 1, block_control_flags: 0, crc: Crc32([101, 77, 4, 187]), data: Data([123, 34, 102, 101, 110, 95, 97, 112, 112, 108, 105, 101, 100, 34, 58, 34, 114, 110, 98, 113, 107, 98, 110, 114, 47, 112, 112, 112, 112, 112, 112, 112, 112, 47, 56, 47, 56, 47, 56, 47, 56, 47, 80, 80, 80, 80, 80, 80, 80, 80, 47, 82, 78, 66, 81, 75, 66, 78, 82, 32, 119, 32, 75, 81, 107, 113, 32, 45, 32, 48, 32, 49, 34, 44, 34, 103, 97, 109, 101, 95, 105, 100, 34, 58, 34, 103, 45, 50, 48, 50, 54, 49, 50, 49, 51, 84, 48, 48, 48, 50, 51, 50, 45, 99, 102, 99, 50, 34, 44, 34, 109, 111, 118, 101, 95, 105, 100, 34, 58, 110, 117, 108, 108, 44, 34, 115, 99, 104, 101, 109, 97, 95, 118, 101, 114, 115, 105, 111, 110, 34, 58, 49, 44, 34, 115, 101, 113, 34, 58, 48, 44, 34, 115, 117, 98, 106, 101, 99, 116, 34, 58, 34, 110, 101, 119, 95, 103, 97, 109, 101, 34, 44, 34, 116, 121, 112, 101, 34, 58, 34, 97, 99, 107, 34, 125]) }] })
+ 2026-12-13T00:02:32.305Z DEBUG dtn7::routing::static_routing > Found route: #1: route from ** to dtn://earth/* via dtn://earth/, looking for valid peer (dtn://earth/)
+ 2026-12-13T00:02:32.305Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://moon/chess-850435352302-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 288 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.2:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//earth/")) }]
+ 2026-12-13T00:02:32.305Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://moon/chess-850435352302-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x6554e8a5ca50, tail_position: 288 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.2:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//earth/")) }]
+ 2026-12-13T00:02:32.305Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://moon/chess-850435352302-0 dtn://moon/ dtn://relay/
+ 2026-12-13T00:02:32.305Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://moon/chess-850435352302-0 172.30.71.2:4556 tcp
+ 2026-12-13T00:02:32.305Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.71.2:4556
+ 2026-12-13T00:02:32.305Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.71.2:4556
+ 2026-12-13T00:02:32.305Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.71.2:4556
+ 2026-12-13T00:02:32.305Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.71.2:4556
+ 2026-12-13T00:02:32.305Z INFO  dtn7::cla::tcp                > Transmission time: 66.28µs for 1 bundles in 287 bytes to 172.30.71.2:4556
+ 2026-12-13T00:02:32.306Z INFO  dtn7::core::processing        > Bundle send success: id=dtn://moon/chess-850435352302-0 dest=172.30.71.2:4556 cla=tcp in 239.976µs
+ 2026-12-13T00:02:32.306Z INFO  dtn7                          > Removing bundle dtn://moon/chess-850435352302-0
+ 2026-12-13T00:02:32.306Z DEBUG dtn7::routing::static_routing > Received notification: SendingSucceeded("dtn://moon/chess-850435352302-0", "earth")
+ 2026-12-13T00:02:32.306Z DEBUG dtn7::routing::static_routing > Sending succeeded for bundle dtn://moon/chess-850435352302-0 on CLA earth
+ 2026-12-13T00:02:32.558Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:32.716Z DEBUG dtn7::cla::tcp::net           > Reading xfer segment with len 392
+ 2026-12-13T00:02:32.716Z DEBUG dtn7::cla::tcp                > Received XferSeg: TID=4 LEN=392 FLAGS=XferSegmentFlags(END | START)
+ 2026-12-13T00:02:32.717Z INFO  dtn7::core::processing        > Received new bundle: dtn://earth/chess-850435352713-0
+ 2026-12-13T00:02:32.717Z DEBUG dtn7::core::store::sled       > Bundle dtn://earth/chess-850435352713-0 already in store, updating it!
+ 2026-12-13T00:02:32.717Z INFO  dtn7::core::processing        > Dispatching bundle: dtn://earth/chess-850435352713-0
+ 2026-12-13T00:02:32.717Z DEBUG dtn7::routing::static_routing > Received notification: IncomingBundle(Bundle { primary: PrimaryBlock { version: 7, bundle_control_flags: 4, crc: Crc32([200, 30, 107, 241]), destination: Dtn(1, DtnAddress("//moon/chess")), source: Dtn(1, DtnAddress("//earth/chess")), report_to: Dtn(1, DtnAddress("//earth/chess")), creation_timestamp: CreationTimestamp(850435352713, 0), lifetime: 10s, fragmentation_offset: 0, total_data_length: 0 }, canonicals: [CanonicalBlock { block_type: 6, block_number: 2, block_control_flags: 0, crc: CrcNo, data: PreviousNode(Dtn(1, DtnAddress("//earth/"))) }, CanonicalBlock { block_type: 1, block_number: 1, block_control_flags: 0, crc: Crc32([26, 97, 44, 184]), data: Data([123, 34, 102, 101, 110, 95, 97, 102, 116, 101, 114, 34, 58, 34, 114, 110, 98, 113, 107, 98, 110, 114, 47, 112, 112, 112, 112, 112, 112, 112, 112, 47, 56, 47, 56, 47, 51, 80, 52, 47, 56, 47, 80, 80, 80, 49, 80, 80, 80, 80, 47, 82, 78, 66, 81, 75, 66, 78, 82, 32, 98, 32, 75, 81, 107, 113, 32, 45, 32, 48, 32, 49, 34, 44, 34, 102, 101, 110, 95, 98, 101, 102, 111, 114, 101, 34, 58, 34, 114, 110, 98, 113, 107, 98, 110, 114, 47, 112, 112, 112, 112, 112, 112, 112, 112, 47, 56, 47, 56, 47, 56, 47, 56, 47, 80, 80, 80, 80, 80, 80, 80, 80, 47, 82, 78, 66, 81, 75, 66, 78, 82, 32, 119, 32, 75, 81, 107, 113, 32, 45, 32, 48, 32, 49, 34, 44, 34, 103, 97, 109, 101, 95, 105, 100, 34, 58, 34, 103, 45, 50, 48, 50, 54, 49, 50, 49, 51, 84, 48, 48, 48, 50, 51, 50, 45, 99, 102, 99, 50, 34, 44, 34, 109, 111, 118, 101, 34, 58, 34, 100, 50, 100, 52, 34, 44, 34, 109, 111, 118, 101, 95, 105, 100, 34, 58, 34, 103, 45, 50, 48, 50, 54, 49, 50, 49, 51, 84, 48, 48, 48, 50, 51, 50, 45, 99, 102, 99, 50, 58, 49, 34, 44, 34, 112, 108, 97, 121, 101, 114, 34, 58, 34, 119, 104, 105, 116, 101, 34, 44, 34, 115, 99, 104, 101, 109, 97, 95, 118, 101, 114, 115, 105, 111, 110, 34, 58, 49, 44, 34, 115, 101, 113, 34, 58, 49, 44, 34, 116, 121, 112, 101, 34, 58, 34, 109, 111, 118, 101, 34, 125]) }] })
+ 2026-12-13T00:02:32.717Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:32.717Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 289 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:32.717Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 289 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:32.717Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435352713-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:32.717Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435352713-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:32.717Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:32.717Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:32.717Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:32.717Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.72.3:4556
+ 2026-12-13T00:02:32.718Z INFO  dtn7::cla::tcp                > Transmission time: 70.051µs for 1 bundles in 392 bytes to 172.30.72.3:4556
+ 2026-12-13T00:02:32.718Z ERROR dtn7::cla::tcp                > Failed parsing package: ReadError(Os { code: 104, kind: ConnectionReset, message: "Connection reset by peer" })
+ 2026-12-13T00:02:32.718Z INFO  dtn7::cla::tcp                > Session terminated for dtn://moon/ (172.30.72.3:4556)
+ 2026-12-13T00:02:32.718Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435352713-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 208.616µs
+ 2026-12-13T00:02:32.718Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435352713-0: channel closed
+ 2026-12-13T00:02:32.718Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:32.718Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435352713-0
+ 2026-12-13T00:02:32.718Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435352713-0", "moon")
+ 2026-12-13T00:02:32.718Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435352713-0 on CLA moon
+ 2026-12-13T00:02:33.557Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:33.558Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:33.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 290 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:33.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 290 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:33.558Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435352713-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:33.558Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435352713-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:33.558Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:33.558Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:33.558Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:33.558Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Couldn't connect to 172.30.72.3:4556
+ 2026-12-13T00:02:33.558Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435352713-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 157.423µs
+ 2026-12-13T00:02:33.558Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435352713-0: CLA tcp failed to send bundle
+ 2026-12-13T00:02:33.558Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:33.559Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435352713-0
+ 2026-12-13T00:02:33.559Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435352713-0", "moon")
+ 2026-12-13T00:02:33.559Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435352713-0 on CLA moon
+ 2026-12-13T00:02:34.557Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:34.558Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:34.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 291 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:34.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 291 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:34.558Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435352713-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:34.558Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435352713-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:34.558Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:34.558Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:34.558Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:34.558Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Couldn't connect to 172.30.72.3:4556
+ 2026-12-13T00:02:34.558Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435352713-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 188.153µs
+ 2026-12-13T00:02:34.558Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435352713-0: CLA tcp failed to send bundle
+ 2026-12-13T00:02:34.558Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:34.558Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435352713-0
+ 2026-12-13T00:02:34.558Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435352713-0", "moon")
+ 2026-12-13T00:02:34.558Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435352713-0 on CLA moon
+ 2026-12-13T00:02:35.557Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:35.558Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:35.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 292 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:35.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 292 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:35.558Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435352713-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:35.558Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435352713-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:35.558Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:35.558Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:35.558Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:35.558Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Couldn't connect to 172.30.72.3:4556
+ 2026-12-13T00:02:35.558Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435352713-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 210.083µs
+ 2026-12-13T00:02:35.558Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435352713-0: CLA tcp failed to send bundle
+ 2026-12-13T00:02:35.558Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:35.558Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435352713-0
+ 2026-12-13T00:02:35.558Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435352713-0", "moon")
+ 2026-12-13T00:02:35.558Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435352713-0 on CLA moon
+ 2026-12-13T00:02:36.557Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:36.558Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:36.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 293 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:36.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 293 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:36.558Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435352713-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:36.558Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435352713-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:36.558Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:36.558Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:36.558Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:36.558Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Couldn't connect to 172.30.72.3:4556
+ 2026-12-13T00:02:36.558Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435352713-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 173.346µs
+ 2026-12-13T00:02:36.558Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435352713-0: CLA tcp failed to send bundle
+ 2026-12-13T00:02:36.558Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:36.558Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435352713-0
+ 2026-12-13T00:02:36.558Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435352713-0", "moon")
+ 2026-12-13T00:02:36.558Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435352713-0 on CLA moon
+ 2026-12-13T00:02:37.557Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:37.557Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:37.557Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 294 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:37.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 294 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:37.558Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435352713-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:37.558Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435352713-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:37.558Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:37.558Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:37.558Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:37.558Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Couldn't connect to 172.30.72.3:4556
+ 2026-12-13T00:02:37.558Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435352713-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 163.638µs
+ 2026-12-13T00:02:37.558Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435352713-0: CLA tcp failed to send bundle
+ 2026-12-13T00:02:37.558Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:37.558Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435352713-0
+ 2026-12-13T00:02:37.558Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435352713-0", "moon")
+ 2026-12-13T00:02:37.558Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435352713-0 on CLA moon
+ 2026-12-13T00:02:38.557Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:38.558Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:38.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 295 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:38.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 295 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:38.558Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435352713-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:38.558Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435352713-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:38.558Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:38.558Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:38.558Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:38.558Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Couldn't connect to 172.30.72.3:4556
+ 2026-12-13T00:02:38.558Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435352713-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 217.766µs
+ 2026-12-13T00:02:38.558Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435352713-0: CLA tcp failed to send bundle
+ 2026-12-13T00:02:38.558Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:38.558Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435352713-0
+ 2026-12-13T00:02:38.558Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435352713-0", "moon")
+ 2026-12-13T00:02:38.558Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435352713-0 on CLA moon
+ 2026-12-13T00:02:39.557Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:39.558Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:39.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 296 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:39.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 296 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:39.558Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435352713-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:39.558Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435352713-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:39.558Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:39.558Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:39.558Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:39.558Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Couldn't connect to 172.30.72.3:4556
+ 2026-12-13T00:02:39.558Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435352713-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 290.052µs
+ 2026-12-13T00:02:39.558Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435352713-0: CLA tcp failed to send bundle
+ 2026-12-13T00:02:39.558Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:39.558Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435352713-0
+ 2026-12-13T00:02:39.558Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435352713-0", "moon")
+ 2026-12-13T00:02:39.558Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435352713-0 on CLA moon
+ 2026-12-13T00:02:40.558Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:40.558Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:40.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 297 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:40.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 297 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:40.558Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435352713-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:40.558Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435352713-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:40.558Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:40.558Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:40.558Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:40.559Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Couldn't connect to 172.30.72.3:4556
+ 2026-12-13T00:02:40.559Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435352713-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 210.153µs
+ 2026-12-13T00:02:40.559Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435352713-0: CLA tcp failed to send bundle
+ 2026-12-13T00:02:40.559Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:40.559Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435352713-0
+ 2026-12-13T00:02:40.559Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435352713-0", "moon")
+ 2026-12-13T00:02:40.559Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435352713-0 on CLA moon
+ 2026-12-13T00:02:41.557Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:41.558Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:41.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 298 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:41.558Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 298 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:41.558Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435352713-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:41.558Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435352713-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:41.558Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:41.558Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:41.558Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:41.558Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Couldn't connect to 172.30.72.3:4556
+ 2026-12-13T00:02:41.558Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435352713-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 175.302µs
+ 2026-12-13T00:02:41.558Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435352713-0: CLA tcp failed to send bundle
+ 2026-12-13T00:02:41.558Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:41.558Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435352713-0
+ 2026-12-13T00:02:41.558Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435352713-0", "moon")
+ 2026-12-13T00:02:41.558Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435352713-0 on CLA moon
+ 2026-12-13T00:02:42.558Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:42.559Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:42.559Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 299 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:42.559Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435352713-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 299 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:42.559Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435352713-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:42.559Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435352713-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:42.559Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:42.559Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:42.559Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:42.559Z ERROR dtn7::cla::tcp                > Failed to send data to 172.30.72.3:4556: Couldn't connect to 172.30.72.3:4556
+ 2026-12-13T00:02:42.559Z INFO  dtn7::core::processing        > Sending bundle dtn://earth/chess-850435352713-0 via tcp to 172.30.72.3:4556 (dtn://moon/) failed after 141.708µs
+ 2026-12-13T00:02:42.559Z DEBUG dtn7::core::processing        > Error while transferring bundle dtn://earth/chess-850435352713-0: CLA tcp failed to send bundle
+ 2026-12-13T00:02:42.559Z DEBUG dtn7::core::processing        > Reporting failed sending to peer: moon
+ 2026-12-13T00:02:42.559Z INFO  dtn7::core::processing        > Failed to forward bundle to any CLA: dtn://earth/chess-850435352713-0
+ 2026-12-13T00:02:42.559Z DEBUG dtn7::routing::static_routing > Received notification: SendingFailed("dtn://earth/chess-850435352713-0", "moon")
+ 2026-12-13T00:02:42.559Z DEBUG dtn7::routing::static_routing > Sending failed for bundle dtn://earth/chess-850435352713-0 on CLA moon
+ 2026-12-13T00:02:43.557Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:43.558Z DEBUG dtn7                          > Bundle dtn://earth/chess-850435352713-0 is too old, deleting it
+ 2026-12-13T00:02:43.558Z INFO  dtn7                          > Removing bundle dtn://earth/chess-850435352713-0
+ 2026-12-13T00:02:44.557Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:45.411Z DEBUG dtn7::cla::tcp::net           > Reading xfer segment with len 392
+ 2026-12-13T00:02:45.411Z DEBUG dtn7::cla::tcp                > Received XferSeg: TID=5 LEN=392 FLAGS=XferSegmentFlags(END | START)
+ 2026-12-13T00:02:45.412Z INFO  dtn7::core::processing        > Received new bundle: dtn://earth/chess-850435365399-0
+ 2026-12-13T00:02:45.412Z DEBUG dtn7::core::store::sled       > Bundle dtn://earth/chess-850435365399-0 already in store, updating it!
+ 2026-12-13T00:02:45.412Z INFO  dtn7::core::processing        > Dispatching bundle: dtn://earth/chess-850435365399-0
+ 2026-12-13T00:02:45.412Z DEBUG dtn7::routing::static_routing > Received notification: IncomingBundle(Bundle { primary: PrimaryBlock { version: 7, bundle_control_flags: 4, crc: Crc32([119, 83, 20, 102]), destination: Dtn(1, DtnAddress("//moon/chess")), source: Dtn(1, DtnAddress("//earth/chess")), report_to: Dtn(1, DtnAddress("//earth/chess")), creation_timestamp: CreationTimestamp(850435365399, 0), lifetime: 10s, fragmentation_offset: 0, total_data_length: 0 }, canonicals: [CanonicalBlock { block_type: 6, block_number: 2, block_control_flags: 0, crc: CrcNo, data: PreviousNode(Dtn(1, DtnAddress("//earth/"))) }, CanonicalBlock { block_type: 1, block_number: 1, block_control_flags: 0, crc: Crc32([26, 97, 44, 184]), data: Data([123, 34, 102, 101, 110, 95, 97, 102, 116, 101, 114, 34, 58, 34, 114, 110, 98, 113, 107, 98, 110, 114, 47, 112, 112, 112, 112, 112, 112, 112, 112, 47, 56, 47, 56, 47, 51, 80, 52, 47, 56, 47, 80, 80, 80, 49, 80, 80, 80, 80, 47, 82, 78, 66, 81, 75, 66, 78, 82, 32, 98, 32, 75, 81, 107, 113, 32, 45, 32, 48, 32, 49, 34, 44, 34, 102, 101, 110, 95, 98, 101, 102, 111, 114, 101, 34, 58, 34, 114, 110, 98, 113, 107, 98, 110, 114, 47, 112, 112, 112, 112, 112, 112, 112, 112, 47, 56, 47, 56, 47, 56, 47, 56, 47, 80, 80, 80, 80, 80, 80, 80, 80, 47, 82, 78, 66, 81, 75, 66, 78, 82, 32, 119, 32, 75, 81, 107, 113, 32, 45, 32, 48, 32, 49, 34, 44, 34, 103, 97, 109, 101, 95, 105, 100, 34, 58, 34, 103, 45, 50, 48, 50, 54, 49, 50, 49, 51, 84, 48, 48, 48, 50, 51, 50, 45, 99, 102, 99, 50, 34, 44, 34, 109, 111, 118, 101, 34, 58, 34, 100, 50, 100, 52, 34, 44, 34, 109, 111, 118, 101, 95, 105, 100, 34, 58, 34, 103, 45, 50, 48, 50, 54, 49, 50, 49, 51, 84, 48, 48, 48, 50, 51, 50, 45, 99, 102, 99, 50, 58, 49, 34, 44, 34, 112, 108, 97, 121, 101, 114, 34, 58, 34, 119, 104, 105, 116, 101, 34, 44, 34, 115, 99, 104, 101, 109, 97, 95, 118, 101, 114, 115, 105, 111, 110, 34, 58, 49, 44, 34, 115, 101, 113, 34, 58, 49, 44, 34, 116, 121, 112, 101, 34, 58, 34, 109, 111, 118, 101, 34, 125]) }] })
+ 2026-12-13T00:02:45.413Z DEBUG dtn7::routing::static_routing > Found route: #2: route from ** to dtn://moon/* via dtn://moon/, looking for valid peer (dtn://moon/)
+ 2026-12-13T00:02:45.413Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435365399-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 300 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:45.413Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://earth/chess-850435365399-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 300 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.72.3:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//moon/")) }]
+ 2026-12-13T00:02:45.413Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://earth/chess-850435365399-0 dtn://earth/ dtn://relay/
+ 2026-12-13T00:02:45.413Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://earth/chess-850435365399-0 172.30.72.3:4556 tcp
+ 2026-12-13T00:02:45.413Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.72.3:4556
+ 2026-12-13T00:02:45.413Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.72.3:4556
+ 2026-12-13T00:02:45.413Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.72.3:4556
+ 2026-12-13T00:02:45.413Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.72.3:4556
+ 2026-12-13T00:02:45.413Z DEBUG dtn7::cla::tcp                > Exchanging contact header, 172.30.72.3:4556
+ 2026-12-13T00:02:45.413Z DEBUG dtn7::cla::tcp                > Negotiating session parameters, 172.30.72.3:4556
+ 2026-12-13T00:02:45.413Z DEBUG dtn7::cla::tcp                > Received session parameters
+ 2026-12-13T00:02:45.413Z INFO  dtn7::cla::tcp                > Started TCP session for dtn://moon/ @ 172.30.72.3:4556 | refuse existing bundles: false
+ 2026-12-13T00:02:45.413Z INFO  dtn7::cla::tcp                > Transmission time: 7.264µs for 1 bundles in 392 bytes to 172.30.72.3:4556
+ 2026-12-13T00:02:45.455Z INFO  dtn7::core::processing        > Bundle send success: id=dtn://earth/chess-850435365399-0 dest=172.30.72.3:4556 cla=tcp in 42.596285ms
+ 2026-12-13T00:02:45.455Z INFO  dtn7                          > Removing bundle dtn://earth/chess-850435365399-0
+ 2026-12-13T00:02:45.455Z DEBUG dtn7::routing::static_routing > Received notification: SendingSucceeded("dtn://earth/chess-850435365399-0", "moon")
+ 2026-12-13T00:02:45.455Z DEBUG dtn7::routing::static_routing > Sending succeeded for bundle dtn://earth/chess-850435365399-0 on CLA moon
+ 2026-12-13T00:02:45.462Z DEBUG dtn7::cla::tcp::net           > Reading xfer segment with len 306
+ 2026-12-13T00:02:45.462Z DEBUG dtn7::cla::tcp                > Received XferSeg: TID=4 LEN=306 FLAGS=XferSegmentFlags(END | START)
+ 2026-12-13T00:02:45.464Z INFO  dtn7::core::processing        > Received new bundle: dtn://moon/chess-850435365461-0
+ 2026-12-13T00:02:45.464Z DEBUG dtn7::core::store::sled       > Bundle dtn://moon/chess-850435365461-0 already in store, updating it!
+ 2026-12-13T00:02:45.464Z INFO  dtn7::core::processing        > Dispatching bundle: dtn://moon/chess-850435365461-0
+ 2026-12-13T00:02:45.464Z DEBUG dtn7::routing::static_routing > Received notification: IncomingBundle(Bundle { primary: PrimaryBlock { version: 7, bundle_control_flags: 4, crc: Crc32([221, 254, 28, 207]), destination: Dtn(1, DtnAddress("//earth/chess")), source: Dtn(1, DtnAddress("//moon/chess")), report_to: Dtn(1, DtnAddress("//moon/chess")), creation_timestamp: CreationTimestamp(850435365461, 0), lifetime: 300s, fragmentation_offset: 0, total_data_length: 0 }, canonicals: [CanonicalBlock { block_type: 6, block_number: 2, block_control_flags: 0, crc: CrcNo, data: PreviousNode(Dtn(1, DtnAddress("//moon/"))) }, CanonicalBlock { block_type: 1, block_number: 1, block_control_flags: 0, crc: Crc32([195, 68, 221, 185]), data: Data([123, 34, 102, 101, 110, 95, 97, 112, 112, 108, 105, 101, 100, 34, 58, 34, 114, 110, 98, 113, 107, 98, 110, 114, 47, 112, 112, 112, 112, 112, 112, 112, 112, 47, 56, 47, 56, 47, 51, 80, 52, 47, 56, 47, 80, 80, 80, 49, 80, 80, 80, 80, 47, 82, 78, 66, 81, 75, 66, 78, 82, 32, 98, 32, 75, 81, 107, 113, 32, 45, 32, 48, 32, 49, 34, 44, 34, 103, 97, 109, 101, 95, 105, 100, 34, 58, 34, 103, 45, 50, 48, 50, 54, 49, 50, 49, 51, 84, 48, 48, 48, 50, 51, 50, 45, 99, 102, 99, 50, 34, 44, 34, 109, 111, 118, 101, 95, 105, 100, 34, 58, 34, 103, 45, 50, 48, 50, 54, 49, 50, 49, 51, 84, 48, 48, 48, 50, 51, 50, 45, 99, 102, 99, 50, 58, 49, 34, 44, 34, 115, 99, 104, 101, 109, 97, 95, 118, 101, 114, 115, 105, 111, 110, 34, 58, 49, 44, 34, 115, 101, 113, 34, 58, 49, 44, 34, 115, 117, 98, 106, 101, 99, 116, 34, 58, 34, 109, 111, 118, 101, 34, 44, 34, 116, 121, 112, 101, 34, 58, 34, 97, 99, 107, 34, 125]) }] })
+ 2026-12-13T00:02:45.464Z DEBUG dtn7::routing::static_routing > Found route: #1: route from ** to dtn://earth/* via dtn://earth/, looking for valid peer (dtn://earth/)
+ 2026-12-13T00:02:45.464Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://moon/chess-850435365461-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 301 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.2:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//earth/")) }]
+ 2026-12-13T00:02:45.464Z DEBUG dtn7::core::processing        > Attempting forwarding of dtn://moon/chess-850435365461-0 to nodes: [ClaSenderTask { tx: Sender { chan: Tx { inner: Chan { tx: Tx { block_tail: 0x7b7150059b00, tail_position: 301 }, semaphore: Semaphore { semaphore: Semaphore { permits: 200 }, bound: 200 }, rx_waker: AtomicWaker, tx_count: 2, rx_fields: "..." } } }, dest: "172.30.71.2:4556", cla_name: "tcp", next_hop: Dtn(1, DtnAddress("//earth/")) }]
+ 2026-12-13T00:02:45.464Z DEBUG dtn7::core::processing        > Previous Node Block was updated: dtn://moon/chess-850435365461-0 dtn://moon/ dtn://relay/
+ 2026-12-13T00:02:45.464Z DEBUG dtn7::core::processing        > Sending bundle to a CLA: dtn://moon/chess-850435365461-0 172.30.71.2:4556 tcp
+ 2026-12-13T00:02:45.464Z DEBUG dtn7::cla::tcp                > TcpConvergenceLayer: received transfer command for 172.30.71.2:4556
+ 2026-12-13T00:02:45.464Z DEBUG dtn7::cla::tcp                > Locking connection for 172.30.71.2:4556
+ 2026-12-13T00:02:45.464Z DEBUG dtn7::cla::tcp                > Connecting to 172.30.71.2:4556
+ 2026-12-13T00:02:45.464Z DEBUG dtn7::cla::tcp                > Sending bundle to 172.30.71.2:4556
+ 2026-12-13T00:02:45.464Z INFO  dtn7::cla::tcp                > Transmission time: 65.372µs for 1 bundles in 307 bytes to 172.30.71.2:4556
+ 2026-12-13T00:02:45.464Z INFO  dtn7::core::processing        > Bundle send success: id=dtn://moon/chess-850435365461-0 dest=172.30.71.2:4556 cla=tcp in 248.636µs
+ 2026-12-13T00:02:45.465Z INFO  dtn7                          > Removing bundle dtn://moon/chess-850435365461-0
+ 2026-12-13T00:02:45.465Z DEBUG dtn7::routing::static_routing > Received notification: SendingSucceeded("dtn://moon/chess-850435365461-0", "earth")
+ 2026-12-13T00:02:45.465Z DEBUG dtn7::routing::static_routing > Sending succeeded for bundle dtn://moon/chess-850435365461-0 on CLA earth
+ 2026-12-13T00:02:45.558Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:46.558Z DEBUG dtn7::dtnd::janitor           > running janitor
+ 2026-12-13T00:02:47.557Z DEBUG dtn7::dtnd::janitor           > running janitor

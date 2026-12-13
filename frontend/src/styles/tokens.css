@@ -1,0 +1,82 @@
+/*
+ * Tokens do mundo visual definido nos mockups da proposta (DTN_Chess_Proposta.pdf):
+ * fundo azul-noite, Terra a azul, Lua a violeta, contacto aberto a verde,
+ * bundle armazenado a âmbar, falha a vermelho. As cores de estado só aparecem
+ * quando há um estado a comunicar; o resto da interface é neutro.
+ */
+:root {
+  /* Superfícies, da mais funda para a mais elevada. */
+  --surface-page: #0a111d;
+  --surface-panel: #111b2b;
+  --surface-raised: #162338;
+  --surface-sunken: #0c1523;
+  --surface-hover: #1c2b44;
+  --line-subtle: #213149;
+  --line-strong: #2f4566;
+
+  /* Texto (contraste >= 4.5:1 sobre --surface-panel). */
+  --text-strong: #eef3fb;
+  --text-body: #c9d5e6;
+  --text-muted: #8c9db8;
+  --text-faint: #6d7f9b;
+
+  /* Papéis da topologia. */
+  --earth: #74a7ff;
+  --earth-soft: #74a7ff26;
+  --moon: #b8a3ff;
+  --moon-soft: #b8a3ff26;
+  --satellite: #c9d5e6;
+
+  /* Estados BPv7 / aplicação. */
+  --open: #4fd6a2;
+  --open-soft: #4fd6a21f;
+  --stored: #f5c25c;
+  --stored-soft: #f5c25c24;
+  --failure: #f27b7b;
+  --failure-soft: #f27b7b22;
+  --unknown: #5d6f8c;
+
+  /* Blocos BPv7 (iguais nos cartões e na vista hexadecimal). */
+  --block-primary: #74a7ff;
+  --block-extension: #b8a3ff;
+  --block-payload: #4fd6a2;
+  --block-framing: #6d7f9b;
+
+  /* Tabuleiro. */
+  --square-light: #d8e0ea;
+  --square-dark: #5d7491;
+  --square-last-move: #b5cf6f;
+  --square-pending: #f5c25c;
+  --square-target: #0a111d59;
+  --square-check: #f27b7b;
+
+  /* Tipografia. */
+  --font-ui: "Lato", "Segoe UI", system-ui, sans-serif;
+  --font-data: "JetBrains Mono", ui-monospace, "DejaVu Sans Mono", monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.375rem;
+
+  /* Espaçamento (escala de 4 px). */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-raised: 0 8px 24px -12px #000c, 0 2px 6px -2px #0008;
+
+  /* Movimento: chegada confiante, saída mais rápida. */
+  --ease-arrive: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-leave: cubic-bezier(0.4, 0, 1, 1);
+  --ease-travel: cubic-bezier(0.45, 0, 0.25, 1);
+  --duration-feedback: 140ms;
+  --duration-state: 220ms;
+}

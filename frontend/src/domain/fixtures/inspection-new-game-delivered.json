@@ -1,0 +1,242 @@
+{
+ "bundle_id": "dtn://earth/chess-850432054396-0",
+ "direction": "in",
+ "message_key": null,
+ "payload_utf8": "{\"black_eid\":\"dtn://moon/chess\",\"created_ms\":1797116854392,\"game_id\":\"g-20261212T230734-d674\",\"initial_fen\":\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\",\"schema_version\":1,\"type\":\"new_game\",\"white_eid\":\"dtn://earth/chess\"}",
+ "observations": [
+  {
+   "observation_point": "delivered_to_application",
+   "node_eid": "dtn://moon/chess",
+   "captured_ms": 1797116854483,
+   "size_bytes": 339,
+   "hex": "9f8907040282016c2f2f6d6f6f6e2f636865737382016d2f2f65617274682f636865737382016d2f2f65617274682f6368657373821b000000c601b3547c001a000493e04401c287e885060200004b8201682f2f72656c61792f860101000258ec7b22626c61636b5f656964223a2264746e3a2f2f6d6f6f6e2f6368657373222c22637265617465645f6d73223a313739373131363835343339322c2267616d655f6964223a22672d3230323631323132543233303733342d64363734222c22696e697469616c5f66656e223a22726e62716b626e722f70707070707070702f382f382f382f382f50505050505050502f524e42514b424e522077204b516b71202d20302031222c22736368656d615f76657273696f6e223a312c2274797065223a226e65775f67616d65222c2277686974655f656964223a2264746e3a2f2f65617274682f6368657373227d449922ad0dff",
+   "decoded": {
+    "bundle_id": "dtn://earth/chess-850432054396-0",
+    "size_bytes": 339,
+    "source": "dtn://earth/chess",
+    "destination": "dtn://moon/chess",
+    "report_to": "dtn://earth/chess",
+    "creation_dtn_ms": 850432054396,
+    "creation_sequence": 0,
+    "lifetime_ms": 300000,
+    "all_crcs_verified": true,
+    "diagnostic": [
+     [
+      7,
+      4,
+      2,
+      [
+       1,
+       "//moon/chess"
+      ],
+      [
+       1,
+       "//earth/chess"
+      ],
+      [
+       1,
+       "//earth/chess"
+      ],
+      [
+       850432054396,
+       0
+      ],
+      300000,
+      {
+       "bstr": "01c287e8",
+       "length": 4
+      }
+     ],
+     [
+      6,
+      2,
+      0,
+      0,
+      {
+       "bstr": "8201682f2f72656c61792f",
+       "length": 11
+      }
+     ],
+     [
+      1,
+      1,
+      0,
+      2,
+      {
+       "bstr": "7b22626c61636b5f656964223a2264746e3a2f2f6d6f6f6e2f6368657373222c22637265617465645f6d73223a313739373131363835343339322c2267616d655f6964223a22672d3230323631323132543233303733342d64363734222c22696e697469616c5f66656e223a22726e62716b626e722f70707070707070702f382f382f382f382f50505050505050502f524e42514b424e522077204b516b71202d20302031222c22736368656d615f76657273696f6e223a312c2274797065223a226e65775f67616d65222c2277686974655f656964223a2264746e3a2f2f65617274682f6368657373227d",
+       "length": 236
+      },
+      {
+       "bstr": "9922ad0d",
+       "length": 4
+      }
+     ]
+    ],
+    "blocks": [
+     {
+      "kind": "primary",
+      "title": "Primary Block",
+      "block_type": null,
+      "block_number": 0,
+      "span": {
+       "start": 1,
+       "end": 73
+      },
+      "flags": [
+       "must_not_fragment"
+      ],
+      "fields": [
+       {
+        "name": "version",
+        "value": 7,
+        "display": "7"
+       },
+       {
+        "name": "bundle_control_flags",
+        "value": 4,
+        "display": "0x000004 (must_not_fragment)"
+       },
+       {
+        "name": "crc_type",
+        "value": 2,
+        "display": "2 (CRC-32C)"
+       },
+       {
+        "name": "destination",
+        "value": "dtn://moon/chess",
+        "display": "dtn://moon/chess"
+       },
+       {
+        "name": "source",
+        "value": "dtn://earth/chess",
+        "display": "dtn://earth/chess"
+       },
+       {
+        "name": "report_to",
+        "value": "dtn://earth/chess",
+        "display": "dtn://earth/chess"
+       },
+       {
+        "name": "creation_timestamp",
+        "value": [
+         850432054396,
+         0
+        ],
+        "display": "850432054396 ms DTN (2026-12-12T23:07:34.396Z), seq 0"
+       },
+       {
+        "name": "lifetime_ms",
+        "value": 300000,
+        "display": "300000 ms"
+       }
+      ],
+      "crc": {
+       "type": 2,
+       "label": "CRC-32C",
+       "value_hex": "01c287e8",
+       "computed_hex": "01c287e8",
+       "verified": true
+      }
+     },
+     {
+      "kind": "canonical",
+      "title": "Previous Node Block",
+      "block_type": 6,
+      "block_number": 2,
+      "span": {
+       "start": 73,
+       "end": 90
+      },
+      "flags": [],
+      "fields": [
+       {
+        "name": "block_type",
+        "value": 6,
+        "display": "6"
+       },
+       {
+        "name": "block_number",
+        "value": 2,
+        "display": "2"
+       },
+       {
+        "name": "block_control_flags",
+        "value": 0,
+        "display": "0x00 (nenhuma)"
+       },
+       {
+        "name": "crc_type",
+        "value": 0,
+        "display": "0 (sem CRC)"
+       },
+       {
+        "name": "previous_node",
+        "value": "dtn://relay/",
+        "display": "dtn://relay/"
+       }
+      ],
+      "crc": {
+       "type": 0,
+       "label": "sem CRC",
+       "value_hex": null,
+       "computed_hex": null,
+       "verified": null
+      }
+     },
+     {
+      "kind": "canonical",
+      "title": "Payload Block",
+      "block_type": 1,
+      "block_number": 1,
+      "span": {
+       "start": 90,
+       "end": 338
+      },
+      "flags": [],
+      "fields": [
+       {
+        "name": "block_type",
+        "value": 1,
+        "display": "1"
+       },
+       {
+        "name": "block_number",
+        "value": 1,
+        "display": "1"
+       },
+       {
+        "name": "block_control_flags",
+        "value": 0,
+        "display": "0x00 (nenhuma)"
+       },
+       {
+        "name": "crc_type",
+        "value": 2,
+        "display": "2 (CRC-32C)"
+       },
+       {
+        "name": "data_length",
+        "value": 236,
+        "display": "236 bytes"
+       },
+       {
+        "name": "data_utf8",
+        "value": "{\"black_eid\":\"dtn://moon/chess\",\"created_ms\":1797116854392,\"game_id\":\"g-20261212T230734-d674\",\"initial_fen\":\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\",\"schema_version\":1,\"type\":\"new_game\",\"white_eid\":\"dtn://earth/chess\"}",
+        "display": "{\"black_eid\":\"dtn://moon/chess\",\"created_ms\":1797116854392,\"game_id\":\"g-20261212T230734-d674\",\"initial_fen\":\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\",\"schema_version\":1,\"type\":\"new_game\",\"white_eid\":\"dtn://earth/chess\"}"
+       }
+      ],
+      "crc": {
+       "type": 2,
+       "label": "CRC-32C",
+       "value_hex": "9922ad0d",
+       "computed_hex": "9922ad0d",
+       "verified": true
+      }
+     }
+    ]
+   },
+   "error": null,
+   "bytes_origin": "resserializacao_do_BPA_local"
+  }
+ ]
+}

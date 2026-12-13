@@ -1,39 +1,87 @@
-# Passagem para dois portáteis
+# Montagem em dois portáteis
 
-Estado: preparação; ainda não executado em dois dispositivos físicos.
-O Compose local usa redes internas que só existem no motor Docker de um host.
-Não usar os nomes DNS do Compose como endereços do outro portátil.
+| Portátil | Corre | Publica na LAN |
+| --- | --- | --- |
+| A («Terra») | BPA Terra, BPA satélite (relay), aplicação da Terra, telemetria | TCPCLv4 do relay (`TERRA_LAN_IP:TERRA_DTN_PORT`) |
+| B («Lua») | BPA Lua, aplicação da Lua | TCPCLv4 da Lua (`LUA_LAN_IP:LUA_DTN_PORT`) |
 
-## Decisões antes de criar a configuração LAN
+Continuam a existir três nós BPv7 e dois contactos. O contacto Terra–satélite fica
+dentro do portátil A (rede Docker interna); o contacto satélite–Lua atravessa a LAN.
+A Terra só está na rede interna, por isso não tem caminho direto para a Lua.
+As interfaces das aplicações só ficam em `127.0.0.1` de cada portátil.
 
-1. Confirmar onde corre Docker em ambos: Docker Engine no Ubuntu/WSL, Docker Desktop
-   ou VM. Neste computador confirmou-se Docker no Ubuntu/WSL.
-2. Escolher em que portátil corre o relay. Se corre no PC Terra, continuam a existir
-   dois dispositivos físicos e três nós BPv7.
-3. Reservar uma porta TCP de convergência acessível ao outro portátil e validar
-   uma ligação de teste na LAN autorizada. Publicação no Docker do WSL não garante
-   por si só acesso através do IP Windows.
-4. Se houver NAT adicional no WSL, escolher encaminhamento explícito ou uma VM
-   bridge; documentar a opção realmente usada. Qualquer regra deve limitar-se à
-   porta e ao par do laboratório, com instrução de remoção.
-5. Gerar as configurações por papel com IPs LAN fornecidos por `.env` local,
-   manter as APIs HTTP sem acesso remoto e impedir o peer direto Terra-Lua.
+## Preparação (com Internet, antes do dia)
 
-Não foram alteradas regras de firewall Windows, do host Linux ou da universidade.
-O script `contact.sh` atual só suporta a topologia local; a versão LAN terá de
-aplicar regras aos endereços de pares observados após a tradução NAT.
+Em cada portátil, com o repositório na mesma versão:
 
-## Ensaios mínimos na LAN
+```bash
+docker compose -f infra/compose.local.yml build earth
+docker compose -f infra/compose.local.yml -f infra/compose.app.yml build earth-app
+# ou copiar as imagens: docker image save/load (ver README)
+```
 
-- Importar a imagem exportada e arrancar sem Internet.
-- Registar IP/porta efetivamente usados numa nota local de execução, sem tokens.
-- Confirmar os EIDs e peers estáticos de cada BPA.
-- Enviar uma sonda em ambos os sentidos e confirmar passagem pelo relay no PCAP.
-- Repetir contactos alternados e verificar ausência de um percurso completo.
-- Ligar os backends locais e comparar FEN no fim de uma sequência legal fixa.
-- Guardar a evidência numa pasta identificada `lan-2hosts`, separada dos ensaios locais.
+## No dia
 
-Se a montagem LAN não ficar validada, relatar apenas o que foi demonstrado no
-host local. Preparar gravação de segurança só depois de existir uma demonstração
-real; esta base não contém nem afirma existir uma gravação.
+1. Ligar os dois portáteis à mesma rede e anotar os IPs (`ip -4 addr`).
+   Confirmar que a rede permite TCP entre eles (redes de convidados costumam isolar
+   clientes; um hotspot do telemóvel funciona).
+2. Nos dois portáteis:
 
+   ```bash
+   cp infra/lan/.env.example infra/lan/.env      # preencher TERRA_LAN_IP e LUA_LAN_IP
+   bash infra/lan/configure.sh                   # gera infra/lan/generated/*.toml
+   ```
+
+3. Portátil B (Lua):
+
+   ```bash
+   docker compose --env-file infra/lan/.env -f infra/lan/compose.lua.yml up -d --wait
+   ```
+
+4. Portátil A (Terra):
+
+   ```bash
+   docker compose --env-file infra/lan/.env -f infra/lan/compose.terra.yml up -d --wait
+   uv run --project backend python -m dtn_chess.telemetry \
+     --compose-file infra/lan/compose.terra.yml --contact-script infra/lan/contact.sh
+   ```
+
+5. Verificar: no relay, `docker compose --env-file infra/lan/.env -f infra/lan/compose.terra.yml logs relay | grep "Started TCP session"`
+   deve mostrar sessões com `dtn://earth/` e `dtn://moon/`. Jogar uma jogada em
+   <http://127.0.0.1:8001> e confirmar no portátil B (<http://127.0.0.1:8002>).
+
+## Contactos na LAN
+
+```bash
+bash infra/lan/contact.sh close sat-moon
+bash infra/lan/contact.sh status
+bash infra/lan/contact.sh restore
+```
+
+Corre só no portátil A e só altera o contentor do relay: os dois contactos passam
+por ele. As regras usam a sub-rede interna Terra–relay em vez do IP do portátil B,
+porque o NAT do Docker (ou do WSL) pode trocar o endereço de origem. Como no
+laboratório local, os RST passam, para que usar um contacto fechado termine a
+sessão TCPCL dos dois lados em vez de a deixar congelada. O Observatório da
+telemetria usa este script com `--contact-script`.
+
+## WSL2 e firewall
+
+- Em WSL2 com rede NAT, publicar uma porta no Docker do WSL não a torna acessível
+  pelo IP do Windows. Usar o modo de rede «mirrored» do WSL (`networkingMode=mirrored`
+  em `.wslconfig`) ou um encaminhamento explícito
+  (`netsh interface portproxy add v4tov4 listenport=4556 connectaddress=<IP do WSL> connectport=4556`)
+  e permitir a porta na firewall do Windows. Registar a opção usada e removê-la no fim.
+- Não alterar firewalls da universidade. Só a porta TCPCL é necessária entre os portáteis.
+
+## Evidência
+
+Guardar os logs dos BPAs, `relay.pcap` e as FEN finais numa pasta `evidence/lan-2hosts/`,
+separada dos ensaios locais, e declarar no póster qual das condições foi usada.
+
+## Estado
+
+Ainda não ensaiado. Os ficheiros de `infra/lan/` foram escritos para este
+procedimento, mas não correram nem num só computador nem em dois portáteis.
+Antes da demonstração, ensaiar primeiro num computador (os dois projetos
+Compose com o IP da LAN desse computador) e depois nos dois portáteis.

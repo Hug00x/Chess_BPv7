@@ -1,0 +1,132 @@
+.observatory {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.observatory-topology {
+  padding: var(--space-5) var(--space-6) var(--space-6);
+}
+
+.observatory-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.observatory-head h2 {
+  color: var(--text-strong);
+  font-size: var(--text-xl);
+  font-weight: 900;
+  text-wrap: balance;
+}
+
+.observatory-head p {
+  max-width: 72ch;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.observatory-status {
+  display: grid;
+  align-content: start;
+  justify-items: end;
+  gap: var(--space-2);
+}
+
+.observatory-error {
+  color: var(--failure);
+}
+
+.link-toggle {
+  margin-top: var(--space-1);
+}
+
+.store-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.store-panel {
+  padding: var(--space-4);
+}
+
+.store-panel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.store-panel h3 {
+  color: var(--node-color);
+  font-size: var(--text-lg);
+  font-weight: 900;
+}
+
+.store-empty {
+  color: var(--text-faint);
+  font-size: var(--text-sm);
+}
+
+.store-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.store-list li {
+  display: grid;
+  gap: 4px;
+  padding: var(--space-3);
+  border: 1px solid color-mix(in oklab, var(--stored) 35%, var(--line-subtle));
+  border-radius: var(--radius-md);
+  background: var(--stored-soft);
+  animation: rise-in var(--duration-state) var(--ease-arrive);
+}
+
+.store-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-strong);
+  font-weight: 700;
+}
+
+.store-title svg {
+  color: var(--stored);
+}
+
+.store-id {
+  color: var(--text-body);
+  font-size: var(--text-xs);
+}
+
+.store-meta {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.store-constraints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.observatory-log {
+  padding: var(--space-4);
+}
+
+.observatory-log header {
+  margin-bottom: var(--space-3);
+}
+
+@media (max-width: 1100px) {
+  .store-columns {
+    grid-template-columns: 1fr;
+  }
+}

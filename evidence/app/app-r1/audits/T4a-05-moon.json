@@ -1,0 +1,92 @@
+{
+  "game_id": "g-20261213T074614-d48f",
+  "status": "active",
+  "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+  "last_applied_seq": 1,
+  "applications_per_move": {
+    "g-20261213T074614-d48f:1": 1
+  },
+  "moves": [
+    {
+      "seq": 1,
+      "move_id": "g-20261213T074614-d48f:1",
+      "origin": "remote",
+      "uci": "e2e4",
+      "delivery_state": null,
+      "applied_ms": 1797147974515,
+      "acked_ms": null,
+      "applied_from_bundle": "dtn://earth/chess-850463174508-0"
+    }
+  ],
+  "duplicates_detected": 1,
+  "implicit_acks": 0,
+  "rejections": {},
+  "transmissions": [
+    {
+      "bundle_id": "dtn://moon/chess-850463174399-0",
+      "message_key": "ack_new_game:g-20261213T074614-d48f",
+      "attempt": 1,
+      "reason": "initial",
+      "submitted_ms": 1797147974399,
+      "creation_ms": 1797147974399,
+      "lifetime_ms": 300000,
+      "payload_bytes": 185
+    },
+    {
+      "bundle_id": "dtn://moon/chess-850463174518-0",
+      "message_key": "ack_move:g-20261213T074614-d48f:1",
+      "attempt": 1,
+      "reason": "initial",
+      "submitted_ms": 1797147974519,
+      "creation_ms": 1797147974518,
+      "lifetime_ms": 300000,
+      "payload_bytes": 205
+    },
+    {
+      "bundle_id": "dtn://moon/chess-850463174635-0",
+      "message_key": "ack_move:g-20261213T074614-d48f:1",
+      "attempt": 2,
+      "reason": "duplicate_reack",
+      "submitted_ms": 1797147974636,
+      "creation_ms": 1797147974635,
+      "lifetime_ms": 300000,
+      "payload_bytes": 205
+    }
+  ],
+  "receptions": [
+    {
+      "bundle_id": "dtn://earth/chess-850463174392-0",
+      "kind": "new_game",
+      "reference": "g-20261213T074614-d48f",
+      "seq": null,
+      "decision": "game_accepted",
+      "reason": null,
+      "received_ms": 1797147974397,
+      "creation_ms": 1797147974392,
+      "payload_bytes": 236
+    },
+    {
+      "bundle_id": "dtn://earth/chess-850463174508-0",
+      "kind": "move",
+      "reference": "g-20261213T074614-d48f:1",
+      "seq": 1,
+      "decision": "applied",
+      "reason": null,
+      "received_ms": 1797147974515,
+      "creation_ms": 1797147974508,
+      "payload_bytes": 290
+    },
+    {
+      "bundle_id": "dtn://earth/chess-850463174627-0",
+      "kind": "move",
+      "reference": "g-20261213T074614-d48f:1",
+      "seq": 1,
+      "decision": "duplicate_reacked",
+      "reason": null,
+      "received_ms": 1797147974632,
+      "creation_ms": 1797147974627,
+      "payload_bytes": 290
+    }
+  ],
+  "awaiting_ack": []
+}

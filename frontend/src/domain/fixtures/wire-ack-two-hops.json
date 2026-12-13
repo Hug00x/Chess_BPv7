@@ -1,0 +1,481 @@
+{
+ "bundle_id": "dtn://moon/chess-850433756831-0",
+ "observations": [
+  {
+   "observation_point": "link:moon-relay",
+   "node_eid": "dtn://moon/",
+   "captured_ms": 1797118556835,
+   "bytes_origin": "bytes_no_fio_tcpclv4",
+   "link": {
+    "from": "moon",
+    "to": "relay"
+   },
+   "size_bytes": 306,
+   "hex": "9f8907040282016d2f2f65617274682f636865737382016c2f2f6d6f6f6e2f636865737382016c2f2f6d6f6f6e2f6368657373821b000000c601cd4e9f001a000493e0444bc260bd85060200004a8201672f2f6d6f6f6e2f860101000258cd7b2266656e5f6170706c696564223a22726e62716b626e722f70707070707070702f382f382f3350342f382f50505031505050502f524e42514b424e522062204b516b71202d20302031222c2267616d655f6964223a22672d3230323631323132543233333535352d39353039222c226d6f76655f6964223a22672d3230323631323132543233333535352d393530393a31222c22736368656d615f76657273696f6e223a312c22736571223a312c227375626a656374223a226d6f7665222c2274797065223a2261636b227d44da59b2ffff",
+   "decoded": {
+    "bundle_id": "dtn://moon/chess-850433756831-0",
+    "size_bytes": 306,
+    "source": "dtn://moon/chess",
+    "destination": "dtn://earth/chess",
+    "report_to": "dtn://moon/chess",
+    "creation_dtn_ms": 850433756831,
+    "creation_sequence": 0,
+    "lifetime_ms": 300000,
+    "all_crcs_verified": true,
+    "diagnostic": [
+     [
+      7,
+      4,
+      2,
+      [
+       1,
+       "//earth/chess"
+      ],
+      [
+       1,
+       "//moon/chess"
+      ],
+      [
+       1,
+       "//moon/chess"
+      ],
+      [
+       850433756831,
+       0
+      ],
+      300000,
+      {
+       "bstr": "4bc260bd",
+       "length": 4
+      }
+     ],
+     [
+      6,
+      2,
+      0,
+      0,
+      {
+       "bstr": "8201672f2f6d6f6f6e2f",
+       "length": 10
+      }
+     ],
+     [
+      1,
+      1,
+      0,
+      2,
+      {
+       "bstr": "7b2266656e5f6170706c696564223a22726e62716b626e722f70707070707070702f382f382f3350342f382f50505031505050502f524e42514b424e522062204b516b71202d20302031222c2267616d655f6964223a22672d3230323631323132543233333535352d39353039222c226d6f76655f6964223a22672d3230323631323132543233333535352d393530393a31222c22736368656d615f76657273696f6e223a312c22736571223a312c227375626a656374223a226d6f7665222c2274797065223a2261636b227d",
+       "length": 205
+      },
+      {
+       "bstr": "da59b2ff",
+       "length": 4
+      }
+     ]
+    ],
+    "blocks": [
+     {
+      "kind": "primary",
+      "title": "Primary Block",
+      "block_type": null,
+      "block_number": 0,
+      "span": {
+       "start": 1,
+       "end": 72
+      },
+      "flags": [
+       "must_not_fragment"
+      ],
+      "fields": [
+       {
+        "name": "version",
+        "value": 7,
+        "display": "7"
+       },
+       {
+        "name": "bundle_control_flags",
+        "value": 4,
+        "display": "0x000004 (must_not_fragment)"
+       },
+       {
+        "name": "crc_type",
+        "value": 2,
+        "display": "2 (CRC-32C)"
+       },
+       {
+        "name": "destination",
+        "value": "dtn://earth/chess",
+        "display": "dtn://earth/chess"
+       },
+       {
+        "name": "source",
+        "value": "dtn://moon/chess",
+        "display": "dtn://moon/chess"
+       },
+       {
+        "name": "report_to",
+        "value": "dtn://moon/chess",
+        "display": "dtn://moon/chess"
+       },
+       {
+        "name": "creation_timestamp",
+        "value": [
+         850433756831,
+         0
+        ],
+        "display": "850433756831 ms DTN (2026-12-12T23:35:56.831Z), seq 0"
+       },
+       {
+        "name": "lifetime_ms",
+        "value": 300000,
+        "display": "300000 ms"
+       }
+      ],
+      "crc": {
+       "type": 2,
+       "label": "CRC-32C",
+       "value_hex": "4bc260bd",
+       "computed_hex": "4bc260bd",
+       "verified": true
+      }
+     },
+     {
+      "kind": "canonical",
+      "title": "Previous Node Block",
+      "block_type": 6,
+      "block_number": 2,
+      "span": {
+       "start": 72,
+       "end": 88
+      },
+      "flags": [],
+      "fields": [
+       {
+        "name": "block_type",
+        "value": 6,
+        "display": "6"
+       },
+       {
+        "name": "block_number",
+        "value": 2,
+        "display": "2"
+       },
+       {
+        "name": "block_control_flags",
+        "value": 0,
+        "display": "0x00 (nenhuma)"
+       },
+       {
+        "name": "crc_type",
+        "value": 0,
+        "display": "0 (sem CRC)"
+       },
+       {
+        "name": "previous_node",
+        "value": "dtn://moon/",
+        "display": "dtn://moon/"
+       }
+      ],
+      "crc": {
+       "type": 0,
+       "label": "sem CRC",
+       "value_hex": null,
+       "computed_hex": null,
+       "verified": null
+      }
+     },
+     {
+      "kind": "canonical",
+      "title": "Payload Block",
+      "block_type": 1,
+      "block_number": 1,
+      "span": {
+       "start": 88,
+       "end": 305
+      },
+      "flags": [],
+      "fields": [
+       {
+        "name": "block_type",
+        "value": 1,
+        "display": "1"
+       },
+       {
+        "name": "block_number",
+        "value": 1,
+        "display": "1"
+       },
+       {
+        "name": "block_control_flags",
+        "value": 0,
+        "display": "0x00 (nenhuma)"
+       },
+       {
+        "name": "crc_type",
+        "value": 2,
+        "display": "2 (CRC-32C)"
+       },
+       {
+        "name": "data_length",
+        "value": 205,
+        "display": "205 bytes"
+       },
+       {
+        "name": "data_utf8",
+        "value": "{\"fen_applied\":\"rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1\",\"game_id\":\"g-20261212T233555-9509\",\"move_id\":\"g-20261212T233555-9509:1\",\"schema_version\":1,\"seq\":1,\"subject\":\"move\",\"type\":\"ack\"}",
+        "display": "{\"fen_applied\":\"rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1\",\"game_id\":\"g-20261212T233555-9509\",\"move_id\":\"g-20261212T233555-9509:1\",\"schema_version\":1,\"seq\":1,\"subject\":\"move\",\"type\":\"ack\"}"
+       }
+      ],
+      "crc": {
+       "type": 2,
+       "label": "CRC-32C",
+       "value_hex": "da59b2ff",
+       "computed_hex": "da59b2ff",
+       "verified": true
+      }
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "observation_point": "link:relay-earth",
+   "node_eid": "dtn://relay/",
+   "captured_ms": 1797118556836,
+   "bytes_origin": "bytes_no_fio_tcpclv4",
+   "link": {
+    "from": "relay",
+    "to": "earth"
+   },
+   "size_bytes": 307,
+   "hex": "9f8907040282016d2f2f65617274682f636865737382016c2f2f6d6f6f6e2f636865737382016c2f2f6d6f6f6e2f6368657373821b000000c601cd4e9f001a000493e0444bc260bd85060200004b8201682f2f72656c61792f860101000258cd7b2266656e5f6170706c696564223a22726e62716b626e722f70707070707070702f382f382f3350342f382f50505031505050502f524e42514b424e522062204b516b71202d20302031222c2267616d655f6964223a22672d3230323631323132543233333535352d39353039222c226d6f76655f6964223a22672d3230323631323132543233333535352d393530393a31222c22736368656d615f76657273696f6e223a312c22736571223a312c227375626a656374223a226d6f7665222c2274797065223a2261636b227d44da59b2ffff",
+   "decoded": {
+    "bundle_id": "dtn://moon/chess-850433756831-0",
+    "size_bytes": 307,
+    "source": "dtn://moon/chess",
+    "destination": "dtn://earth/chess",
+    "report_to": "dtn://moon/chess",
+    "creation_dtn_ms": 850433756831,
+    "creation_sequence": 0,
+    "lifetime_ms": 300000,
+    "all_crcs_verified": true,
+    "diagnostic": [
+     [
+      7,
+      4,
+      2,
+      [
+       1,
+       "//earth/chess"
+      ],
+      [
+       1,
+       "//moon/chess"
+      ],
+      [
+       1,
+       "//moon/chess"
+      ],
+      [
+       850433756831,
+       0
+      ],
+      300000,
+      {
+       "bstr": "4bc260bd",
+       "length": 4
+      }
+     ],
+     [
+      6,
+      2,
+      0,
+      0,
+      {
+       "bstr": "8201682f2f72656c61792f",
+       "length": 11
+      }
+     ],
+     [
+      1,
+      1,
+      0,
+      2,
+      {
+       "bstr": "7b2266656e5f6170706c696564223a22726e62716b626e722f70707070707070702f382f382f3350342f382f50505031505050502f524e42514b424e522062204b516b71202d20302031222c2267616d655f6964223a22672d3230323631323132543233333535352d39353039222c226d6f76655f6964223a22672d3230323631323132543233333535352d393530393a31222c22736368656d615f76657273696f6e223a312c22736571223a312c227375626a656374223a226d6f7665222c2274797065223a2261636b227d",
+       "length": 205
+      },
+      {
+       "bstr": "da59b2ff",
+       "length": 4
+      }
+     ]
+    ],
+    "blocks": [
+     {
+      "kind": "primary",
+      "title": "Primary Block",
+      "block_type": null,
+      "block_number": 0,
+      "span": {
+       "start": 1,
+       "end": 72
+      },
+      "flags": [
+       "must_not_fragment"
+      ],
+      "fields": [
+       {
+        "name": "version",
+        "value": 7,
+        "display": "7"
+       },
+       {
+        "name": "bundle_control_flags",
+        "value": 4,
+        "display": "0x000004 (must_not_fragment)"
+       },
+       {
+        "name": "crc_type",
+        "value": 2,
+        "display": "2 (CRC-32C)"
+       },
+       {
+        "name": "destination",
+        "value": "dtn://earth/chess",
+        "display": "dtn://earth/chess"
+       },
+       {
+        "name": "source",
+        "value": "dtn://moon/chess",
+        "display": "dtn://moon/chess"
+       },
+       {
+        "name": "report_to",
+        "value": "dtn://moon/chess",
+        "display": "dtn://moon/chess"
+       },
+       {
+        "name": "creation_timestamp",
+        "value": [
+         850433756831,
+         0
+        ],
+        "display": "850433756831 ms DTN (2026-12-12T23:35:56.831Z), seq 0"
+       },
+       {
+        "name": "lifetime_ms",
+        "value": 300000,
+        "display": "300000 ms"
+       }
+      ],
+      "crc": {
+       "type": 2,
+       "label": "CRC-32C",
+       "value_hex": "4bc260bd",
+       "computed_hex": "4bc260bd",
+       "verified": true
+      }
+     },
+     {
+      "kind": "canonical",
+      "title": "Previous Node Block",
+      "block_type": 6,
+      "block_number": 2,
+      "span": {
+       "start": 72,
+       "end": 89
+      },
+      "flags": [],
+      "fields": [
+       {
+        "name": "block_type",
+        "value": 6,
+        "display": "6"
+       },
+       {
+        "name": "block_number",
+        "value": 2,
+        "display": "2"
+       },
+       {
+        "name": "block_control_flags",
+        "value": 0,
+        "display": "0x00 (nenhuma)"
+       },
+       {
+        "name": "crc_type",
+        "value": 0,
+        "display": "0 (sem CRC)"
+       },
+       {
+        "name": "previous_node",
+        "value": "dtn://relay/",
+        "display": "dtn://relay/"
+       }
+      ],
+      "crc": {
+       "type": 0,
+       "label": "sem CRC",
+       "value_hex": null,
+       "computed_hex": null,
+       "verified": null
+      }
+     },
+     {
+      "kind": "canonical",
+      "title": "Payload Block",
+      "block_type": 1,
+      "block_number": 1,
+      "span": {
+       "start": 89,
+       "end": 306
+      },
+      "flags": [],
+      "fields": [
+       {
+        "name": "block_type",
+        "value": 1,
+        "display": "1"
+       },
+       {
+        "name": "block_number",
+        "value": 1,
+        "display": "1"
+       },
+       {
+        "name": "block_control_flags",
+        "value": 0,
+        "display": "0x00 (nenhuma)"
+       },
+       {
+        "name": "crc_type",
+        "value": 2,
+        "display": "2 (CRC-32C)"
+       },
+       {
+        "name": "data_length",
+        "value": 205,
+        "display": "205 bytes"
+       },
+       {
+        "name": "data_utf8",
+        "value": "{\"fen_applied\":\"rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1\",\"game_id\":\"g-20261212T233555-9509\",\"move_id\":\"g-20261212T233555-9509:1\",\"schema_version\":1,\"seq\":1,\"subject\":\"move\",\"type\":\"ack\"}",
+        "display": "{\"fen_applied\":\"rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1\",\"game_id\":\"g-20261212T233555-9509\",\"move_id\":\"g-20261212T233555-9509:1\",\"schema_version\":1,\"seq\":1,\"subject\":\"move\",\"type\":\"ack\"}"
+       }
+      ],
+      "crc": {
+       "type": 2,
+       "label": "CRC-32C",
+       "value_hex": "da59b2ff",
+       "computed_hex": "da59b2ff",
+       "verified": true
+      }
+     }
+    ]
+   },
+   "error": null
+  }
+ ]
+}

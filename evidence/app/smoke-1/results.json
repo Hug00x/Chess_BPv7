@@ -1,0 +1,91 @@
+[
+  {
+    "test": "T1",
+    "repetition": 1,
+    "params": {},
+    "game_id": "g-20261212T235314-5117",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-12T23:53:14.526+00:00",
+    "finished": "2026-12-12T23:53:16.744+00:00",
+    "checks": {
+      "fen": "r1bqkb1r/ppp2ppp/2n5/3p4/2Bpn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 7",
+      "moves": 12
+    }
+  },
+  {
+    "test": "T2",
+    "repetition": 1,
+    "params": {
+      "hold_s": 5
+    },
+    "game_id": "g-20261212T235316-ae07",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-12T23:53:16.750+00:00",
+    "finished": "2026-12-12T23:53:25.927+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850434797183-0",
+      "hold_s": 5,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T3",
+    "repetition": 1,
+    "params": {},
+    "game_id": "g-20261212T235325-09a8",
+    "passed": false,
+    "error": "CheckFailed: duplicado inesperado",
+    "started": "2026-12-12T23:53:25.933+00:00",
+    "finished": "2026-12-12T23:53:41.486+00:00",
+    "checks": {}
+  },
+  {
+    "test": "T4a",
+    "repetition": 1,
+    "params": {},
+    "game_id": "g-20261212T235341-75fc",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-12T23:53:41.492+00:00",
+    "finished": "2026-12-12T23:53:43.418+00:00",
+    "checks": {
+      "bundles": [
+        "dtn://earth/chess-850434821621-0",
+        "dtn://earth/chess-850434821744-0"
+      ],
+      "duplicates_detected": 1
+    }
+  },
+  {
+    "test": "T4b",
+    "repetition": 1,
+    "params": {},
+    "game_id": "g-20261212T235343-4841",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-12T23:53:43.423+00:00",
+    "finished": "2026-12-12T23:53:46.172+00:00",
+    "checks": {
+      "implicit_acks": 1,
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2"
+    }
+  },
+  {
+    "test": "T4c",
+    "repetition": 1,
+    "params": {},
+    "game_id": "g-20261212T235346-fe8b",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-12T23:53:46.178+00:00",
+    "finished": "2026-12-12T23:53:48.000+00:00",
+    "checks": {
+      "rejections": {
+        "future_seq": 1
+      },
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  }
+]

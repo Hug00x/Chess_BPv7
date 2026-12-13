@@ -1,0 +1,11 @@
+# Desenvolvimento: usa o código e o frontend compilado do disco sem reconstruir a imagem.
+#   docker compose -f infra/compose.local.yml -f infra/compose.app.yml -f infra/compose.dev.yml up -d
+services:
+  earth-app:
+    volumes:
+      - ../backend/src:/app/src:ro
+      - ../frontend/dist:/app/static:ro
+  moon-app:
+    volumes:
+      - ../backend/src:/app/src:ro
+      - ../frontend/dist:/app/static:ro

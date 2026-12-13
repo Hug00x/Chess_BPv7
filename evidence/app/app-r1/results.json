@@ -1,0 +1,1192 @@
+[
+  {
+    "test": "T1",
+    "repetition": 1,
+    "params": {},
+    "game_id": "g-20261213T073028-9178",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:30:28.172+00:00",
+    "finished": "2026-12-13T07:30:30.097+00:00",
+    "checks": {
+      "fen": "r1bqkb1r/ppp2ppp/2n5/3p4/2Bpn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 7",
+      "moves": 12
+    }
+  },
+  {
+    "test": "T1",
+    "repetition": 2,
+    "params": {},
+    "game_id": "g-20261213T073030-81c4",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:30:30.103+00:00",
+    "finished": "2026-12-13T07:30:31.909+00:00",
+    "checks": {
+      "fen": "r1bqkb1r/ppp2ppp/2n5/3p4/2Bpn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 7",
+      "moves": 12
+    }
+  },
+  {
+    "test": "T1",
+    "repetition": 3,
+    "params": {},
+    "game_id": "g-20261213T073031-e7d7",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:30:31.915+00:00",
+    "finished": "2026-12-13T07:30:33.735+00:00",
+    "checks": {
+      "fen": "r1bqkb1r/ppp2ppp/2n5/3p4/2Bpn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 7",
+      "moves": 12
+    }
+  },
+  {
+    "test": "T1",
+    "repetition": 4,
+    "params": {},
+    "game_id": "g-20261213T073033-1dae",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:30:33.742+00:00",
+    "finished": "2026-12-13T07:30:35.545+00:00",
+    "checks": {
+      "fen": "r1bqkb1r/ppp2ppp/2n5/3p4/2Bpn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 7",
+      "moves": 12
+    }
+  },
+  {
+    "test": "T1",
+    "repetition": 5,
+    "params": {},
+    "game_id": "g-20261213T073035-077e",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:30:35.553+00:00",
+    "finished": "2026-12-13T07:30:37.337+00:00",
+    "checks": {
+      "fen": "r1bqkb1r/ppp2ppp/2n5/3p4/2Bpn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 7",
+      "moves": 12
+    }
+  },
+  {
+    "test": "T1",
+    "repetition": 6,
+    "params": {},
+    "game_id": "g-20261213T073037-ccc2",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:30:37.345+00:00",
+    "finished": "2026-12-13T07:30:39.538+00:00",
+    "checks": {
+      "fen": "r1bqkb1r/ppp2ppp/2n5/3p4/2Bpn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 7",
+      "moves": 12
+    }
+  },
+  {
+    "test": "T1",
+    "repetition": 7,
+    "params": {},
+    "game_id": "g-20261213T073039-629e",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:30:39.545+00:00",
+    "finished": "2026-12-13T07:30:41.349+00:00",
+    "checks": {
+      "fen": "r1bqkb1r/ppp2ppp/2n5/3p4/2Bpn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 7",
+      "moves": 12
+    }
+  },
+  {
+    "test": "T1",
+    "repetition": 8,
+    "params": {},
+    "game_id": "g-20261213T073041-c44d",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:30:41.356+00:00",
+    "finished": "2026-12-13T07:30:43.146+00:00",
+    "checks": {
+      "fen": "r1bqkb1r/ppp2ppp/2n5/3p4/2Bpn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 7",
+      "moves": 12
+    }
+  },
+  {
+    "test": "T1",
+    "repetition": 9,
+    "params": {},
+    "game_id": "g-20261213T073043-7510",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:30:43.154+00:00",
+    "finished": "2026-12-13T07:30:45.060+00:00",
+    "checks": {
+      "fen": "r1bqkb1r/ppp2ppp/2n5/3p4/2Bpn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 7",
+      "moves": 12
+    }
+  },
+  {
+    "test": "T1",
+    "repetition": 10,
+    "params": {},
+    "game_id": "g-20261213T073045-dbd1",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:30:45.067+00:00",
+    "finished": "2026-12-13T07:30:46.875+00:00",
+    "checks": {
+      "fen": "r1bqkb1r/ppp2ppp/2n5/3p4/2Bpn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 7",
+      "moves": 12
+    }
+  },
+  {
+    "test": "T2",
+    "repetition": 1,
+    "params": {
+      "hold_s": 10
+    },
+    "game_id": "g-20261213T073046-c194",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:30:46.882+00:00",
+    "finished": "2026-12-13T07:31:01.494+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850462247253-0",
+      "hold_s": 10,
+      "sat_moon_closed_ms": 10403,
+      "relay_retention_ms": 11738,
+      "forwarded_after_open_ms": 1343,
+      "relay_failed_attempts": 11,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T2",
+    "repetition": 2,
+    "params": {
+      "hold_s": 10
+    },
+    "game_id": "g-20261213T073101-d510",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:31:01.499+00:00",
+    "finished": "2026-12-13T07:31:15.492+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850462261873-0",
+      "hold_s": 10,
+      "sat_moon_closed_ms": 10396,
+      "relay_retention_ms": 11092,
+      "forwarded_after_open_ms": 709,
+      "relay_failed_attempts": 12,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T2",
+    "repetition": 3,
+    "params": {
+      "hold_s": 10
+    },
+    "game_id": "g-20261213T073115-1810",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:31:15.497+00:00",
+    "finished": "2026-12-13T07:31:29.554+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850462275869-0",
+      "hold_s": 10,
+      "sat_moon_closed_ms": 10391,
+      "relay_retention_ms": 11097,
+      "forwarded_after_open_ms": 714,
+      "relay_failed_attempts": 12,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T2",
+    "repetition": 4,
+    "params": {
+      "hold_s": 10
+    },
+    "game_id": "g-20261213T073129-c380",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:31:29.559+00:00",
+    "finished": "2026-12-13T07:31:43.520+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850462289933-0",
+      "hold_s": 10,
+      "sat_moon_closed_ms": 10399,
+      "relay_retention_ms": 11033,
+      "forwarded_after_open_ms": 647,
+      "relay_failed_attempts": 11,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T2",
+    "repetition": 5,
+    "params": {
+      "hold_s": 10
+    },
+    "game_id": "g-20261213T073143-b331",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:31:43.525+00:00",
+    "finished": "2026-12-13T07:31:57.431+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850462303899-0",
+      "hold_s": 10,
+      "sat_moon_closed_ms": 10401,
+      "relay_retention_ms": 11066,
+      "forwarded_after_open_ms": 678,
+      "relay_failed_attempts": 12,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T2",
+    "repetition": 6,
+    "params": {
+      "hold_s": 10
+    },
+    "game_id": "g-20261213T073157-d342",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:31:57.437+00:00",
+    "finished": "2026-12-13T07:32:11.494+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850462317812-0",
+      "hold_s": 10,
+      "sat_moon_closed_ms": 10396,
+      "relay_retention_ms": 11153,
+      "forwarded_after_open_ms": 765,
+      "relay_failed_attempts": 12,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T2",
+    "repetition": 7,
+    "params": {
+      "hold_s": 10
+    },
+    "game_id": "g-20261213T073211-88f0",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:32:11.500+00:00",
+    "finished": "2026-12-13T07:32:25.488+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850462331877-0",
+      "hold_s": 10,
+      "sat_moon_closed_ms": 10402,
+      "relay_retention_ms": 11088,
+      "forwarded_after_open_ms": 700,
+      "relay_failed_attempts": 12,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T2",
+    "repetition": 8,
+    "params": {
+      "hold_s": 10
+    },
+    "game_id": "g-20261213T073225-f48b",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:32:25.494+00:00",
+    "finished": "2026-12-13T07:32:39.517+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850462345870-0",
+      "hold_s": 10,
+      "sat_moon_closed_ms": 10405,
+      "relay_retention_ms": 11096,
+      "forwarded_after_open_ms": 706,
+      "relay_failed_attempts": 12,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T2",
+    "repetition": 9,
+    "params": {
+      "hold_s": 10
+    },
+    "game_id": "g-20261213T073239-fd78",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:32:39.522+00:00",
+    "finished": "2026-12-13T07:32:53.511+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850462359895-0",
+      "hold_s": 10,
+      "sat_moon_closed_ms": 10403,
+      "relay_retention_ms": 11071,
+      "forwarded_after_open_ms": 680,
+      "relay_failed_attempts": 12,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T2",
+    "repetition": 10,
+    "params": {
+      "hold_s": 10
+    },
+    "game_id": "g-20261213T073253-602b",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:32:53.517+00:00",
+    "finished": "2026-12-13T07:33:07.474+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850462373893-0",
+      "hold_s": 10,
+      "sat_moon_closed_ms": 10400,
+      "relay_retention_ms": 11073,
+      "forwarded_after_open_ms": 686,
+      "relay_failed_attempts": 12,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T2",
+    "repetition": 1,
+    "params": {
+      "hold_s": 60
+    },
+    "game_id": "g-20261213T073307-96af",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:33:07.480+00:00",
+    "finished": "2026-12-13T07:34:11.547+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850462387847-0",
+      "hold_s": 60,
+      "sat_moon_closed_ms": 60394,
+      "relay_retention_ms": 61118,
+      "forwarded_after_open_ms": 732,
+      "relay_failed_attempts": 62,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T2",
+    "repetition": 2,
+    "params": {
+      "hold_s": 60
+    },
+    "game_id": "g-20261213T073411-790a",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:34:11.553+00:00",
+    "finished": "2026-12-13T07:35:15.530+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850462451926-0",
+      "hold_s": 60,
+      "sat_moon_closed_ms": 60393,
+      "relay_retention_ms": 61038,
+      "forwarded_after_open_ms": 659,
+      "relay_failed_attempts": 61,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T2",
+    "repetition": 3,
+    "params": {
+      "hold_s": 60
+    },
+    "game_id": "g-20261213T073515-4d76",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:35:15.536+00:00",
+    "finished": "2026-12-13T07:36:19.515+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850462515915-0",
+      "hold_s": 60,
+      "sat_moon_closed_ms": 60403,
+      "relay_retention_ms": 61010,
+      "forwarded_after_open_ms": 622,
+      "relay_failed_attempts": 62,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T2",
+    "repetition": 4,
+    "params": {
+      "hold_s": 60
+    },
+    "game_id": "g-20261213T073619-6544",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:36:19.521+00:00",
+    "finished": "2026-12-13T07:37:23.570+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850462579895-0",
+      "hold_s": 60,
+      "sat_moon_closed_ms": 60397,
+      "relay_retention_ms": 61073,
+      "forwarded_after_open_ms": 680,
+      "relay_failed_attempts": 62,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T2",
+    "repetition": 5,
+    "params": {
+      "hold_s": 60
+    },
+    "game_id": "g-20261213T073723-c71f",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:37:23.576+00:00",
+    "finished": "2026-12-13T07:38:27.507+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850462643965-0",
+      "hold_s": 60,
+      "sat_moon_closed_ms": 60414,
+      "relay_retention_ms": 61001,
+      "forwarded_after_open_ms": 601,
+      "relay_failed_attempts": 61,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T2",
+    "repetition": 6,
+    "params": {
+      "hold_s": 60
+    },
+    "game_id": "g-20261213T073827-e05a",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:38:27.513+00:00",
+    "finished": "2026-12-13T07:39:31.713+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850462707886-0",
+      "hold_s": 60,
+      "sat_moon_closed_ms": 60395,
+      "relay_retention_ms": 61080,
+      "forwarded_after_open_ms": 697,
+      "relay_failed_attempts": 62,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T2",
+    "repetition": 7,
+    "params": {
+      "hold_s": 60
+    },
+    "game_id": "g-20261213T073931-09ab",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:39:31.719+00:00",
+    "finished": "2026-12-13T07:40:35.498+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850462772220-0",
+      "hold_s": 60,
+      "sat_moon_closed_ms": 60392,
+      "relay_retention_ms": 60745,
+      "forwarded_after_open_ms": 360,
+      "relay_failed_attempts": 61,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T2",
+    "repetition": 8,
+    "params": {
+      "hold_s": 60
+    },
+    "game_id": "g-20261213T074035-99a5",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:40:35.504+00:00",
+    "finished": "2026-12-13T07:41:39.504+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850462835886-0",
+      "hold_s": 60,
+      "sat_moon_closed_ms": 60395,
+      "relay_retention_ms": 61080,
+      "forwarded_after_open_ms": 692,
+      "relay_failed_attempts": 62,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T2",
+    "repetition": 9,
+    "params": {
+      "hold_s": 60
+    },
+    "game_id": "g-20261213T074139-c6d6",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:41:39.510+00:00",
+    "finished": "2026-12-13T07:42:43.492+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850462899888-0",
+      "hold_s": 60,
+      "sat_moon_closed_ms": 60400,
+      "relay_retention_ms": 61077,
+      "forwarded_after_open_ms": 691,
+      "relay_failed_attempts": 62,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T2",
+    "repetition": 10,
+    "params": {
+      "hold_s": 60
+    },
+    "game_id": "g-20261213T074243-9344",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:42:43.497+00:00",
+    "finished": "2026-12-13T07:43:47.537+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850462963874-0",
+      "hold_s": 60,
+      "sat_moon_closed_ms": 60395,
+      "relay_retention_ms": 61091,
+      "forwarded_after_open_ms": 709,
+      "relay_failed_attempts": 62,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T3",
+    "repetition": 1,
+    "params": {},
+    "game_id": "g-20261213T074347-3a8f",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:43:47.543+00:00",
+    "finished": "2026-12-13T07:44:01.353+00:00",
+    "checks": {
+      "expired_bundle": "dtn://earth/chess-850463027915-0",
+      "expiry_logged": "2026-12-13T07:43:57.926+00:00",
+      "relay_failed_attempts": 11,
+      "resent_bundle": "dtn://earth/chess-850463039749-0"
+    }
+  },
+  {
+    "test": "T3",
+    "repetition": 2,
+    "params": {},
+    "game_id": "g-20261213T074401-85c8",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:44:01.358+00:00",
+    "finished": "2026-12-13T07:44:15.372+00:00",
+    "checks": {
+      "expired_bundle": "dtn://earth/chess-850463041736-0",
+      "expiry_logged": "2026-12-13T07:44:11.927+00:00",
+      "relay_failed_attempts": 11,
+      "resent_bundle": "dtn://earth/chess-850463053761-0"
+    }
+  },
+  {
+    "test": "T3",
+    "repetition": 3,
+    "params": {},
+    "game_id": "g-20261213T074415-c350",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:44:15.378+00:00",
+    "finished": "2026-12-13T07:44:29.319+00:00",
+    "checks": {
+      "expired_bundle": "dtn://earth/chess-850463055755-0",
+      "expiry_logged": "2026-12-13T07:44:25.926+00:00",
+      "relay_failed_attempts": 11,
+      "resent_bundle": "dtn://earth/chess-850463067709-0"
+    }
+  },
+  {
+    "test": "T3",
+    "repetition": 4,
+    "params": {},
+    "game_id": "g-20261213T074429-e4ff",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:44:29.326+00:00",
+    "finished": "2026-12-13T07:44:43.321+00:00",
+    "checks": {
+      "expired_bundle": "dtn://earth/chess-850463069717-0",
+      "expiry_logged": "2026-12-13T07:44:39.927+00:00",
+      "relay_failed_attempts": 11,
+      "resent_bundle": "dtn://earth/chess-850463081724-0"
+    }
+  },
+  {
+    "test": "T3",
+    "repetition": 5,
+    "params": {},
+    "game_id": "g-20261213T074443-2bc8",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:44:43.328+00:00",
+    "finished": "2026-12-13T07:44:57.363+00:00",
+    "checks": {
+      "expired_bundle": "dtn://earth/chess-850463083707-0",
+      "expiry_logged": "2026-12-13T07:44:53.926+00:00",
+      "relay_failed_attempts": 11,
+      "resent_bundle": "dtn://earth/chess-850463095755-0"
+    }
+  },
+  {
+    "test": "T3",
+    "repetition": 6,
+    "params": {},
+    "game_id": "g-20261213T074457-041b",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:44:57.369+00:00",
+    "finished": "2026-12-13T07:45:11.378+00:00",
+    "checks": {
+      "expired_bundle": "dtn://earth/chess-850463097747-0",
+      "expiry_logged": "2026-12-13T07:45:07.927+00:00",
+      "relay_failed_attempts": 11,
+      "resent_bundle": "dtn://earth/chess-850463109770-0"
+    }
+  },
+  {
+    "test": "T3",
+    "repetition": 7,
+    "params": {},
+    "game_id": "g-20261213T074511-71d2",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:45:11.384+00:00",
+    "finished": "2026-12-13T07:45:25.303+00:00",
+    "checks": {
+      "expired_bundle": "dtn://earth/chess-850463111759-0",
+      "expiry_logged": "2026-12-13T07:45:21.926+00:00",
+      "relay_failed_attempts": 11,
+      "resent_bundle": "dtn://earth/chess-850463123695-0"
+    }
+  },
+  {
+    "test": "T3",
+    "repetition": 8,
+    "params": {},
+    "game_id": "g-20261213T074525-e58b",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:45:25.310+00:00",
+    "finished": "2026-12-13T07:45:39.310+00:00",
+    "checks": {
+      "expired_bundle": "dtn://earth/chess-850463125687-0",
+      "expiry_logged": "2026-12-13T07:45:35.926+00:00",
+      "relay_failed_attempts": 11,
+      "resent_bundle": "dtn://earth/chess-850463137701-0"
+    }
+  },
+  {
+    "test": "T3",
+    "repetition": 9,
+    "params": {},
+    "game_id": "g-20261213T074539-a490",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:45:39.316+00:00",
+    "finished": "2026-12-13T07:45:53.353+00:00",
+    "checks": {
+      "expired_bundle": "dtn://earth/chess-850463139701-0",
+      "expiry_logged": "2026-12-13T07:45:49.926+00:00",
+      "relay_failed_attempts": 11,
+      "resent_bundle": "dtn://earth/chess-850463151753-0"
+    }
+  },
+  {
+    "test": "T3",
+    "repetition": 10,
+    "params": {},
+    "game_id": "g-20261213T074553-a884",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:45:53.359+00:00",
+    "finished": "2026-12-13T07:46:07.293+00:00",
+    "checks": {
+      "expired_bundle": "dtn://earth/chess-850463153749-0",
+      "expiry_logged": "2026-12-13T07:46:03.926+00:00",
+      "relay_failed_attempts": 11,
+      "resent_bundle": "dtn://earth/chess-850463165687-0"
+    }
+  },
+  {
+    "test": "T4a",
+    "repetition": 1,
+    "params": {},
+    "game_id": "g-20261213T074607-2433",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:07.299+00:00",
+    "finished": "2026-12-13T07:46:09.043+00:00",
+    "checks": {
+      "bundles": [
+        "dtn://earth/chess-850463167424-0",
+        "dtn://earth/chess-850463167539-0"
+      ],
+      "duplicates_detected": 1
+    }
+  },
+  {
+    "test": "T4a",
+    "repetition": 2,
+    "params": {},
+    "game_id": "g-20261213T074609-b14e",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:09.049+00:00",
+    "finished": "2026-12-13T07:46:10.780+00:00",
+    "checks": {
+      "bundles": [
+        "dtn://earth/chess-850463169171-0",
+        "dtn://earth/chess-850463169287-0"
+      ],
+      "duplicates_detected": 1
+    }
+  },
+  {
+    "test": "T4a",
+    "repetition": 3,
+    "params": {},
+    "game_id": "g-20261213T074610-a867",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:10.786+00:00",
+    "finished": "2026-12-13T07:46:12.629+00:00",
+    "checks": {
+      "bundles": [
+        "dtn://earth/chess-850463170909-0",
+        "dtn://earth/chess-850463171025-0"
+      ],
+      "duplicates_detected": 1
+    }
+  },
+  {
+    "test": "T4a",
+    "repetition": 4,
+    "params": {},
+    "game_id": "g-20261213T074612-8ac1",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:12.636+00:00",
+    "finished": "2026-12-13T07:46:14.377+00:00",
+    "checks": {
+      "bundles": [
+        "dtn://earth/chess-850463172760-0",
+        "dtn://earth/chess-850463172876-0"
+      ],
+      "duplicates_detected": 1
+    }
+  },
+  {
+    "test": "T4a",
+    "repetition": 5,
+    "params": {},
+    "game_id": "g-20261213T074614-d48f",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:14.383+00:00",
+    "finished": "2026-12-13T07:46:16.227+00:00",
+    "checks": {
+      "bundles": [
+        "dtn://earth/chess-850463174508-0",
+        "dtn://earth/chess-850463174627-0"
+      ],
+      "duplicates_detected": 1
+    }
+  },
+  {
+    "test": "T4a",
+    "repetition": 6,
+    "params": {},
+    "game_id": "g-20261213T074616-5727",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:16.232+00:00",
+    "finished": "2026-12-13T07:46:17.980+00:00",
+    "checks": {
+      "bundles": [
+        "dtn://earth/chess-850463176359-0",
+        "dtn://earth/chess-850463176475-0"
+      ],
+      "duplicates_detected": 1
+    }
+  },
+  {
+    "test": "T4a",
+    "repetition": 7,
+    "params": {},
+    "game_id": "g-20261213T074617-c9d2",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:17.986+00:00",
+    "finished": "2026-12-13T07:46:19.733+00:00",
+    "checks": {
+      "bundles": [
+        "dtn://earth/chess-850463178113-0",
+        "dtn://earth/chess-850463178230-0"
+      ],
+      "duplicates_detected": 1
+    }
+  },
+  {
+    "test": "T4a",
+    "repetition": 8,
+    "params": {},
+    "game_id": "g-20261213T074619-60fc",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:19.738+00:00",
+    "finished": "2026-12-13T07:46:21.484+00:00",
+    "checks": {
+      "bundles": [
+        "dtn://earth/chess-850463179865-0",
+        "dtn://earth/chess-850463179981-0"
+      ],
+      "duplicates_detected": 1
+    }
+  },
+  {
+    "test": "T4a",
+    "repetition": 9,
+    "params": {},
+    "game_id": "g-20261213T074621-567f",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:21.490+00:00",
+    "finished": "2026-12-13T07:46:23.334+00:00",
+    "checks": {
+      "bundles": [
+        "dtn://earth/chess-850463181616-0",
+        "dtn://earth/chess-850463181731-0"
+      ],
+      "duplicates_detected": 1
+    }
+  },
+  {
+    "test": "T4a",
+    "repetition": 10,
+    "params": {},
+    "game_id": "g-20261213T074623-40d2",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:23.340+00:00",
+    "finished": "2026-12-13T07:46:25.062+00:00",
+    "checks": {
+      "bundles": [
+        "dtn://earth/chess-850463183456-0",
+        "dtn://earth/chess-850463183569-0"
+      ],
+      "duplicates_detected": 1
+    }
+  },
+  {
+    "test": "T4b",
+    "repetition": 1,
+    "params": {},
+    "game_id": "g-20261213T074625-ef37",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:25.067+00:00",
+    "finished": "2026-12-13T07:46:27.711+00:00",
+    "checks": {
+      "implicit_acks": 1,
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2"
+    }
+  },
+  {
+    "test": "T4b",
+    "repetition": 2,
+    "params": {},
+    "game_id": "g-20261213T074627-9101",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:27.717+00:00",
+    "finished": "2026-12-13T07:46:30.363+00:00",
+    "checks": {
+      "implicit_acks": 1,
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2"
+    }
+  },
+  {
+    "test": "T4b",
+    "repetition": 3,
+    "params": {},
+    "game_id": "g-20261213T074630-fbc3",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:30.370+00:00",
+    "finished": "2026-12-13T07:46:33.024+00:00",
+    "checks": {
+      "implicit_acks": 1,
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2"
+    }
+  },
+  {
+    "test": "T4b",
+    "repetition": 4,
+    "params": {},
+    "game_id": "g-20261213T074633-d56e",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:33.030+00:00",
+    "finished": "2026-12-13T07:46:35.677+00:00",
+    "checks": {
+      "implicit_acks": 1,
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2"
+    }
+  },
+  {
+    "test": "T4b",
+    "repetition": 5,
+    "params": {},
+    "game_id": "g-20261213T074635-e310",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:35.682+00:00",
+    "finished": "2026-12-13T07:46:38.325+00:00",
+    "checks": {
+      "implicit_acks": 1,
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2"
+    }
+  },
+  {
+    "test": "T4b",
+    "repetition": 6,
+    "params": {},
+    "game_id": "g-20261213T074638-a4d8",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:38.331+00:00",
+    "finished": "2026-12-13T07:46:40.985+00:00",
+    "checks": {
+      "implicit_acks": 1,
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2"
+    }
+  },
+  {
+    "test": "T4b",
+    "repetition": 7,
+    "params": {},
+    "game_id": "g-20261213T074640-30ae",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:40.991+00:00",
+    "finished": "2026-12-13T07:46:43.638+00:00",
+    "checks": {
+      "implicit_acks": 1,
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2"
+    }
+  },
+  {
+    "test": "T4b",
+    "repetition": 8,
+    "params": {},
+    "game_id": "g-20261213T074643-569a",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:43.644+00:00",
+    "finished": "2026-12-13T07:46:46.288+00:00",
+    "checks": {
+      "implicit_acks": 1,
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2"
+    }
+  },
+  {
+    "test": "T4b",
+    "repetition": 9,
+    "params": {},
+    "game_id": "g-20261213T074646-cfd2",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:46.293+00:00",
+    "finished": "2026-12-13T07:46:48.942+00:00",
+    "checks": {
+      "implicit_acks": 1,
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2"
+    }
+  },
+  {
+    "test": "T4b",
+    "repetition": 10,
+    "params": {},
+    "game_id": "g-20261213T074648-c9af",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:48.950+00:00",
+    "finished": "2026-12-13T07:46:51.600+00:00",
+    "checks": {
+      "implicit_acks": 1,
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2"
+    }
+  },
+  {
+    "test": "T4c",
+    "repetition": 1,
+    "params": {},
+    "game_id": "g-20261213T074651-5c41",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:51.605+00:00",
+    "finished": "2026-12-13T07:46:53.334+00:00",
+    "checks": {
+      "rejections": {
+        "future_seq": 1
+      },
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T4c",
+    "repetition": 2,
+    "params": {},
+    "game_id": "g-20261213T074653-94f2",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:53.340+00:00",
+    "finished": "2026-12-13T07:46:55.076+00:00",
+    "checks": {
+      "rejections": {
+        "future_seq": 1
+      },
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T4c",
+    "repetition": 3,
+    "params": {},
+    "game_id": "g-20261213T074655-e5dd",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:55.081+00:00",
+    "finished": "2026-12-13T07:46:56.814+00:00",
+    "checks": {
+      "rejections": {
+        "future_seq": 1
+      },
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T4c",
+    "repetition": 4,
+    "params": {},
+    "game_id": "g-20261213T074656-5911",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:56.820+00:00",
+    "finished": "2026-12-13T07:46:58.554+00:00",
+    "checks": {
+      "rejections": {
+        "future_seq": 1
+      },
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T4c",
+    "repetition": 5,
+    "params": {},
+    "game_id": "g-20261213T074658-a8a4",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:46:58.560+00:00",
+    "finished": "2026-12-13T07:47:00.299+00:00",
+    "checks": {
+      "rejections": {
+        "future_seq": 1
+      },
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T4c",
+    "repetition": 6,
+    "params": {},
+    "game_id": "g-20261213T074700-77a3",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:47:00.305+00:00",
+    "finished": "2026-12-13T07:47:01.930+00:00",
+    "checks": {
+      "rejections": {
+        "future_seq": 1
+      },
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T4c",
+    "repetition": 7,
+    "params": {},
+    "game_id": "g-20261213T074701-262d",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:47:01.936+00:00",
+    "finished": "2026-12-13T07:47:03.668+00:00",
+    "checks": {
+      "rejections": {
+        "future_seq": 1
+      },
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T4c",
+    "repetition": 8,
+    "params": {},
+    "game_id": "g-20261213T074703-66d1",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:47:03.674+00:00",
+    "finished": "2026-12-13T07:47:05.413+00:00",
+    "checks": {
+      "rejections": {
+        "future_seq": 1
+      },
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T4c",
+    "repetition": 9,
+    "params": {},
+    "game_id": "g-20261213T074705-b532",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:47:05.419+00:00",
+    "finished": "2026-12-13T07:47:07.161+00:00",
+    "checks": {
+      "rejections": {
+        "future_seq": 1
+      },
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T4c",
+    "repetition": 10,
+    "params": {},
+    "game_id": "g-20261213T074707-6388",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T07:47:07.167+00:00",
+    "finished": "2026-12-13T07:47:08.904+00:00",
+    "checks": {
+      "rejections": {
+        "future_seq": 1
+      },
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  }
+]
