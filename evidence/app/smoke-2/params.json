@@ -1,0 +1,28 @@
+{
+  "run_id": "smoke-2",
+  "repetitions": 1,
+  "tests": [
+    "T2",
+    "T3"
+  ],
+  "holds_s": [
+    10
+  ],
+  "condition": "local_3_contentores_1_host",
+  "reference_game": [
+    "e2e4",
+    "e7e5",
+    "g1f3",
+    "b8c6",
+    "f1c4",
+    "g8f6",
+    "d2d4",
+    "e5d4",
+    "e1g1",
+    "f6e4",
+    "f1e1",
+    "d7d5"
+  ],
+  "t3_lifetime_ms": 10000,
+  "started": "2026-12-13T00:02:16.503+00:00"
+}

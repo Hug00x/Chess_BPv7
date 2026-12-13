@@ -1,0 +1,84 @@
+{
+  "game_id": "g-20261213T074656-5911",
+  "status": "active",
+  "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+  "last_applied_seq": 1,
+  "applications_per_move": {
+    "g-20261213T074656-5911:1": 1
+  },
+  "moves": [
+    {
+      "seq": 1,
+      "move_id": "g-20261213T074656-5911:1",
+      "origin": "remote",
+      "uci": "e2e4",
+      "delivery_state": null,
+      "applied_ms": 1797148016962,
+      "acked_ms": null,
+      "applied_from_bundle": "dtn://earth/chess-850463216958-0"
+    }
+  ],
+  "duplicates_detected": 0,
+  "implicit_acks": 0,
+  "rejections": {
+    "future_seq": 1
+  },
+  "transmissions": [
+    {
+      "bundle_id": "dtn://moon/chess-850463216832-0",
+      "message_key": "ack_new_game:g-20261213T074656-5911",
+      "attempt": 1,
+      "reason": "initial",
+      "submitted_ms": 1797148016832,
+      "creation_ms": 1797148016832,
+      "lifetime_ms": 300000,
+      "payload_bytes": 185
+    },
+    {
+      "bundle_id": "dtn://moon/chess-850463216964-0",
+      "message_key": "ack_move:g-20261213T074656-5911:1",
+      "attempt": 1,
+      "reason": "initial",
+      "submitted_ms": 1797148016966,
+      "creation_ms": 1797148016964,
+      "lifetime_ms": 300000,
+      "payload_bytes": 205
+    }
+  ],
+  "receptions": [
+    {
+      "bundle_id": "dtn://earth/chess-850463216824-0",
+      "kind": "new_game",
+      "reference": "g-20261213T074656-5911",
+      "seq": null,
+      "decision": "game_accepted",
+      "reason": null,
+      "received_ms": 1797148016829,
+      "creation_ms": 1797148016824,
+      "payload_bytes": 236
+    },
+    {
+      "bundle_id": "dtn://earth/chess-850463216945-0",
+      "kind": "move",
+      "reference": "g-20261213T074656-5911:3",
+      "seq": 3,
+      "decision": "rejected",
+      "reason": "future_seq",
+      "received_ms": 1797148016950,
+      "creation_ms": 1797148016945,
+      "payload_bytes": 288
+    },
+    {
+      "bundle_id": "dtn://earth/chess-850463216958-0",
+      "kind": "move",
+      "reference": "g-20261213T074656-5911:1",
+      "seq": 1,
+      "decision": "applied",
+      "reason": null,
+      "received_ms": 1797148016962,
+      "creation_ms": 1797148016958,
+      "payload_bytes": 290
+    }
+  ],
+  "awaiting_ack": []
+}

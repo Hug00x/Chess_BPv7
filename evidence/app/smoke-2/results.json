@@ -1,0 +1,39 @@
+[
+  {
+    "test": "T2",
+    "repetition": 1,
+    "params": {
+      "hold_s": 10
+    },
+    "game_id": "g-20261213T000218-4eca",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T00:02:18.171+00:00",
+    "finished": "2026-12-13T00:02:32.277+00:00",
+    "checks": {
+      "bundle_id": "dtn://earth/chess-850435338696-0",
+      "hold_s": 10,
+      "sat_moon_closed_ms": 10497,
+      "relay_retention_ms": 10901,
+      "forwarded_after_open_ms": 412,
+      "relay_failed_attempts": 11,
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    }
+  },
+  {
+    "test": "T3",
+    "repetition": 1,
+    "params": {},
+    "game_id": "g-20261213T000232-cfc2",
+    "passed": true,
+    "error": null,
+    "started": "2026-12-13T00:02:32.283+00:00",
+    "finished": "2026-12-13T00:02:47.094+00:00",
+    "checks": {
+      "expired_bundle": "dtn://earth/chess-850435352713-0",
+      "expiry_logged": "2026-12-13T00:02:43.558+00:00",
+      "relay_failed_attempts": 11,
+      "resent_bundle": "dtn://earth/chess-850435365399-0"
+    }
+  }
+]

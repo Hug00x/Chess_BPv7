@@ -1,0 +1,33 @@
+{
+  "run_id": "app-r1",
+  "repetitions": 10,
+  "tests": [
+    "T1",
+    "T2",
+    "T3",
+    "T4a",
+    "T4b",
+    "T4c"
+  ],
+  "holds_s": [
+    10,
+    60
+  ],
+  "condition": "local_3_contentores_1_host",
+  "reference_game": [
+    "e2e4",
+    "e7e5",
+    "g1f3",
+    "b8c6",
+    "f1c4",
+    "g8f6",
+    "d2d4",
+    "e5d4",
+    "e1g1",
+    "f6e4",
+    "f1e1",
+    "d7d5"
+  ],
+  "t3_lifetime_ms": 10000,
+  "started": "2026-12-13T07:30:26.595+00:00"
+}

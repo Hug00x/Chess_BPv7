@@ -1,0 +1,81 @@
+{
+  "game_id": "g-20261213T074703-66d1",
+  "status": "active",
+  "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+  "last_applied_seq": 1,
+  "applications_per_move": {
+    "g-20261213T074703-66d1:1": 1
+  },
+  "moves": [
+    {
+      "seq": 1,
+      "move_id": "g-20261213T074703-66d1:1",
+      "origin": "local",
+      "uci": "e2e4",
+      "delivery_state": "acked",
+      "applied_ms": 1797148023814,
+      "acked_ms": 1797148023826,
+      "applied_from_bundle": null
+    }
+  ],
+  "duplicates_detected": 0,
+  "implicit_acks": 0,
+  "rejections": {},
+  "transmissions": [
+    {
+      "bundle_id": "dtn://earth/chess-850463223683-0",
+      "message_key": "new_game:g-20261213T074703-66d1",
+      "attempt": 1,
+      "reason": "initial",
+      "submitted_ms": 1797148023683,
+      "creation_ms": 1797148023683,
+      "lifetime_ms": 300000,
+      "payload_bytes": 236
+    },
+    {
+      "bundle_id": "dtn://earth/chess-850463223803-0",
+      "message_key": "test_raw:1797148023800-6b28",
+      "attempt": 1,
+      "reason": "test_hook",
+      "submitted_ms": 1797148023803,
+      "creation_ms": 1797148023803,
+      "lifetime_ms": 300000,
+      "payload_bytes": 288
+    },
+    {
+      "bundle_id": "dtn://earth/chess-850463223816-0",
+      "message_key": "move:g-20261213T074703-66d1:1",
+      "attempt": 1,
+      "reason": "initial",
+      "submitted_ms": 1797148023816,
+      "creation_ms": 1797148023816,
+      "lifetime_ms": 300000,
+      "payload_bytes": 290
+    }
+  ],
+  "receptions": [
+    {
+      "bundle_id": "dtn://moon/chess-850463223693-0",
+      "kind": "ack_new_game",
+      "reference": "g-20261213T074703-66d1",
+      "seq": 0,
+      "decision": "ack_accepted",
+      "reason": null,
+      "received_ms": 1797148023697,
+      "creation_ms": 1797148023693,
+      "payload_bytes": 185
+    },
+    {
+      "bundle_id": "dtn://moon/chess-850463223822-0",
+      "kind": "ack_move",
+      "reference": "g-20261213T074703-66d1:1",
+      "seq": 1,
+      "decision": "ack_accepted",
+      "reason": null,
+      "received_ms": 1797148023826,
+      "creation_ms": 1797148023822,
+      "payload_bytes": 205
+    }
+  ],
+  "awaiting_ack": []
+}

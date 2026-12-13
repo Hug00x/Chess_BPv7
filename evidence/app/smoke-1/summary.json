@@ -1,0 +1,23 @@
+{
+  "run_id": "smoke-1",
+  "condition": "local_3_contentores_1_host",
+  "host_count": 1,
+  "versions": {
+    "git_commit": "c9eb8ebaa7db750db7cf7e58cc8bc63032ae6eed",
+    "bpa_image": "sha256:f855bc8ae34864833547b0bdf3595292581a829202421d181afd66aebf1d3192",
+    "app_image": "sha256:3d565257e45fbe95b55533286673ad8a07b091dfef4dd968544b4a2754829fca",
+    "python": "3.12.15",
+    "host": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "application_validated": false,
+  "passed": {
+    "T1": "1/1",
+    "T2-5s": "1/1",
+    "T3": "0/1",
+    "T4a": "1/1",
+    "T4b": "1/1",
+    "T4c": "1/1"
+  },
+  "planned_per_condition": 1,
+  "timing": "timestamps das aplica\u00e7\u00f5es, dos logs dos BPAs e do pcap; mesmo rel\u00f3gio (um host)"
+}

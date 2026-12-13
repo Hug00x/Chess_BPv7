@@ -1,0 +1,423 @@
+{
+  "game_id": "g-20261212T235314-5117",
+  "status": "active",
+  "fen": "r1bqkb1r/ppp2ppp/2n5/3p4/2Bpn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 7",
+  "last_applied_seq": 12,
+  "applications_per_move": {
+    "g-20261212T235314-5117:1": 1,
+    "g-20261212T235314-5117:2": 1,
+    "g-20261212T235314-5117:3": 1,
+    "g-20261212T235314-5117:4": 1,
+    "g-20261212T235314-5117:5": 1,
+    "g-20261212T235314-5117:6": 1,
+    "g-20261212T235314-5117:7": 1,
+    "g-20261212T235314-5117:8": 1,
+    "g-20261212T235314-5117:9": 1,
+    "g-20261212T235314-5117:10": 1,
+    "g-20261212T235314-5117:11": 1,
+    "g-20261212T235314-5117:12": 1
+  },
+  "moves": [
+    {
+      "seq": 1,
+      "move_id": "g-20261212T235314-5117:1",
+      "origin": "local",
+      "uci": "e2e4",
+      "delivery_state": "acked",
+      "applied_ms": 1797119594755,
+      "acked_ms": 1797119594773,
+      "applied_from_bundle": null
+    },
+    {
+      "seq": 2,
+      "move_id": "g-20261212T235314-5117:2",
+      "origin": "remote",
+      "uci": "e7e5",
+      "delivery_state": null,
+      "applied_ms": 1797119594783,
+      "acked_ms": null,
+      "applied_from_bundle": "dtn://moon/chess-850434794777-0"
+    },
+    {
+      "seq": 3,
+      "move_id": "g-20261212T235314-5117:3",
+      "origin": "local",
+      "uci": "g1f3",
+      "delivery_state": "acked",
+      "applied_ms": 1797119594793,
+      "acked_ms": 1797119594812,
+      "applied_from_bundle": null
+    },
+    {
+      "seq": 4,
+      "move_id": "g-20261212T235314-5117:4",
+      "origin": "remote",
+      "uci": "b8c6",
+      "delivery_state": null,
+      "applied_ms": 1797119594827,
+      "acked_ms": null,
+      "applied_from_bundle": "dtn://moon/chess-850434794816-0"
+    },
+    {
+      "seq": 5,
+      "move_id": "g-20261212T235314-5117:5",
+      "origin": "local",
+      "uci": "f1c4",
+      "delivery_state": "acked",
+      "applied_ms": 1797119594837,
+      "acked_ms": 1797119594856,
+      "applied_from_bundle": null
+    },
+    {
+      "seq": 6,
+      "move_id": "g-20261212T235314-5117:6",
+      "origin": "remote",
+      "uci": "g8f6",
+      "delivery_state": null,
+      "applied_ms": 1797119594873,
+      "acked_ms": null,
+      "applied_from_bundle": "dtn://moon/chess-850434794861-0"
+    },
+    {
+      "seq": 7,
+      "move_id": "g-20261212T235314-5117:7",
+      "origin": "local",
+      "uci": "d2d4",
+      "delivery_state": "acked",
+      "applied_ms": 1797119594981,
+      "acked_ms": 1797119595006,
+      "applied_from_bundle": null
+    },
+    {
+      "seq": 8,
+      "move_id": "g-20261212T235314-5117:8",
+      "origin": "remote",
+      "uci": "e5d4",
+      "delivery_state": null,
+      "applied_ms": 1797119595021,
+      "acked_ms": null,
+      "applied_from_bundle": "dtn://moon/chess-850434795012-0"
+    },
+    {
+      "seq": 9,
+      "move_id": "g-20261212T235314-5117:9",
+      "origin": "local",
+      "uci": "e1g1",
+      "delivery_state": "acked",
+      "applied_ms": 1797119595034,
+      "acked_ms": 1797119595059,
+      "applied_from_bundle": null
+    },
+    {
+      "seq": 10,
+      "move_id": "g-20261212T235314-5117:10",
+      "origin": "remote",
+      "uci": "f6e4",
+      "delivery_state": null,
+      "applied_ms": 1797119595074,
+      "acked_ms": null,
+      "applied_from_bundle": "dtn://moon/chess-850434795062-0"
+    },
+    {
+      "seq": 11,
+      "move_id": "g-20261212T235314-5117:11",
+      "origin": "local",
+      "uci": "f1e1",
+      "delivery_state": "acked",
+      "applied_ms": 1797119595090,
+      "acked_ms": 1797119595110,
+      "applied_from_bundle": null
+    },
+    {
+      "seq": 12,
+      "move_id": "g-20261212T235314-5117:12",
+      "origin": "remote",
+      "uci": "d7d5",
+      "delivery_state": null,
+      "applied_ms": 1797119595128,
+      "acked_ms": null,
+      "applied_from_bundle": "dtn://moon/chess-850434795119-0"
+    }
+  ],
+  "duplicates_detected": 0,
+  "implicit_acks": 0,
+  "rejections": {},
+  "transmissions": [
+    {
+      "bundle_id": "dtn://earth/chess-850434794534-0",
+      "message_key": "new_game:g-20261212T235314-5117",
+      "attempt": 1,
+      "reason": "initial",
+      "submitted_ms": 1797119594534,
+      "creation_ms": 1797119594534,
+      "lifetime_ms": 300000,
+      "payload_bytes": 236
+    },
+    {
+      "bundle_id": "dtn://earth/chess-850434794758-0",
+      "message_key": "move:g-20261212T235314-5117:1",
+      "attempt": 1,
+      "reason": "initial",
+      "submitted_ms": 1797119594758,
+      "creation_ms": 1797119594758,
+      "lifetime_ms": 300000,
+      "payload_bytes": 290
+    },
+    {
+      "bundle_id": "dtn://earth/chess-850434794784-0",
+      "message_key": "ack_move:g-20261212T235314-5117:2",
+      "attempt": 1,
+      "reason": "initial",
+      "submitted_ms": 1797119594787,
+      "creation_ms": 1797119594784,
+      "lifetime_ms": 300000,
+      "payload_bytes": 207
+    },
+    {
+      "bundle_id": "dtn://earth/chess-850434794797-0",
+      "message_key": "move:g-20261212T235314-5117:3",
+      "attempt": 1,
+      "reason": "initial",
+      "submitted_ms": 1797119594799,
+      "creation_ms": 1797119594797,
+      "lifetime_ms": 300000,
+      "payload_bytes": 298
+    },
+    {
+      "bundle_id": "dtn://earth/chess-850434794830-0",
+      "message_key": "ack_move:g-20261212T235314-5117:4",
+      "attempt": 1,
+      "reason": "initial",
+      "submitted_ms": 1797119594833,
+      "creation_ms": 1797119594830,
+      "lifetime_ms": 300000,
+      "payload_bytes": 211
+    },
+    {
+      "bundle_id": "dtn://earth/chess-850434794841-0",
+      "message_key": "move:g-20261212T235314-5117:5",
+      "attempt": 1,
+      "reason": "initial",
+      "submitted_ms": 1797119594841,
+      "creation_ms": 1797119594841,
+      "lifetime_ms": 300000,
+      "payload_bytes": 305
+    },
+    {
+      "bundle_id": "dtn://earth/chess-850434794875-0",
+      "message_key": "ack_move:g-20261212T235314-5117:6",
+      "attempt": 1,
+      "reason": "initial",
+      "submitted_ms": 1797119594877,
+      "creation_ms": 1797119594875,
+      "lifetime_ms": 300000,
+      "payload_bytes": 214
+    },
+    {
+      "bundle_id": "dtn://earth/chess-850434794985-0",
+      "message_key": "move:g-20261212T235314-5117:7",
+      "attempt": 1,
+      "reason": "initial",
+      "submitted_ms": 1797119594985,
+      "creation_ms": 1797119594985,
+      "lifetime_ms": 300000,
+      "payload_bytes": 309
+    },
+    {
+      "bundle_id": "dtn://earth/chess-850434795024-0",
+      "message_key": "ack_move:g-20261212T235314-5117:8",
+      "attempt": 1,
+      "reason": "initial",
+      "submitted_ms": 1797119595027,
+      "creation_ms": 1797119595024,
+      "lifetime_ms": 300000,
+      "payload_bytes": 211
+    },
+    {
+      "bundle_id": "dtn://earth/chess-850434795037-0",
+      "message_key": "move:g-20261212T235314-5117:9",
+      "attempt": 1,
+      "reason": "initial",
+      "submitted_ms": 1797119595037,
+      "creation_ms": 1797119595037,
+      "lifetime_ms": 300000,
+      "payload_bytes": 303
+    },
+    {
+      "bundle_id": "dtn://earth/chess-850434795080-0",
+      "message_key": "ack_move:g-20261212T235314-5117:10",
+      "attempt": 1,
+      "reason": "initial",
+      "submitted_ms": 1797119595084,
+      "creation_ms": 1797119595080,
+      "lifetime_ms": 300000,
+      "payload_bytes": 210
+    },
+    {
+      "bundle_id": "dtn://earth/chess-850434795094-0",
+      "message_key": "move:g-20261212T235314-5117:11",
+      "attempt": 1,
+      "reason": "initial",
+      "submitted_ms": 1797119595094,
+      "creation_ms": 1797119595094,
+      "lifetime_ms": 300000,
+      "payload_bytes": 300
+    },
+    {
+      "bundle_id": "dtn://earth/chess-850434795131-0",
+      "message_key": "ack_move:g-20261212T235314-5117:12",
+      "attempt": 1,
+      "reason": "initial",
+      "submitted_ms": 1797119595134,
+      "creation_ms": 1797119595131,
+      "lifetime_ms": 300000,
+      "payload_bytes": 211
+    }
+  ],
+  "receptions": [
+    {
+      "bundle_id": "dtn://moon/chess-850434794624-0",
+      "kind": "ack_new_game",
+      "reference": "g-20261212T235314-5117",
+      "seq": 0,
+      "decision": "ack_accepted",
+      "reason": null,
+      "received_ms": 1797119594713,
+      "creation_ms": 1797119594624,
+      "payload_bytes": 185
+    },
+    {
+      "bundle_id": "dtn://moon/chess-850434794766-0",
+      "kind": "ack_move",
+      "reference": "g-20261212T235314-5117:1",
+      "seq": 1,
+      "decision": "ack_accepted",
+      "reason": null,
+      "received_ms": 1797119594772,
+      "creation_ms": 1797119594766,
+      "payload_bytes": 205
+    },
+    {
+      "bundle_id": "dtn://moon/chess-850434794777-0",
+      "kind": "move",
+      "reference": "g-20261212T235314-5117:2",
+      "seq": 2,
+      "decision": "applied",
+      "reason": null,
+      "received_ms": 1797119594782,
+      "creation_ms": 1797119594777,
+      "payload_bytes": 294
+    },
+    {
+      "bundle_id": "dtn://moon/chess-850434794805-0",
+      "kind": "ack_move",
+      "reference": "g-20261212T235314-5117:3",
+      "seq": 3,
+      "decision": "ack_accepted",
+      "reason": null,
+      "received_ms": 1797119594812,
+      "creation_ms": 1797119594805,
+      "payload_bytes": 209
+    },
+    {
+      "bundle_id": "dtn://moon/chess-850434794816-0",
+      "kind": "move",
+      "reference": "g-20261212T235314-5117:4",
+      "seq": 4,
+      "decision": "applied",
+      "reason": null,
+      "received_ms": 1797119594826,
+      "creation_ms": 1797119594816,
+      "payload_bytes": 302
+    },
+    {
+      "bundle_id": "dtn://moon/chess-850434794851-0",
+      "kind": "ack_move",
+      "reference": "g-20261212T235314-5117:5",
+      "seq": 5,
+      "decision": "ack_accepted",
+      "reason": null,
+      "received_ms": 1797119594856,
+      "creation_ms": 1797119594851,
+      "payload_bytes": 212
+    },
+    {
+      "bundle_id": "dtn://moon/chess-850434794861-0",
+      "kind": "move",
+      "reference": "g-20261212T235314-5117:6",
+      "seq": 6,
+      "decision": "applied",
+      "reason": null,
+      "received_ms": 1797119594872,
+      "creation_ms": 1797119594861,
+      "payload_bytes": 308
+    },
+    {
+      "bundle_id": "dtn://moon/chess-850434794997-0",
+      "kind": "ack_move",
+      "reference": "g-20261212T235314-5117:7",
+      "seq": 7,
+      "decision": "ack_accepted",
+      "reason": null,
+      "received_ms": 1797119595005,
+      "creation_ms": 1797119594997,
+      "payload_bytes": 213
+    },
+    {
+      "bundle_id": "dtn://moon/chess-850434795012-0",
+      "kind": "move",
+      "reference": "g-20261212T235314-5117:8",
+      "seq": 8,
+      "decision": "applied",
+      "reason": null,
+      "received_ms": 1797119595020,
+      "creation_ms": 1797119595012,
+      "payload_bytes": 306
+    },
+    {
+      "bundle_id": "dtn://moon/chess-850434795049-0",
+      "kind": "ack_move",
+      "reference": "g-20261212T235314-5117:9",
+      "seq": 9,
+      "decision": "ack_accepted",
+      "reason": null,
+      "received_ms": 1797119595059,
+      "creation_ms": 1797119595049,
+      "payload_bytes": 210
+    },
+    {
+      "bundle_id": "dtn://moon/chess-850434795062-0",
+      "kind": "move",
+      "reference": "g-20261212T235314-5117:10",
+      "seq": 10,
+      "decision": "applied",
+      "reason": null,
+      "received_ms": 1797119595074,
+      "creation_ms": 1797119595062,
+      "payload_bytes": 302
+    },
+    {
+      "bundle_id": "dtn://moon/chess-850434795104-0",
+      "kind": "ack_move",
+      "reference": "g-20261212T235314-5117:11",
+      "seq": 11,
+      "decision": "ack_accepted",
+      "reason": null,
+      "received_ms": 1797119595110,
+      "creation_ms": 1797119595104,
+      "payload_bytes": 210
+    },
+    {
+      "bundle_id": "dtn://moon/chess-850434795119-0",
+      "kind": "move",
+      "reference": "g-20261212T235314-5117:12",
+      "seq": 12,
+      "decision": "applied",
+      "reason": null,
+      "received_ms": 1797119595127,
+      "creation_ms": 1797119595119,
+      "payload_bytes": 301
+    }
+  ],
+  "awaiting_ack": []
+}

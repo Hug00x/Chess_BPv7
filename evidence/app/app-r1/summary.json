@@ -1,0 +1,25 @@
+{
+  "run_id": "app-r1",
+  "condition": "local_3_contentores_1_host",
+  "host_count": 1,
+  "versions": {
+    "git_commit": "951a2ffa738587e59d91960d0b2e10e897f3717c",
+    "git_tracked_changes": false,
+    "bpa_image": "sha256:f855bc8ae34864833547b0bdf3595292581a829202421d181afd66aebf1d3192",
+    "app_image": "sha256:3d565257e45fbe95b55533286673ad8a07b091dfef4dd968544b4a2754829fca",
+    "python": "3.12.15",
+    "host": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "application_validated": true,
+  "passed": {
+    "T1": "10/10",
+    "T2-10s": "10/10",
+    "T2-60s": "10/10",
+    "T3": "10/10",
+    "T4a": "10/10",
+    "T4b": "10/10",
+    "T4c": "10/10"
+  },
+  "planned_per_condition": 10,
+  "timing": "timestamps das aplica\u00e7\u00f5es, dos logs dos BPAs e do pcap; mesmo rel\u00f3gio (um host)"
+}

@@ -1,0 +1,13 @@
+INFO:     172.18.0.1:50504 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50504 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     172.18.0.1:52454 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     172.18.0.1:52454 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     172.18.0.1:52454 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     172.18.0.1:52454 - "GET /api/audit HTTP/1.1" 200 OK
+INFO:     172.18.0.1:52454 - "GET /api/audit HTTP/1.1" 200 OK
+INFO:     172.18.0.1:52454 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     172.18.0.1:33888 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     172.18.0.1:33888 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     172.18.0.1:33888 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     172.18.0.1:33888 - "GET /api/audit HTTP/1.1" 200 OK
+INFO:     172.18.0.1:33888 - "GET /api/audit HTTP/1.1" 200 OK
