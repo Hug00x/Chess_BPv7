@@ -1,0 +1,230 @@
+{
+  "run_id": "app-r1",
+  "condition": "local_3_contentores_1_host",
+  "passed": {
+    "T1": "10/10",
+    "T2-10s": "10/10",
+    "T2-60s": "10/10",
+    "T3": "10/10",
+    "T4a": "10/10",
+    "T4b": "10/10",
+    "T4c": "10/10"
+  },
+  "entregas": {
+    "T1": {
+      "jogadas_submetidas": 120,
+      "jogadas_aplicadas": 120,
+      "bundles_submetidos": 260,
+      "bundles_entregues": 260,
+      "bundles_expirados": 0,
+      "bundles_pendentes": 0
+    },
+    "T2-10s": {
+      "jogadas_submetidas": 10,
+      "jogadas_aplicadas": 10,
+      "bundles_submetidos": 40,
+      "bundles_entregues": 40,
+      "bundles_expirados": 0,
+      "bundles_pendentes": 0
+    },
+    "T2-60s": {
+      "jogadas_submetidas": 10,
+      "jogadas_aplicadas": 10,
+      "bundles_submetidos": 40,
+      "bundles_entregues": 40,
+      "bundles_expirados": 0,
+      "bundles_pendentes": 0
+    },
+    "T3": {
+      "jogadas_submetidas": 10,
+      "jogadas_aplicadas": 10,
+      "bundles_submetidos": 50,
+      "bundles_entregues": 40,
+      "bundles_expirados": 10,
+      "bundles_pendentes": 0
+    },
+    "T4a": {
+      "jogadas_submetidas": 10,
+      "jogadas_aplicadas": 10,
+      "bundles_submetidos": 60,
+      "bundles_entregues": 60,
+      "bundles_expirados": 0,
+      "bundles_pendentes": 0
+    },
+    "T4b": {
+      "jogadas_submetidas": 20,
+      "jogadas_aplicadas": 20,
+      "bundles_submetidos": 50,
+      "bundles_entregues": 50,
+      "bundles_expirados": 0,
+      "bundles_pendentes": 0
+    },
+    "T4c": {
+      "jogadas_submetidas": 10,
+      "jogadas_aplicadas": 10,
+      "bundles_submetidos": 50,
+      "bundles_entregues": 50,
+      "bundles_expirados": 0,
+      "bundles_pendentes": 0
+    }
+  },
+  "t1_ms": {
+    "one_way": {
+      "earth": {
+        "n": 60,
+        "p50": 4.0,
+        "p95": 5.1,
+        "mean": 4.9,
+        "min": 0.0,
+        "max": 41.0
+      },
+      "moon": {
+        "n": 60,
+        "p50": 5.0,
+        "p95": 7.05,
+        "mean": 5.083333333333333,
+        "min": 0.0,
+        "max": 38.0
+      }
+    },
+    "rtt": {
+      "earth": {
+        "n": 60,
+        "p50": 10.0,
+        "p95": 14.0,
+        "mean": 11.25,
+        "min": 8.0,
+        "max": 50.0
+      },
+      "moon": {
+        "n": 60,
+        "p50": 10.0,
+        "p95": 13.1,
+        "mean": 10.733333333333333,
+        "min": 6.0,
+        "max": 46.0
+      }
+    }
+  },
+  "t1_ms_total": {
+    "one_way": {
+      "n": 120,
+      "p50": 5.0,
+      "p95": 7.0,
+      "mean": 4.991666666666666,
+      "min": 0.0,
+      "max": 41.0
+    },
+    "rtt": {
+      "n": 120,
+      "p50": 10.0,
+      "p95": 14.0,
+      "mean": 10.991666666666667,
+      "min": 6.0,
+      "max": 50.0
+    }
+  },
+  "t2": {
+    "10": {
+      "relay_retention_ms": {
+        "n": 10,
+        "p50": 11090.0,
+        "p95": 11474.75,
+        "mean": 11150.7,
+        "min": 11033,
+        "max": 11738
+      },
+      "sat_moon_closed_ms": {
+        "n": 10,
+        "p50": 10400.5,
+        "p95": 10404.1,
+        "mean": 10399.6,
+        "min": 10391,
+        "max": 10405
+      },
+      "forwarded_after_open_ms": {
+        "n": 10,
+        "p50": 703.0,
+        "p95": 1082.9,
+        "mean": 762.8,
+        "min": 647,
+        "max": 1343
+      },
+      "relay_failed_attempts": {
+        "n": 10,
+        "p50": 12.0,
+        "p95": 12.0,
+        "mean": 11.8,
+        "min": 11,
+        "max": 12
+      }
+    },
+    "60": {
+      "relay_retention_ms": {
+        "n": 10,
+        "p50": 61075.0,
+        "p95": 61105.85,
+        "mean": 61031.3,
+        "min": 60745,
+        "max": 61118
+      },
+      "sat_moon_closed_ms": {
+        "n": 10,
+        "p50": 60395.0,
+        "p95": 60409.05,
+        "mean": 60397.8,
+        "min": 60392,
+        "max": 60414
+      },
+      "forwarded_after_open_ms": {
+        "n": 10,
+        "p50": 685.5,
+        "p95": 721.65,
+        "mean": 644.3,
+        "min": 360,
+        "max": 732
+      },
+      "relay_failed_attempts": {
+        "n": 10,
+        "p50": 62.0,
+        "p95": 62.0,
+        "mean": 61.7,
+        "min": 61,
+        "max": 62
+      }
+    }
+  },
+  "bytes": {
+    "move": {
+      "json": 290.0,
+      "payload_block": 303.0,
+      "extension_blocks": 17.0,
+      "primary_block": 72.0,
+      "bundle": 394.0,
+      "tcpcl": 416.0,
+      "n": 140
+    },
+    "ack_move": {
+      "json": 211.0,
+      "payload_block": 223.0,
+      "extension_blocks": 17.0,
+      "primary_block": 72.0,
+      "bundle": 314.0,
+      "tcpcl": 336.0,
+      "n": 70
+    },
+    "new_game": {
+      "json": 236.0,
+      "payload_block": 248.0,
+      "extension_blocks": 17.0,
+      "primary_block": 72.0,
+      "bundle": 339.0,
+      "tcpcl": 361.0,
+      "n": 70
+    }
+  },
+  "segundo_salto_menos_primeiro_bytes": [
+    0
+  ],
+  "percentis": "statistics.quantiles(method='inclusive'), interpolação linear"
+}

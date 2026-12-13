@@ -16,6 +16,9 @@ dependencies = [
 ]
 
 [dependency-groups]
+analysis = [
+    "matplotlib==3.11.2",
+]
 dev = [
     "pytest==8.3.4",
     "anyio==4.7.0",

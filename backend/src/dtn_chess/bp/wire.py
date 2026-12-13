@@ -130,6 +130,14 @@ class WireBundle:
     dst: str
     transfer_id: int
     data: bytes
+    message_bytes: int
+    """Bytes das mensagens XFER_SEGMENT da transferência, cabeçalhos TCPCL incluídos."""
+
+
+@dataclass
+class _Transfer:
+    data: bytearray = field(default_factory=bytearray)
+    message_bytes: int = 0
 
 
 # ----- pcap ----------------------------------------------------------------
@@ -240,7 +248,7 @@ class TcpclStream:
         self._buffer = bytearray()
         self._contact_seen = after_contact
         self._broken = False
-        self._transfers: dict[int, bytearray] = {}
+        self._transfers: dict[int, _Transfer] = {}
 
     @property
     def aligned(self) -> bool:
@@ -302,14 +310,24 @@ class TcpclStream:
         if len(buffer) < end:
             return None
         if flags & XFER_FLAG_START:
-            self._transfers[transfer_id] = bytearray()
+            self._transfers[transfer_id] = _Transfer()
         transfer = self._transfers.get(transfer_id)
         if transfer is None:
             return end  # o início desta transferência passou antes de a captura a seguir
-        transfer.extend(buffer[position:end])
+        transfer.data.extend(buffer[position:end])
+        transfer.message_bytes += end
         if flags & XFER_FLAG_END:
-            data = bytes(self._transfers.pop(transfer_id))
-            completed.append(WireBundle(ts_ms, self._src, self._dst, transfer_id, data))
+            del self._transfers[transfer_id]
+            completed.append(
+                WireBundle(
+                    ts_ms,
+                    self._src,
+                    self._dst,
+                    transfer_id,
+                    bytes(transfer.data),
+                    transfer.message_bytes,
+                )
+            )
         return end
 
 

@@ -44,6 +44,15 @@ def test_every_transfer_in_the_capture_is_a_valid_bundle() -> None:
         assert decoded.size_bytes == len(bundle.data)
 
 
+def test_tcpcl_framing_of_each_transfer_is_counted() -> None:
+    # Uma mensagem XFER_SEGMENT com START|END e sem extensões (RFC 9174, 5.2.2):
+    # tipo 1 B, flags 1 B, transfer id 8 B, comprimento das extensões 4 B, comprimento 8 B.
+    single_segment_header = 1 + 1 + 8 + 4 + 8
+
+    for bundle in WireTap().feed(CAPTURE):
+        assert bundle.message_bytes == len(bundle.data) + single_segment_header
+
+
 def test_each_hop_carries_the_previous_node_of_that_hop() -> None:
     hops = [(item.src, item.dst, decode_bundle(item.data)) for item in WireTap().feed(CAPTURE)]
     first = hops[0][2].bundle_id
