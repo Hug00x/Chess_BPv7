@@ -14,6 +14,17 @@ for direction in INPUT OUTPUT; do
     chain="DTN_CONTACT_${direction}"
     iptables -w -N "$chain" 2>/dev/null || true
     iptables -w -C "$direction" -j "$chain" 2>/dev/null || iptables -w -I "$direction" 1 -j "$chain"
+    if [[ $direction == INPUT ]]; then
+        # O REJECT da cadeia OUTPUT responde com um RST entregue localmente, «vindo» do par.
+        # Sem esta exceção a regra de INPUT descartava-o: as ligações TCP já abertas ficavam
+        # congeladas e a retransmissão TCP entregava os bytes depois da reabertura, à margem
+        # do BPA (até depois de o bundle expirar). Assim, usar uma ligação de um contacto
+        # fechado termina a sessão TCPCL e o bundle volta à custódia do BPA. Nenhum RST real
+        # atravessa o contacto fechado, porque o par também bloqueia a sua saída.
+        local_reset=(-p tcp --tcp-flags RST RST -j RETURN)
+        iptables -w -C "$chain" "${local_reset[@]}" 2>/dev/null \
+            || iptables -w -I "$chain" 1 "${local_reset[@]}"
+    fi
     if [[ $direction == INPUT ]]; then address_flag=-s; else address_flag=-d; fi
     for port_flag in --sport --dport; do
         args=(-p tcp "$address_flag" "$peer" "$port_flag" 4556 -j REJECT --reject-with tcp-reset)
