@@ -1,95 +1,89 @@
-# DTN Chess - laboratório BPv7
+# DTN Chess: xadrez sobre BPv7
 
-Preparação da componente de redes do projeto. A aplicação de xadrez fica a cargo
-do colega; esta base fornece três BPAs, contactos controlados e testes de transporte.
-Os documentos de origem são uma proposta e um prompt de implementação, não um
-registo de funcionalidades já concluídas.
+Duas pessoas jogam xadrez, uma na «Terra» e outra na «Lua». Cada jogada viaja
+como um **bundle BPv7 real** (RFC 9171, dtn7-rs) pelo satélite, que a guarda
+enquanto o contacto com o destino está fechado e a reencaminha quando abre.
+Só a intermitência dos contactos é emulada (iptables); o transporte é o protocolo
+verdadeiro, observado até ao fio (TCPCLv4, RFC 9174).
 
-## Executar no Ubuntu/WSL
+![Interface da Terra](docs/img/interface.png)
 
-Abrir o terminal Ubuntu na pasta deste repositório. É necessário Docker Engine
-com Compose a funcionar no Ubuntu.
+Vídeo de um minuto com uma partida, um contacto fechado e a entrega depois de
+reabrir: [docs/video/demo-aplicacao.mp4](docs/video/demo-aplicacao.mp4).
+
+## O que está aqui
+
+| Pasta | Conteúdo |
+| --- | --- |
+| `infra/` | Imagem do BPA dtn7-rs, Compose do laboratório (3 nós) e da aplicação, `contact.sh`; `infra/lan/` para dois portáteis |
+| `backend/` | Aplicação (FastAPI + SQLite): protocolo `new_game`/`move`/`ack`, ACK implícito, reenvio, deduplicação por `move_id`, rejeição de sequências do futuro; descodificador BPv7/CBOR/CRC e leitor TCPCLv4; telemetria do laboratório |
+| `frontend/` | Interface (React): tabuleiro, viagem animada dos bundles a partir dos eventos reais, inspetor (Blocos BPv7, CBOR descodificado, Hexadecimal, Histórico) e Observatório dos contactos |
+| `experiments/` | Ensaios de transporte (`run_network.py`), campanha T1–T4 da aplicação (`run_app.py`), análise e figuras (`analyze.py`), e captura do Wireshark |
+| `evidence/` | Evidência bruta de cada execução (logs, pcap, CSV, auditorias SQLite, SHA256SUMS) |
+| `docs/` | Arquitetura, execução, plano de experiências, estado da validação, dois portáteis |
+
+## Começar
+
 ```bash
 docker compose -f infra/compose.local.yml build earth
-docker compose -f infra/compose.local.yml up -d --no-build --wait
-docker compose -f infra/compose.local.yml ps
+(cd frontend && npm ci && npm run build)
+docker compose -f infra/compose.local.yml -f infra/compose.app.yml up -d --build --wait
 ```
 
-A primeira construção requer Internet e compila Rust. As execuções posteriores
-usam a imagem local. O nome do projeto Docker é `dtn-chess-lab`.
+Terra em <http://127.0.0.1:8001>, Lua em <http://127.0.0.1:8002>. Para ver a rede
+(viagem dos bundles, armazenamento, captura TCPCLv4, abrir/fechar contactos):
+
+```bash
+uv run --project backend python -m dtn_chess.telemetry \
+  --compose-file infra/compose.local.yml --compose-file infra/compose.app.yml
+```
+
+Testes, campanha, análise, Wireshark e paragem: [docs/execucao.md](docs/execucao.md).
+
+## Contactos
+
+```bash
+bash infra/contact.sh close sat-moon   # o satélite deixa de falar com a Lua
+bash infra/contact.sh open sat-moon
+bash infra/contact.sh restore          # abre os dois
+bash infra/contact.sh status           # {"earth-sat":"open","sat-moon":"open"}
+```
+
+O script atua só no TCP/4556 entre os pares, dentro dos contentores. As duas redes
+Docker são internas e o relay não encaminha IP, por isso a Terra e a Lua só falam
+através do satélite. As sub-redes `172.30.71.0/24` e `172.30.72.0/24` são do
+laboratório virtual; se colidirem com outra rede Docker, mudar Compose, peers e script.
+
+## Ensaios de transporte (fase 1)
+
+Antes da aplicação, o transporte foi validado só com payloads de laboratório:
 
 ```bash
 python3 experiments/run_network.py --run-id ensaio-01 --holds 10 60 --expiry
-```
-
-Usar um identificador novo em cada execução. O executor guarda comandos, versões,
-eventos CSV, logs, bundles CBOR e `relay.pcap` em `evidence/fase1/<run-id>/`.
-Restaura os contactos no fim, incluindo em caso de falha.
-
-Para verificar as APIs usadas pelo backend, com um endpoint de ensaio separado:
-
-```bash
 python3 experiments/check_api.py --run-id api-01
 ```
 
-Para descodificar uma captura e verificar os CRCs com o Wireshark/TShark, executar
-no PowerShell a partir da pasta do projeto (a opção de execução só afeta este processo):
+A evidência fica em `evidence/fase1/` e `evidence/api/`. Estes ensaios não validam
+jogadas nem ACKs; isso é a campanha T1–T4 da aplicação (`evidence/app/`).
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File experiments/dissect.ps1 -Pcap evidence/fase1/network-r3/relay.pcap
-```
+## Documentação
 
-## Controlar contactos
+- [Arquitetura](docs/arquitetura.md): o que é real e o que é emulado, protocolo,
+  ligação entre o BPv7 e a interface, descobertas.
+- [Execução e reprodução](docs/execucao.md)
+- [Plano de experiências](docs/plano-experiencias.md) e [estado da validação](docs/estado-validacao.md)
+- [Dois portáteis](docs/dois-portateis.md)
+- [Decisão sobre o BPA](docs/decisao-bpa.md) e [contrato de integração](docs/integracao-colega.md)
+- Resultados da campanha: [experiments/results/app-r1/resumo.md](experiments/results/app-r1/resumo.md)
 
-```bash
-bash infra/contact.sh close sat-moon
-bash infra/contact.sh open earth-sat
-bash infra/contact.sh close earth-sat
-bash infra/contact.sh open sat-moon
-bash infra/contact.sh restore
-```
-
-O script atua apenas no TCP/4556 dos pares dentro dos contentores. As duas redes
-Docker são internas e o encaminhamento IP está desativado no relay. Os endereços
-`172.30.71.0/24` e `172.30.72.0/24` são alocações deste laboratório virtual;
-não representam IPs dos portáteis ou da universidade. Se existir sobreposição
-com outra rede Docker, escolher outras sub-redes e atualizar Compose, peers e script.
-
-## Integração com o xadrez
-
-Os serviços `earth` e `moon` têm os endpoints `chess` e `lab`. Os ensaios usam
-apenas `lab`. O relay não tem aplicação nem endpoint de xadrez.
-
-O backend do jogador deve partilhar o namespace de rede do BPA local, para
-aceder a `http://127.0.0.1:3000` e `ws://127.0.0.1:3000/ws`. Não há portas
-HTTP publicadas nem `--unsafe-httpd`. Ver [contrato de integração](docs/integracao-colega.md)
-para o formato exato, a subscrição e o exemplo de Compose.
-
-## Evidências e limites
-
-Consultar [estado da validação](docs/estado-validacao.md),
-[decisão sobre o BPA](docs/decisao-bpa.md) e [plano T1-T4](docs/plano-experiencias.md).
-Os ensaios desta base transportam payloads de laboratório: não validam jogadas,
-ACKs de aplicação, deduplicação SQLite ou igualdade de FEN.
-
-A montagem em dois portáteis ainda precisa de configuração e execução próprias.
-Ver [passagem para dois portáteis](docs/dois-portateis.md). O Compose local
-não comunica automaticamente entre máquinas.
-
-## Parar e preparar o modo offline
+## Modo offline
 
 ```bash
-docker compose -f infra/compose.local.yml stop
-# Preserva os volumes e as evidências.
-
 mkdir -p output/offline
-docker image save -o output/offline/dtn-chess-bpa-dc26e2ad-crc1.tar dtn-chess-bpa:dc26e2ad-crc1
-# No outro computador, depois de copiar o ficheiro:
-docker image load -i output/offline/dtn-chess-bpa-dc26e2ad-crc1.tar
+docker image save -o output/offline/dtn-chess.tar dtn-chess-bpa:dc26e2ad-crc1 dtn-chess-app:local
+# no outro computador:
+docker image load -i output/offline/dtn-chess.tar
 ```
 
-Na demonstração usar `up --no-build`, sem descarregar imagens. Guardar também
-as imagens e dependências da aplicação quando estiver pronta. Não usar
-`down -v` para parar uma partida: apagaria o armazenamento dos BPAs.
-
-
+Na demonstração usar `up --no-build`. Não usar `down -v` para parar uma partida:
+apagaria o armazenamento dos BPAs e o SQLite.

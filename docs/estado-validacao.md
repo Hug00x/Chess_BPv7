@@ -1,9 +1,36 @@
 # Estado da validação
 
-Atualizado em 12/12/2026. Foram executados ensaios reais em **três contentores
-no mesmo Ubuntu/WSL**, com Docker Engine 29.8.0 e Compose v5.5.1.
+Atualizado em 13/12/2026. Todos os ensaios correram em **três contentores no
+mesmo computador** (BPAs dtn7-rs reais; contactos emulados com iptables).
 
-## Verificado
+## Aplicação: campanha T1–T4 (`app-r1`)
+
+Executada com `experiments/run_app.py`, 10 repetições por condição, commit
+`951a2ff` sem alterações por registar. Resumo completo e figuras:
+[experiments/results/app-r1/resumo.md](../experiments/results/app-r1/resumo.md).
+
+| Condição | Passou | O que verifica |
+| --- | --- | --- |
+| T1 | 10/10 | Partida completa nos dois sentidos, mesmo FEN nos dois lados; p50 Terra→Lua 4 ms, RTT até ao ACK 10 ms |
+| T2-10s | 10/10 | Jogada retida no satélite com o relay isolado 10 s; entregue depois de abrir, sem reenvio da Terra |
+| T2-60s | 10/10 | O mesmo com 60 s de isolamento |
+| T3 | 10/10 | Lifetime 10 s com o contacto fechado: expira no satélite, não chega à Lua; o reenvio da aplicação é aplicado uma vez |
+| T4a | 10/10 | A mesma jogada reenviada num bundle novo: aplicada uma vez, ACK repetido |
+| T4b | 10/10 | ACK descartado: a jogada seguinte confirma a anterior (ACK implícito) |
+| T4c | 10/10 | Sequência do futuro rejeitada; com a ordem certa os dois lados convergem |
+
+Uma descoberta desta campanha mudou o `infra/contact.sh`: o RST com que o
+`REJECT` termina as sessões TCPCL era descartado pela própria regra de entrada,
+pelo que as sessões ficavam congeladas e o TCP entregava os bytes depois de
+reabrir, mesmo de um bundle já expirado (evidência em `evidence/app/smoke-1`;
+correção verificada em `evidence/app/smoke-2`). Detalhe em
+[arquitetura.md](arquitetura.md).
+
+## Transporte: ensaios da fase 1
+
+Executados com Docker Engine 29.8.0 e Compose v5.5.1, em Ubuntu/WSL.
+
+### Verificado
 
 | Verificação | Resultado | Evidência |
 | --- | --- | --- |
@@ -21,12 +48,10 @@ cada sonda**. O restauro de ambos os contactos ocorre depois da entrega, fora
 dessa condição. Na captura há 10 frames BPv7 descodificados; isso não significa
 10 jogadas nem 10 entregas únicas.
 
-Estas são verificações funcionais iniciais: uma execução por direção/condição,
-sem campanha estatística. T3 não inclui reenvio de jogada, ACK ou FEN.
-Não foi concluída a fase integral do MVP: falta integrar a aplicação e recolher
-a captura visual pedida no plano, além dos ensaios em dois portáteis.
+Estas foram verificações funcionais de transporte: uma execução por
+direção/condição, sem jogadas, ACK ou FEN (isso é a campanha `app-r1` acima).
 
-## Comandos executados para a validação final
+### Comandos executados
 
 No Ubuntu/WSL, a partir da pasta do projeto:
 
@@ -48,7 +73,7 @@ No PowerShell:
 powershell -NoProfile -ExecutionPolicy Bypass -File experiments/dissect.ps1 -Pcap evidence/fase1/network-r3/relay.pcap
 ```
 
-## Diagnóstico preservado
+### Diagnóstico preservado
 
 - `evidence/preparation/build.log`: falha de compilação do workspace upstream
   por incompatibilidade de versões dos exemplos.
@@ -62,11 +87,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File experiments/dissect.ps1 -Pca
   `is too old, deleting it` como expiração. O log original mostra a remoção e é
   preservado. O reconhecimento foi corrigido e validado novamente em `expiry-r4`.
 
-## Ainda dependente da aplicação / hardware
+## Ainda por fazer
 
-- Integração de jogadas, ACK, reenvio, SQLite e comparação de FEN.
-- T3 com reenvio da mesma jogada e T4 completos.
-- Campanha de repetições e gráficos de resultados.
-- Montagem LAN em dois portáteis.
-- Screenshot da captura no Wireshark, póster final e gravação de segurança.
+- Montagem em dois portáteis: os ficheiros estão em `infra/lan/` e o procedimento
+  em [dois-portateis.md](dois-portateis.md), mas ainda não foi ensaiada.
+- Screenshot do Wireshark para a campanha `app-r1`: a ferramenta está em
+  `experiments/wireshark/` (ver [execucao.md](execucao.md)).
+
+A gravação de segurança está em [docs/video/demo-aplicacao.mp4](video/demo-aplicacao.mp4).
 
