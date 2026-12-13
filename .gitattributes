@@ -7,3 +7,5 @@ Dockerfile text eol=lf
 *.pcap binary
 *.cbor binary
 
+# A evidência é guardada byte a byte (SHA256SUMS).
+evidence/app/** -text
