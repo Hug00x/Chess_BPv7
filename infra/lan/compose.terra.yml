@@ -1,0 +1,94 @@
+# Portátil A: BPA Terra + BPA satélite (relay) + aplicação da Terra.
+#   bash infra/lan/configure.sh
+#   docker compose --env-file infra/lan/.env -f infra/lan/compose.terra.yml up -d
+# A Terra só está na rede interna terra-sat; só o relay tem saída para a LAN,
+# por isso não existe caminho direto Terra-Lua.
+name: dtn-chess-terra
+
+x-node: &node
+  image: dtn-chess-bpa:dc26e2ad-crc1
+  cap_add: [NET_ADMIN, NET_RAW]
+  init: true
+  environment:
+    RUST_LOG: dtn7=debug,dtnd=debug
+  stop_grace_period: 10s
+  healthcheck:
+    test: [CMD, curl, --fail, --silent, http://127.0.0.1:3000/status/nodeid]
+    interval: 2s
+    timeout: 2s
+    retries: 20
+  sysctls:
+    net.ipv4.ip_forward: "0"
+
+services:
+  earth:
+    <<: *node
+    command: [-c, /config/earth.toml, --disable_nd]
+    volumes:
+      - ./generated:/config:ro
+      - earth-data:/data
+    networks:
+      terra-sat:
+        ipv4_address: 172.31.71.2
+      earth-ui: {}
+    ports:
+      - "127.0.0.1:${EARTH_UI_PORT:-8001}:8080"
+
+  relay:
+    <<: *node
+    command: [-c, /config/relay.toml, --disable_nd]
+    volumes:
+      - ./generated:/config:ro
+      - relay-data:/data
+    networks:
+      terra-sat:
+        ipv4_address: 172.31.71.3
+      lan:
+        ipv4_address: 172.31.73.2
+    ports:
+      - "${TERRA_LAN_IP:?}:${TERRA_DTN_PORT:-4556}:4556"
+
+  earth-app:
+    image: dtn-chess-app:local
+    init: true
+    restart: unless-stopped
+    network_mode: service:earth
+    depends_on:
+      earth:
+        condition: service_healthy
+        restart: true
+    environment:
+      BPA_HTTP_URL: http://127.0.0.1:3000
+      BPA_WS_URL: ws://127.0.0.1:3000/ws
+      DATABASE_PATH: /data/dtn-chess.sqlite3
+      APP_HOST: 0.0.0.0
+      APP_PORT: "8080"
+      NODE_NAME: earth
+      LOCAL_EID: dtn://earth/chess
+      REMOTE_EID: dtn://moon/chess
+      PLAYER_COLOR: white
+      BUNDLE_LIFETIME_MS: ${BUNDLE_LIFETIME_MS:-300000}
+      ACK_TIMEOUT_S: ${ACK_TIMEOUT_S:-30}
+      TELEMETRY_URL: ${TELEMETRY_URL:-http://127.0.0.1:8090}
+      TEST_HOOKS: ${TEST_HOOKS:-0}
+    volumes:
+      - earth-app-data:/data
+
+networks:
+  terra-sat:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.31.71.0/24
+  lan:
+    ipam:
+      config:
+        - subnet: 172.31.73.0/24
+  earth-ui:
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+
+volumes:
+  earth-data:
+  relay-data:
+  earth-app-data:

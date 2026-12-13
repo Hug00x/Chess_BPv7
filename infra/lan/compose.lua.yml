@@ -1,0 +1,67 @@
+# Portátil B: BPA Lua + aplicação da Lua.
+#   bash infra/lan/configure.sh
+#   docker compose --env-file infra/lan/.env -f infra/lan/compose.lua.yml up -d
+# O único peer da Lua é o relay no portátil A (TERRA_LAN_IP:TERRA_DTN_PORT).
+name: dtn-chess-lua
+
+services:
+  moon:
+    image: dtn-chess-bpa:dc26e2ad-crc1
+    command: [-c, /config/moon.toml, --disable_nd]
+    cap_add: [NET_ADMIN, NET_RAW]
+    init: true
+    environment:
+      RUST_LOG: dtn7=debug,dtnd=debug
+    stop_grace_period: 10s
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, http://127.0.0.1:3000/status/nodeid]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+    sysctls:
+      net.ipv4.ip_forward: "0"
+    volumes:
+      - ./generated:/config:ro
+      - moon-data:/data
+    networks:
+      lan:
+        ipv4_address: 172.31.74.3
+    ports:
+      - "${LUA_LAN_IP:?}:${LUA_DTN_PORT:-4556}:4556"
+      - "127.0.0.1:${MOON_UI_PORT:-8002}:8080"
+
+  moon-app:
+    image: dtn-chess-app:local
+    init: true
+    restart: unless-stopped
+    network_mode: service:moon
+    depends_on:
+      moon:
+        condition: service_healthy
+        restart: true
+    environment:
+      BPA_HTTP_URL: http://127.0.0.1:3000
+      BPA_WS_URL: ws://127.0.0.1:3000/ws
+      DATABASE_PATH: /data/dtn-chess.sqlite3
+      APP_HOST: 0.0.0.0
+      APP_PORT: "8080"
+      NODE_NAME: moon
+      LOCAL_EID: dtn://moon/chess
+      REMOTE_EID: dtn://earth/chess
+      PLAYER_COLOR: black
+      BUNDLE_LIFETIME_MS: ${BUNDLE_LIFETIME_MS:-300000}
+      ACK_TIMEOUT_S: ${ACK_TIMEOUT_S:-30}
+      TELEMETRY_URL: ${TELEMETRY_URL:-http://127.0.0.1:8090}
+      TEST_HOOKS: ${TEST_HOOKS:-0}
+    volumes:
+      - moon-app-data:/data
+
+networks:
+  lan:
+    ipam:
+      config:
+        - subnet: 172.31.74.0/24
+
+volumes:
+  moon-data:
+  moon-app-data:

@@ -37,13 +37,19 @@ def main() -> None:
     )
     parser.add_argument("--allow-origin", action="append", help="origem autorizada (repetível)")
     parser.add_argument(
+        "--contact-script",
+        type=Path,
+        help="script que abre e fecha os contactos (por omissão infra/contact.sh)",
+    )
+    parser.add_argument(
         "--read-only", action="store_true", help="desativa o controlo dos contactos"
     )
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format=LOG_FORMAT)
     compose_files = args.compose_file or [args.lab_root / "infra/compose.local.yml"]
-    lab = DockerLab(compose_files=compose_files, contact_script=args.lab_root / "infra/contact.sh")
+    contact_script = args.contact_script or args.lab_root / "infra/contact.sh"
+    lab = DockerLab(compose_files=compose_files, contact_script=contact_script)
     observer = LabObserver(lab, SystemClock(), contact_control=not args.read_only)
     app = create_telemetry_app(observer, args.allow_origin or DEFAULT_ORIGINS)
     uvicorn.run(app, host=args.host, port=args.port, log_level="info")
