@@ -11,7 +11,7 @@ import {
 import { diagnosticLines, renderValue } from "./cbor";
 import { formatDuration, shortBundleId } from "./format";
 import { hexBytes } from "./hex";
-import { deriveJourneys, screenFraction } from "./journey";
+import { causeOf, deriveJourneys, screenFraction } from "./journey";
 import {
   blockKey,
   bytesOf,
@@ -127,6 +127,31 @@ describe("percurso dos bundles", () => {
     expect(deriveJourneys({ ...base, localNode: "earth", appEvents: [submitted, ack], labEvents: [], lab: null })).toEqual([]);
   });
 
+  it("o ACK de uma jogada está ligado à jogada que confirma", () => {
+    const ackOf = (seq: number): BpaLogEvent => ({
+      node: "moon",
+      kind: "submitted",
+      ts_ms: 1_005,
+      bundle_id: `dtn://moon/chess-2-${seq}`,
+      detail: {},
+      message: { type: "ack", subject: "move", seq, game_id: "g-1" },
+    });
+    const journeys = deriveJourneys({
+      ...base,
+      nowMs: 1_100,
+      localNode: "earth",
+      appEvents: [submitted],
+      labEvents: [ackOf(1), ackOf(2)],
+      lab: null,
+    });
+    const [move, ackOne, ackTwo] = ["dtn://earth/chess-1-0", "dtn://moon/chess-2-1", "dtn://moon/chess-2-2"].map((id) =>
+      journeys.find((journey) => journey.bundleId === id),
+    );
+    expect(move && ackOne && causeOf(ackOne, journeys)).toBe(move);
+    expect(ackTwo && causeOf(ackTwo, journeys)).toBeUndefined();
+    expect(move && causeOf(move, journeys)).toBeUndefined();
+  });
+
   it("a Terra fica à esquerda em qualquer dos sentidos", () => {
     expect(screenFraction({ from: "earth" }, "uplink")).toBe(0.25);
     expect(screenFraction({ from: "moon" }, "uplink")).toBe(0.75);
@@ -152,6 +177,12 @@ describe("percurso dos bundles", () => {
   it("ignora os bundles de partidas anteriores", () => {
     const old = event("bundle_submitted", { game_id: "g-0", bundle_id: "dtn://earth/chess-0-0", detail: { message_kind: "ack" } });
     expect(deriveJourneys({ ...base, localNode: "earth", appEvents: [old], labEvents: [], lab: null })).toEqual([]);
+  });
+
+  it("um bundle de outra partida não volta a aparecer só por estar nos logs dos BPAs", () => {
+    const old = event("bundle_submitted", { game_id: "g-0", bundle_id: "dtn://earth/chess-1-0", detail: { message_kind: "move" } });
+    const stillInLogs = [lab("relay", "received", 1_020), lab("relay", "waiting", 1_030)];
+    expect(deriveJourneys({ ...base, localNode: "earth", appEvents: [old], labEvents: stillInLogs, lab: null })).toEqual([]);
   });
 
   it("um bundle cujo lifetime acabou deixa de aparecer", () => {

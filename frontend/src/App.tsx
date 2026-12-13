@@ -8,14 +8,12 @@ import { GamePanel } from "./components/game/GamePanel";
 import { Header, type View } from "./components/Header";
 import { Inspector } from "./components/inspector/Inspector";
 import { EventLog } from "./components/network/EventLog";
-import { type ContactView, Topology } from "./components/network/Topology";
+import { type ContactView, FINISHED_JOURNEY_SCREEN_MS, Topology } from "./components/network/Topology";
 import { Observatory } from "./components/observatory/Observatory";
 import { uciFrom, uciTo } from "./domain/board";
 import { deriveJourneys, type Endpoint } from "./domain/journey";
 import { useHashView, useServerNow } from "./hooks";
 
-/** Um percurso terminado (entregue ou expirado) fica visível este tempo. */
-const FINISHED_JOURNEY_RETAIN_MS = 2_600;
 const HISTORY_REFRESH_DELAY_MS = 120;
 const HISTORY_EVENTS = new Set(["bundle_submitted", "bundle_delivered", "message_rejected", "duplicate_detected"]);
 const VIEWS: Record<string, View> = { "#/partida": "game", "#/observatorio": "observatory" };
@@ -72,7 +70,7 @@ export function App() {
         lab: telemetry.snapshot,
         moves: state?.moves ?? [],
         nowMs,
-        retainMs: FINISHED_JOURNEY_RETAIN_MS,
+        retainMs: FINISHED_JOURNEY_SCREEN_MS,
       }),
     [localNode, gameId, events, telemetry.events, telemetry.snapshot, state?.moves, nowMs],
   );

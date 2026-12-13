@@ -97,7 +97,6 @@ pre,
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --duration-travel: 1ms;
     --duration-state: 120ms;
   }
 }

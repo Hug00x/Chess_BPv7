@@ -162,9 +162,18 @@
   display: grid;
   justify-items: center;
   gap: 2px;
-  transform: translateX(calc(var(--fraction) * 100cqi - 50%));
-  transition: transform var(--duration-travel) var(--ease-arrive);
+  translate: calc(var(--fraction) * 100cqi - 50%) 0;
+  /* Velocidade constante no meio e arranque/travagem suaves em cada nó. */
+  transition: translate var(--travel-ms, 0ms) var(--ease-travel);
+  animation: envelope-enter var(--duration-state) var(--ease-arrive) both;
   pointer-events: auto;
+}
+
+@keyframes envelope-enter {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
 }
 
 .envelope-moon {
@@ -205,32 +214,33 @@
 }
 
 .envelope.is-waiting .envelope-icon {
-  animation: stored-ring 1.6s ease-out infinite;
+  animation: stored-ring 2s ease-out infinite;
 }
 
 @keyframes stored-ring {
   0% {
-    box-shadow: 0 0 0 0 color-mix(in oklab, var(--stored) 55%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--stored) 45%, transparent);
   }
+  70%,
   100% {
-    box-shadow: 0 0 0 10px transparent;
+    box-shadow: 0 0 0 8px transparent;
   }
 }
 
 .envelope.is-delivered {
   --envelope-color: var(--open);
-  animation: envelope-leave 600ms var(--ease-leave) 1600ms forwards;
+  animation: envelope-leave 400ms var(--ease-leave) 1400ms forwards;
 }
 
 .envelope.is-expired {
   --envelope-color: var(--failure);
-  animation: envelope-leave 600ms var(--ease-leave) 2400ms forwards;
+  animation: envelope-leave 400ms var(--ease-leave) 2400ms forwards;
 }
 
 @keyframes envelope-leave {
   to {
     opacity: 0;
-    filter: blur(2px);
+    scale: 0.85;
   }
 }
 
@@ -286,5 +296,9 @@
   .envelope.is-waiting .envelope-icon,
   .square.is-pending {
     animation: none;
+  }
+
+  .envelope {
+    transition-duration: 1ms;
   }
 }

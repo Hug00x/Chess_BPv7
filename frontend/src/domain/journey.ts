@@ -34,6 +34,8 @@ export interface Journey {
   to: Endpoint;
   kind: string;
   label: string;
+  /** Sequência da jogada (ou da jogada confirmada, num ACK), quando conhecida. */
+  seq: number | null;
   stage: Stage;
   /** Armazenado à espera de contacto (âmbar). */
   waiting: boolean;
@@ -88,6 +90,24 @@ export function screenFraction(journey: Pick<Journey, "from">, stage: Stage): nu
   return journey.from === "earth" ? fraction : 1 - fraction;
 }
 
+const ACK_PREFIX = "ack_";
+
+/**
+ * Mensagem a que um ACK responde: a jogada com a mesma sequência (ou a nova
+ * partida) que viajou no sentido contrário. No ecrã o ACK só parte depois de ela
+ * chegar, porque no laboratório os dois saltos acontecem no mesmo milissegundo.
+ */
+export function causeOf(journey: Journey, journeys: readonly Journey[]): Journey | undefined {
+  if (!journey.kind.startsWith(ACK_PREFIX)) return undefined;
+  const answered = journey.kind.slice(ACK_PREFIX.length);
+  return journeys.find(
+    (other) =>
+      other.kind === answered &&
+      other.from === journey.to &&
+      (answered !== "move" || (other.seq !== null && other.seq === journey.seq)),
+  );
+}
+
 export function deriveJourneys(input: JourneyInput): Journey[] {
   const journeys = new Map<string, Journey>();
   const remote = otherEndpoint(input.localNode);
@@ -99,6 +119,7 @@ export function deriveJourneys(input: JourneyInput): Journey[] {
       // O primeiro evento do log pode chegar antes de se conhecer o payload.
       journey.kind = seed.kind;
       journey.label = seed.label ?? journey.label;
+      journey.seq = seed.seq ?? journey.seq;
     }
     if (!journey) {
       const from = seed.from ?? endpointOf(bundleId) ?? remote;
@@ -108,6 +129,7 @@ export function deriveJourneys(input: JourneyInput): Journey[] {
         to: otherEndpoint(from),
         kind: seed.kind ?? "other",
         label: seed.label ?? "bundle",
+        seq: seed.seq ?? null,
         stage: "origin",
         waiting: false,
         expired: false,
@@ -134,6 +156,13 @@ export function deriveJourneys(input: JourneyInput): Journey[] {
   };
 
   const inGame = (gameId: string | null | undefined) => !input.gameId || !gameId || gameId === input.gameId;
+  // A telemetria pode não saber a partida de um bundle (resumo do payload em falta);
+  // o backend local sabe, e um bundle de outra partida não volta a ser desenhado.
+  const otherGames = new Set(
+    input.appEvents.flatMap((event) => (event.bundle_id && !inGame(event.game_id) ? [event.bundle_id] : [])),
+  );
+  const shown = (bundleId: string, gameId: string | null | undefined) =>
+    isChessBundle(bundleId) && !otherGames.has(bundleId) && inGame(gameId);
 
   // 1) Factos do backend local.
   const outgoingByReference = new Map<string, Journey[]>();
@@ -141,13 +170,10 @@ export function deriveJourneys(input: JourneyInput): Journey[] {
     if (!inGame(event.game_id)) continue;
     if (event.kind === "bundle_submitted" && event.bundle_id) {
       const kind = String(event.detail.message_kind ?? "other");
+      const seq = seqOfReference(event.reference);
       const journey = ensure(
         event.bundle_id,
-        {
-          from: input.localNode,
-          kind,
-          label: labelFor(kind, seqOfReference(event.reference), sanBySeq),
-        },
+        { from: input.localNode, kind, seq, label: labelFor(kind, seq, sanBySeq) },
         event.ts_ms,
       );
       advance(journey, "origin", event.ts_ms, false);
@@ -162,7 +188,7 @@ export function deriveJourneys(input: JourneyInput): Journey[] {
       const seq = typeof event.detail.seq === "number" ? event.detail.seq : null;
       const journey = ensure(
         event.bundle_id,
-        { from: remote, kind, label: labelFor(kind, seq, sanBySeq) },
+        { from: remote, kind, seq, label: labelFor(kind, seq, sanBySeq) },
         event.ts_ms,
       );
       advance(journey, "destination", event.ts_ms, true);
@@ -175,7 +201,7 @@ export function deriveJourneys(input: JourneyInput): Journey[] {
 
   // 2) Factos observados nos logs dos BPAs (só bundles do jogo; as sondas usam /lab).
   for (const event of input.labEvents) {
-    if (!event.bundle_id || !isChessBundle(event.bundle_id) || !inGame(event.message?.game_id)) continue;
+    if (!event.bundle_id || !shown(event.bundle_id, event.message?.game_id)) continue;
     const journey = ensure(event.bundle_id, seedFromSummary(event, sanBySeq), event.ts_ms);
     applyLabEvent(journey, event, advance);
   }
@@ -183,7 +209,7 @@ export function deriveJourneys(input: JourneyInput): Journey[] {
   // 3) O que cada armazenamento contém agora (verdade mais recente da telemetria).
   if (input.lab) {
     for (const stored of input.lab.nodes.relay?.store ?? []) {
-      if (!isChessBundle(stored.bundle_id) || !inGame(stored.message?.game_id)) continue;
+      if (!shown(stored.bundle_id, stored.message?.game_id)) continue;
       const journey = ensure(
         stored.bundle_id,
         seedFromSummary({ bundle_id: stored.bundle_id, message: stored.message }, sanBySeq),
@@ -260,7 +286,8 @@ function seedFromSummary(
   const message = event.message;
   if (!message?.type) return {};
   const kind = message.type === "ack" ? `ack_${message.subject ?? "move"}` : message.type;
-  return { kind, label: labelFor(kind, message.seq ?? null, sanBySeq, message.move) };
+  const seq = message.seq ?? null;
+  return { kind, seq, label: labelFor(kind, seq, sanBySeq, message.move) };
 }
 
 /** SAN se a jogada já está no tabuleiro local; senão o UCI que vem no payload. */
