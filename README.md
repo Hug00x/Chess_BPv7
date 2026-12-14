@@ -8,8 +8,8 @@ verdadeiro, observado até ao fio (TCPCLv4, RFC 9174).
 
 ![Interface da Terra](docs/img/interface.png)
 
-Vídeo de um minuto com uma partida, um contacto fechado e a entrega depois de
-reabrir: [docs/video/demo-aplicacao.mp4](docs/video/demo-aplicacao.mp4).
+Vídeos: [partida em dois computadores na LAN](docs/video/demo-dois-pcs.mp4)
+(1:45, com Wireshark) e [demonstração num só computador](docs/video/demo-um-pc.mp4).
 
 ## O que está aqui
 
@@ -19,8 +19,8 @@ reabrir: [docs/video/demo-aplicacao.mp4](docs/video/demo-aplicacao.mp4).
 | `backend/` | Aplicação (FastAPI + SQLite): protocolo `new_game`/`move`/`ack`, ACK implícito, reenvio, deduplicação por `move_id`, rejeição de sequências do futuro; descodificador BPv7/CBOR/CRC e leitor TCPCLv4; telemetria do laboratório |
 | `frontend/` | Interface (React): tabuleiro, viagem animada dos bundles a partir dos eventos reais, inspetor (Blocos BPv7, CBOR descodificado, Hexadecimal, Histórico) e Observatório dos contactos |
 | `experiments/` | Ensaios de transporte (`run_network.py`), campanha T1–T4 da aplicação (`run_app.py`), análise e figuras (`analyze.py`), e captura do Wireshark |
-| `evidence/` | Evidência bruta de cada execução (logs, pcap, CSV, auditorias SQLite, SHA256SUMS) |
-| `docs/` | Arquitetura, execução, plano de experiências, estado da validação, dois portáteis |
+| `evidence/` | Evidência bruta por fase: `0-build`, `1-transporte`, `2-api-bpa`, `3-aplicacao` (campanha T1–T4), `4-dois-pcs` |
+| `docs/` | Arquitetura, execução, estado da validação, dois portáteis, decisão sobre o BPA, vídeos |
 
 ## Começar
 
@@ -63,17 +63,18 @@ python3 experiments/run_network.py --run-id ensaio-01 --holds 10 60 --expiry
 python3 experiments/check_api.py --run-id api-01
 ```
 
-A evidência fica em `evidence/fase1/` e `evidence/api/`. Estes ensaios não validam
-jogadas nem ACKs; isso é a campanha T1–T4 da aplicação (`evidence/app/`).
+A evidência fica em `evidence/1-transporte/` e `evidence/2-api-bpa/`. Estes ensaios
+não validam jogadas nem ACKs; isso é a campanha T1–T4 da aplicação
+(`evidence/3-aplicacao/`).
 
 ## Documentação
 
 - [Arquitetura](docs/arquitetura.md): o que é real e o que é emulado, protocolo,
   ligação entre o BPv7 e a interface, descobertas.
 - [Execução e reprodução](docs/execucao.md)
-- [Plano de experiências](docs/plano-experiencias.md) e [estado da validação](docs/estado-validacao.md)
+- [Estado da validação](docs/estado-validacao.md): campanha T1–T4, transporte e dois computadores
 - [Dois portáteis](docs/dois-portateis.md)
-- [Decisão sobre o BPA](docs/decisao-bpa.md) e [contrato de integração](docs/integracao-colega.md)
+- [Decisão sobre o BPA](docs/decisao-bpa.md)
 - Resultados da campanha: [experiments/results/app-r1/resumo.md](experiments/results/app-r1/resumo.md)
 
 ## Modo offline

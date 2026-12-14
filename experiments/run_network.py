@@ -22,9 +22,9 @@ def utc():
 class Run:
     def __init__(self, args):
         self.args = args
-        self.output = ROOT / "evidence/fase1" / args.run_id
+        self.output = ROOT / "evidence/1-transporte" / args.run_id
         self.output.mkdir(parents=True, exist_ok=False)
-        self.container_dir = "/evidence/fase1/" + args.run_id
+        self.container_dir = "/evidence/1-transporte/" + args.run_id
         self.start = time.monotonic()
         self.rows = []
         self.results = []

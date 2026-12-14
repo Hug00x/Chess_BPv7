@@ -1,6 +1,6 @@
 """Bundles reconstruídos a partir do fio: pcap -> TCP -> TCPCLv4.
 
-A captura é real (tcpdump no relay, evidence/fase1/network-r3); os casos de
+A captura é real (tcpdump no relay, evidence/1-transporte/network-r3); os casos de
 TCP fora de ordem e retransmissões usam uma sessão TCPCLv4 montada à mão com
 um bundle real lá dentro.
 """

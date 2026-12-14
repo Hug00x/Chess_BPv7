@@ -76,12 +76,12 @@ telemetria usa este script com `--contact-script`.
 
 ## Evidência
 
-Guardar os logs dos BPAs, `relay.pcap` e as FEN finais numa pasta `evidence/lan-2hosts/`,
+Guardar os logs dos BPAs, `relay.pcap` e as FEN finais numa pasta `evidence/4-dois-pcs/`,
 separada dos ensaios locais, e declarar no póster qual das condições foi usada.
 
 ## Estado
 
-Ainda não ensaiado. Os ficheiros de `infra/lan/` foram escritos para este
-procedimento, mas não correram nem num só computador nem em dois portáteis.
-Antes da demonstração, ensaiar primeiro num computador (os dois projetos
-Compose com o IP da LAN desse computador) e depois nos dois portáteis.
+Ensaiado em 14/12/2026: Terra e satélite num portátil Linux, Lua noutro com
+Windows/WSL2 (`networkingMode=mirrored`), ligados por cabo. Resultados em
+[estado-validacao.md](estado-validacao.md#dois-computadores-14122026) e
+evidência em `evidence/4-dois-pcs/`.

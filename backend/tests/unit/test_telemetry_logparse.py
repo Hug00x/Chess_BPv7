@@ -1,4 +1,4 @@
-"""Interpretação de linhas reais do dtnd (copiadas de evidence/fase1)."""
+"""Interpretação de linhas reais do dtnd (copiadas de evidence/1-transporte)."""
 
 from __future__ import annotations
 
