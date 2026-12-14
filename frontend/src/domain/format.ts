@@ -36,10 +36,6 @@ export function formatBytes(bytes: number): string {
   return `${bytes.toLocaleString("pt-PT")} B`;
 }
 
-export function formatNumber(value: number): string {
-  return value.toLocaleString("pt-PT");
-}
-
 /** ``dtn://earth/chess-850432054396-0`` -> origem, timestamp DTN e sequência. */
 export function splitBundleId(bundleId: string): { source: string; timestamp: string; seq: string } {
   const match = /^(.*)-(\d+)-(\d+)$/.exec(bundleId);

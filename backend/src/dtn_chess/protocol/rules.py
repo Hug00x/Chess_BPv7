@@ -64,13 +64,6 @@ class ChessRules:
     def side_to_move(self, fen: str) -> Color:
         return Color.WHITE if self._board(fen).turn == chess.WHITE else Color.BLACK
 
-    def is_valid_fen(self, fen: str) -> bool:
-        try:
-            self._board(fen)
-        except IllegalMoveError:
-            return False
-        return True
-
     @staticmethod
     def _board(fen: str) -> chess.Board:
         try:

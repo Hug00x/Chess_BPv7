@@ -171,15 +171,9 @@ class GameView:
     def _transmission(self, item: TransmissionRecord, now: int) -> dict[str, Any]:
         expires_ms = item.creation_ms + item.lifetime_ms
         return {
-            "bundle_id": item.bundle_id,
-            "attempt": item.attempt,
-            "reason": item.reason.value,
-            "submitted_ms": item.submitted_ms,
-            "creation_ms": item.creation_ms,
-            "lifetime_ms": item.lifetime_ms,
+            **_transmission_fields(item),
             "expires_ms": expires_ms,
             "lifetime_elapsed": now >= expires_ms,
-            "payload_bytes": item.payload_bytes,
         }
 
     def _counters(self, game: GameRecord) -> dict[str, int]:
@@ -306,16 +300,7 @@ class GameView:
             "implicit_acks": self._repo.count_events(game_id, EventKind.IMPLICIT_ACK),
             "rejections": dict(rejections),
             "transmissions": [
-                {
-                    "bundle_id": item.bundle_id,
-                    "message_key": str(item.message_key),
-                    "attempt": item.attempt,
-                    "reason": item.reason.value,
-                    "submitted_ms": item.submitted_ms,
-                    "creation_ms": item.creation_ms,
-                    "lifetime_ms": item.lifetime_ms,
-                    "payload_bytes": item.payload_bytes,
-                }
+                {**_transmission_fields(item), "message_key": str(item.message_key)}
                 for item in self._repo.transmissions_for_game(game_id)
             ],
             "receptions": [
@@ -336,6 +321,18 @@ class GameView:
                 move.move_id for move in moves if move.delivery_state is DeliveryState.AWAITING_ACK
             ],
         }
+
+
+def _transmission_fields(item: TransmissionRecord) -> dict[str, Any]:
+    return {
+        "bundle_id": item.bundle_id,
+        "attempt": item.attempt,
+        "reason": item.reason.value,
+        "submitted_ms": item.submitted_ms,
+        "creation_ms": item.creation_ms,
+        "lifetime_ms": item.lifetime_ms,
+        "payload_bytes": item.payload_bytes,
+    }
 
 
 def event_to_dict(event: EventRecord) -> dict[str, Any]:

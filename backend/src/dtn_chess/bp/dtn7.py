@@ -233,10 +233,6 @@ class Dtn7Adapter:
         entries = (parse_store_entry(entry) for entry in response.json())
         return [entry for entry in entries if entry.held]
 
-    async def node_id(self) -> str:
-        response = await self._get("/status/nodeid")
-        return response.text.strip()
-
     async def _get(self, path: str) -> httpx.Response:
         try:
             return await self._http.get(path)
