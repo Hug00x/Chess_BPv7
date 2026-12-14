@@ -52,7 +52,11 @@ export function GamePanel({
       <MoveList moves={state.moves} gameId={state.game?.game_id ?? null} />
 
       <div className="game-actions">
-        <NewGameButton busy={busy} hasGame={Boolean(state.game)} onConfirm={onNewGame} />
+        <NewGameButton
+          busy={busy}
+          gameInProgress={state.game?.status === "active" || state.game?.status === "awaiting_peer"}
+          onConfirm={onNewGame}
+        />
         <fieldset className="lifetime" disabled={busy}>
           <legend>Lifetime dos próximos bundles</legend>
           <div className="segmented">
@@ -178,7 +182,7 @@ function MoveChip({ move, last }: { move: Move; last: boolean }) {
   );
 }
 
-function NewGameButton({ busy, hasGame, onConfirm }: { busy: boolean; hasGame: boolean; onConfirm: () => void }) {
+function NewGameButton({ busy, gameInProgress, onConfirm }: { busy: boolean; gameInProgress: boolean; onConfirm: () => void }) {
   const [confirming, setConfirming] = useState(false);
   useEffect(() => {
     if (!confirming) return;
@@ -186,7 +190,7 @@ function NewGameButton({ busy, hasGame, onConfirm }: { busy: boolean; hasGame: b
     return () => window.clearTimeout(timer);
   }, [confirming]);
   const handle = () => {
-    if (hasGame && !confirming) {
+    if (gameInProgress && !confirming) {
       setConfirming(true);
       return;
     }
