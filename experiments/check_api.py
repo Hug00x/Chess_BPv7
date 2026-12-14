@@ -16,7 +16,7 @@ def main():
     args = parser.parse_args()
     if not args.run_id.replace("-", "").replace("_", "").isalnum():
         parser.error("Identificador simples requerido")
-    output = ROOT / "evidence/api" / args.run_id
+    output = ROOT / "evidence/2-api-bpa" / args.run_id
     output.mkdir(parents=True, exist_ok=False)
     log = (output / "commands.log").open("w", encoding="utf-8")
     results = []

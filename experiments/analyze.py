@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Métricas e figuras da campanha da aplicação (evidence/app/<run-id>).
+"""Métricas e figuras da campanha da aplicação (evidence/3-aplicacao/<run-id>).
 
 Lê só a evidência gravada por run_app.py (events.csv, results.json, relay.pcap)
 e escreve:
@@ -10,7 +10,7 @@ e escreve:
 
     uv run --project backend --group analysis python experiments/analyze.py --run-id app-r1
 
-Definições (docs/plano-experiencias.md): latências na camada da aplicação, com
+Definições: latências na camada da aplicação, com
 timestamps do mesmo relógio (um host); percentis com interpolação linear
 (statistics.quantiles, method="inclusive", equivalente ao tipo 7 / numpy linear).
 """
@@ -37,7 +37,7 @@ from dtn_chess.bp.codec import BlockType, BundleDecodeError, decode_bundle
 from dtn_chess.bp.wire import TCPCL_PORT, WireTap
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / "evidence/app"
+EVIDENCE = ROOT / "evidence/3-aplicacao"
 RESULTS = ROOT / "experiments/results"
 FIGURES = ROOT / "experiments/figures"
 
@@ -598,7 +598,7 @@ def report(ev: Evidence, metrics: dict[str, Any]) -> str:
         f"Condição `{ev.summary['condition']}`; "
         f"commit `{ev.summary['versions']['git_commit'][:7]}`; "
         f"{ev.summary['planned_per_condition']} repetições planeadas por condição. "
-        "Gerado por `experiments/analyze.py` a partir de `evidence/app/" + ev.run_id + "`.",
+        "Gerado por `experiments/analyze.py` a partir de `evidence/3-aplicacao/" + ev.run_id + "`.",
         "",
         "## Resultado por condição",
         "",

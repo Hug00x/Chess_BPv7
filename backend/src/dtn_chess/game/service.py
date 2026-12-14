@@ -75,7 +75,6 @@ GAME_ID_TIME_FORMAT = "%Y%m%dT%H%M%S"
 GAME_ID_RANDOM_BYTES = 2
 MS_PER_S = 1_000
 RESENDABLE_KINDS = frozenset({MessageKind.NEW_GAME, MessageKind.MOVE})
-ACK_KINDS = frozenset({MessageKind.ACK_MOVE, MessageKind.ACK_NEW_GAME})
 
 
 class GameService:
@@ -387,7 +386,7 @@ class GameService:
                 if game is None:
                     return
                 now = self._clock.now_ms()
-                for key in self._awaiting_ack_keys(game):
+                for key in self.awaiting_ack_keys(game):
                     transmissions = self._repo.transmissions(key)
                     if not transmissions:
                         continue
@@ -450,9 +449,6 @@ class GameService:
         return record.game_id if record else None
 
     def awaiting_ack_keys(self, game: GameRecord) -> list[OutboxKey]:
-        return self._awaiting_ack_keys(game)
-
-    def _awaiting_ack_keys(self, game: GameRecord) -> list[OutboxKey]:
         keys: list[OutboxKey] = []
         if game.status is GameStatus.AWAITING_PEER:
             keys.append(OutboxKey(MessageKind.NEW_GAME, game.game_id))

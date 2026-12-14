@@ -2,7 +2,7 @@
 
 Cada linha tem a forma ``<ISO-8601>Z <NÍVEL> <módulo> > <mensagem>``. Só as
 mensagens listadas em ``TEMPLATES`` são interpretadas; as restantes são ignoradas.
-Os textos foram confirmados nos logs reais guardados em ``evidence/fase1``.
+Os textos foram confirmados nos logs reais guardados em ``evidence/1-transporte``.
 """
 
 from __future__ import annotations

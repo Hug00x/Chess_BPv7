@@ -70,7 +70,7 @@ uv run --project backend --group analysis python experiments/analyze.py --run-id
 ```
 
 - `run_app.py` repete cada teste 10 vezes (T2 com 10 s e 60 s), cerca de 20 minutos,
-  e grava em `evidence/app/<run-id>/` eventos CSV, `relay.pcap`, logs dos BPAs e das
+  e grava em `evidence/3-aplicacao/<run-id>/` eventos CSV, `relay.pcap`, logs dos BPAs e das
   aplicações, auditorias SQLite por repetição, `results.json`, `summary.json` e
   `SHA256SUMS`. O `run-id` tem de ser novo.
 - `analyze.py` escreve `experiments/results/<run-id>/` (métricas e tabelas) e
@@ -80,9 +80,9 @@ uv run --project backend --group analysis python experiments/analyze.py --run-id
 
 ```bash
 docker build -t dtn-chess-wireshark:local experiments/wireshark
-docker run --rm -i dtn-chess-wireshark:local tshark -r - -Y bpv7 < evidence/app/app-r1/relay.pcap
+docker run --rm -i dtn-chess-wireshark:local tshark -r - -Y bpv7 < evidence/3-aplicacao/app-r1/relay.pcap
 docker run --rm -i -v "$PWD/experiments/wireshark/shot.sh:/shot.sh:ro" dtn-chess-wireshark:local \
-  sh /shot.sh <frame> < evidence/app/app-r1/relay.pcap > wireshark.png
+  sh /shot.sh <frame> < evidence/3-aplicacao/app-r1/relay.pcap > wireshark.png
 ```
 
 O Wireshark abre a captura num ecrã virtual, seleciona o frame e expande os

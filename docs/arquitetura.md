@@ -95,13 +95,13 @@ flowchart TD
    e a regra de entrada descartava-o. Uma ligação TCP já aberta ficava congelada:
    o BPA julgava a transferência em curso e, ao reabrir, era a retransmissão TCP
    (com recuo exponencial) que entregava os bytes. Na campanha de ensaio
-   `evidence/app/smoke-1` isto levou um bundle **expirado** no relay até à Lua
+   `evidence/3-aplicacao/smoke-1` isto levou um bundle **expirado** no relay até à Lua
    (enviado 12,8 s depois, com lifetime de 10 s) e o T2 de 5 s demorou 6,3 s a
-   sair do relay. Nos ensaios iniciais de transporte (`evidence/fase1/network-r3`)
+   sair do relay. Nos ensaios iniciais de transporte (`evidence/1-transporte/network-r3`)
    o mesmo efeito aparece como «failed after 27.857786704s» e «30.002091587s».
    Agora a cadeia de entrada deixa passar os RST: usar um contacto fechado termina
    a sessão e o bundle volta à guarda do BPA, que tenta de novo a cada segundo
-   (`evidence/app/smoke-2`).
+   (`evidence/3-aplicacao/smoke-2`).
 2. **O dtn7-rs não verifica o lifetime na receção.** O bundle do ponto 1 foi
    entregue à aplicação depois de expirar. Com a correção já não acontece, mas a
    proteção final da aplicação continua a ser a deduplicação por `move_id`: o

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Campanha T1–T4 da aplicação de xadrez sobre os BPAs dtn7-rs reais.
 
-Segue docs/plano-experiencias.md. Cada repetição usa uma partida nova e só
+Condições descritas em docs/estado-validacao.md. Cada repetição usa uma partida nova e só
 fala com as interfaces públicas: API HTTP das duas aplicações, contact.sh
 (iptables nos contentores), logs e /status/store dos BPAs e o tcpdump do relay.
 
     TEST_HOOKS=1 docker compose -f infra/compose.local.yml -f infra/compose.app.yml up -d
     uv run --project backend python experiments/run_app.py --run-id app-r1
 
-Saída em evidence/app/<run-id>/: events.csv, results.json, summary.json,
+Saída em evidence/3-aplicacao/<run-id>/: events.csv, results.json, summary.json,
 relay.pcap, logs dos BPAs e das aplicações, auditorias SQLite por repetição.
 """
 
@@ -39,7 +39,7 @@ from dtn_chess.telemetry.logparse import BpaEventKind, BpaLogEvent, parse_line
 ROOT = Path(__file__).resolve().parents[1]
 COMPOSE_FILES = [ROOT / "infra/compose.local.yml", ROOT / "infra/compose.app.yml"]
 CONTACT_SCRIPT = ROOT / "infra/contact.sh"
-EVIDENCE = ROOT / "evidence/app"
+EVIDENCE = ROOT / "evidence/3-aplicacao"
 BPA_NODES = ("earth", "relay", "moon")
 APP_SERVICES = ("earth-app", "moon-app")
 EARTH_URL = "http://127.0.0.1:8001"
@@ -328,7 +328,7 @@ async def _active(player: Player, game_id: str) -> bool:
     return game.get("game_id") == game_id and game.get("status") == "active"
 
 
-# ----- cenários (docs/plano-experiencias.md) -----------------------------------
+# ----- cenários (T1–T4) --------------------------------------------------------
 
 
 async def t1_reference(c: Campaign, rep: Repetition) -> dict[str, Any]:

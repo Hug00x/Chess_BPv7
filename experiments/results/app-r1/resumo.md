@@ -1,6 +1,6 @@
 # Campanha app-r1
 
-Condição `local_3_contentores_1_host`; commit `951a2ff`; 10 repetições planeadas por condição. Gerado por `experiments/analyze.py` a partir de `evidence/app/app-r1`.
+Condição `local_3_contentores_1_host`; commit `951a2ff`; 10 repetições planeadas por condição. Gerado por `experiments/analyze.py` a partir de `evidence/3-aplicacao/app-r1`.
 
 ## Resultado por condição
 

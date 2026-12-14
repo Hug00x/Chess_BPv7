@@ -8,4 +8,4 @@ Dockerfile text eol=lf
 *.cbor binary
 
 # A evidência é guardada byte a byte (SHA256SUMS).
-evidence/app/** -text
+evidence/3-aplicacao/** -text

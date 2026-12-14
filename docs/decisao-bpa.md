@@ -24,7 +24,7 @@ exportar/importar a imagem; não a reconstruir com pacotes potencialmente novos.
    Não se altera código do protocolo com esta alteração de compilação.
 2. O primeiro ensaio real via WebSocket falhou: a API respondeu `200 Sent bundle`,
    mas o BPA registou `CRC check failed` nos blocos primário e canónico.
-   Ver `evidence/fase1/network-initial/earth.log` e `summary.json`.
+   Ver `evidence/1-transporte/network-initial/earth.log` e `summary.json`.
 3. `set_crc(CRC_32)` define o tipo; a validação de envio ocorre antes da serialização
    que calcularia o valor. A correção `infra/patches/finalize-crc.patch` chama
    `bndl.calculate_crc()` da biblioteca **bp7 0.12.0** nos pontos de criação
