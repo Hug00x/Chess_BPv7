@@ -24,13 +24,13 @@ Ao reabrir, a jogada guardada no satélite segue sozinha. Clicar no GIF abre o
 
 ## Funcionalidades
 
-- 🛰️ **Três nós BPv7 reais** (Terra, satélite, Lua), sem caminho direto Terra–Lua
-- 📦 **Store-and-forward**: o satélite guarda os bundles enquanto o contacto está fechado
-- ✂️ **Contactos controlados** com `contact.sh` (iptables no TCP/4556)
-- ♟️ **Protocolo de jogo** `new_game`/`move`/`ack` com reenvio, ACK implícito e deduplicação por `move_id`
-- 🔍 **Inspetor**: blocos BPv7, CBOR descodificado, hexadecimal e CRC, a partir dos bytes reais
-- 🌐 **Observatório**: viagem animada dos bundles, armazenamento do satélite e captura TCPCLv4
-- 💻 **Um ou dois computadores**: o mesmo código, só muda o Compose (`infra/lan/`)
+- **Três nós BPv7 reais** (Terra, satélite, Lua), sem caminho direto Terra–Lua
+- **Store-and-forward**: o satélite guarda os bundles enquanto o contacto está fechado
+- **Contactos controlados** com `contact.sh` (iptables no TCP/4556)
+- **Protocolo de jogo** `new_game`/`move`/`ack` com reenvio, ACK implícito e deduplicação por `move_id`
+- **Inspetor**: blocos BPv7, CBOR descodificado, hexadecimal e CRC, a partir dos bytes reais
+- **Observatório**: viagem animada dos bundles, armazenamento do satélite e captura TCPCLv4
+- **Um ou dois computadores**: o mesmo código, só muda o Compose (`infra/lan/`)
 
 ## Resultados
 
@@ -111,12 +111,12 @@ Ver [docs/execucao.md](docs/execucao.md).
 
 ## Documentação
 
-- 🏗️ [Arquitetura](docs/arquitetura.md): o que é real e o que é emulado, protocolo, descobertas
-- ▶️ [Execução e reprodução](docs/execucao.md)
-- ✅ [Estado da validação](docs/estado-validacao.md): campanha T1–T4, transporte e dois computadores
-- 💻 [Dois portáteis](docs/dois-portateis.md)
-- ⚙️ [Decisão sobre o BPA](docs/decisao-bpa.md): versão do dtn7-rs e correção local do CRC
-- 📊 [Resultados da campanha](experiments/results/app-r1/resumo.md)
+- [Arquitetura](docs/arquitetura.md): o que é real e o que é emulado, protocolo, descobertas
+- [Execução e reprodução](docs/execucao.md)
+- [Estado da validação](docs/estado-validacao.md): campanha T1–T4, transporte e dois computadores
+- [Dois portáteis](docs/dois-portateis.md)
+- [Decisão sobre o BPA](docs/decisao-bpa.md): versão do dtn7-rs e correção local do CRC
+- [Resultados da campanha](experiments/results/app-r1/resumo.md)
 
 ## Modo offline
 
