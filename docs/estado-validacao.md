@@ -106,5 +106,3 @@ powershell -NoProfile -ExecutionPolicy Bypass -File experiments/dissect.ps1 -Pca
   `is too old, deleting it` como expiração. O log original mostra a remoção e é
   preservado. O reconhecimento foi corrigido e validado novamente em `expiry-r4`.
 
-Vídeo num só computador: [docs/video/demo-um-pc.mp4](video/demo-um-pc.mp4).
-

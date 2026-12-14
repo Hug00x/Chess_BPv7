@@ -8,8 +8,7 @@ verdadeiro, observado até ao fio (TCPCLv4, RFC 9174).
 
 ![Interface da Terra](docs/img/interface.png)
 
-Vídeos: [partida em dois computadores na LAN](docs/video/demo-dois-pcs.mp4)
-(1:45, com Wireshark) e [demonstração num só computador](docs/video/demo-um-pc.mp4).
+Vídeo (1:45): [partida em dois computadores na LAN, com Wireshark](docs/video/demo-dois-pcs.mp4).
 
 ## O que está aqui
 
